@@ -1,0 +1,2282 @@
+[
+  {
+    "id": "demo-001",
+    "room_id": "demo-room",
+    "number": 1,
+    "name": "高腰垂感阔腿裤 · 1款",
+    "category": "裤装",
+    "price": 79,
+    "stock": 3,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "浅灰"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "高腰",
+      "宽松",
+      "垂感",
+      "梨形",
+      "显瘦",
+      "通勤"
+    ],
+    "description": "高腰垂感阔腿裤，材质聚酯纤维；设计标签：高腰、宽松、垂感、梨形、显瘦、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-002",
+    "room_id": "demo-room",
+    "number": 2,
+    "name": "夏季轻薄直筒裤 · 1款",
+    "category": "裤装",
+    "price": 102,
+    "stock": 4,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "黑"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲",
+      "小个子"
+    ],
+    "description": "夏季轻薄直筒裤，材质棉混纺；设计标签：夏天、轻薄、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-003",
+    "room_id": "demo-room",
+    "number": 3,
+    "name": "复古高腰牛仔裤 · 1款",
+    "category": "裤装",
+    "price": 125,
+    "stock": 5,
+    "on_sale": true,
+    "colors": [
+      "蓝",
+      "深蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "高腰",
+      "休闲",
+      "小个子"
+    ],
+    "description": "复古高腰牛仔裤，材质棉；设计标签：高腰、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-004",
+    "room_id": "demo-room",
+    "number": 4,
+    "name": "通勤九分西裤 · 1款",
+    "category": "裤装",
+    "price": 148,
+    "stock": 6,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "小个子",
+      "显瘦"
+    ],
+    "description": "通勤九分西裤，材质聚酯纤维；设计标签：通勤、上班、小个子、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-005",
+    "room_id": "demo-room",
+    "number": 5,
+    "name": "简约通勤西装外套 · 1款",
+    "category": "外套",
+    "price": 171,
+    "stock": 7,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "咖"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤西装外套，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-006",
+    "room_id": "demo-room",
+    "number": 6,
+    "name": "轻薄防晒外套 · 1款",
+    "category": "外套",
+    "price": 194,
+    "stock": 8,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "粉",
+      "浅蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "锦纶",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "防晒"
+    ],
+    "description": "轻薄防晒外套，材质锦纶；设计标签：夏天、轻薄、防晒。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-007",
+    "room_id": "demo-room",
+    "number": 7,
+    "name": "休闲短款夹克 · 1款",
+    "category": "外套",
+    "price": 217,
+    "stock": 9,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "绿",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "休闲",
+      "小个子"
+    ],
+    "description": "休闲短款夹克，材质棉；设计标签：休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-008",
+    "room_id": "demo-room",
+    "number": 8,
+    "name": "针织开衫外套 · 1款",
+    "category": "外套",
+    "price": 240,
+    "stock": 10,
+    "on_sale": true,
+    "colors": [
+      "米",
+      "粉",
+      "灰"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "休闲"
+    ],
+    "description": "针织开衫外套，材质棉混纺；设计标签：通勤、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-009",
+    "room_id": "demo-room",
+    "number": 9,
+    "name": "基础棉质短袖T恤 · 1款",
+    "category": "上衣",
+    "price": 83,
+    "stock": 11,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "黑",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉",
+    "tags": [
+      "夏天",
+      "休闲",
+      "轻薄"
+    ],
+    "description": "基础棉质短袖T恤，材质棉；设计标签：夏天、休闲、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-010",
+    "room_id": "demo-room",
+    "number": 10,
+    "name": "飘带通勤衬衫 · 1款",
+    "category": "上衣",
+    "price": 106,
+    "stock": 12,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "轻薄"
+    ],
+    "description": "飘带通勤衬衫，材质聚酯纤维；设计标签：通勤、上班、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-011",
+    "room_id": "demo-room",
+    "number": 11,
+    "name": "修身针织上衣 · 1款",
+    "category": "上衣",
+    "price": 129,
+    "stock": 13,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "棕"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "显瘦"
+    ],
+    "description": "修身针织上衣，材质棉混纺；设计标签：通勤、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-012",
+    "room_id": "demo-room",
+    "number": 12,
+    "name": "夏季宽松亚麻衬衫 · 1款",
+    "category": "上衣",
+    "price": 152,
+    "stock": 14,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "米",
+      "绿"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "亚麻",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "宽松",
+      "休闲"
+    ],
+    "description": "夏季宽松亚麻衬衫，材质亚麻；设计标签：夏天、轻薄、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-013",
+    "room_id": "demo-room",
+    "number": 13,
+    "name": "高腰A字半身裙 · 1款",
+    "category": "裙装",
+    "price": 175,
+    "stock": 15,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "高腰",
+      "梨形",
+      "通勤"
+    ],
+    "description": "高腰A字半身裙，材质棉混纺；设计标签：高腰、梨形、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-014",
+    "room_id": "demo-room",
+    "number": 14,
+    "name": "轻盈碎花连衣裙 · 1款",
+    "category": "裙装",
+    "price": 198,
+    "stock": 16,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "蓝",
+      "粉"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲"
+    ],
+    "description": "轻盈碎花连衣裙，材质聚酯纤维；设计标签：夏天、轻薄、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-015",
+    "room_id": "demo-room",
+    "number": 15,
+    "name": "简约通勤直筒裙 · 1款",
+    "category": "裙装",
+    "price": 221,
+    "stock": 17,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤直筒裙，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-016",
+    "room_id": "demo-room",
+    "number": 16,
+    "name": "宽松棉麻长裙 · 1款",
+    "category": "裙装",
+    "price": 244,
+    "stock": 18,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "绿",
+      "咖"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉麻",
+    "tags": [
+      "夏天",
+      "宽松",
+      "休闲"
+    ],
+    "description": "宽松棉麻长裙，材质棉麻；设计标签：夏天、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-017",
+    "room_id": "demo-room",
+    "number": 17,
+    "name": "高腰垂感阔腿裤 · 2款",
+    "category": "裤装",
+    "price": 87,
+    "stock": 19,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "浅灰"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "高腰",
+      "宽松",
+      "垂感",
+      "梨形",
+      "显瘦",
+      "通勤"
+    ],
+    "description": "高腰垂感阔腿裤，材质聚酯纤维；设计标签：高腰、宽松、垂感、梨形、显瘦、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-018",
+    "room_id": "demo-room",
+    "number": 18,
+    "name": "夏季轻薄直筒裤 · 2款",
+    "category": "裤装",
+    "price": 110,
+    "stock": 0,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "黑"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲",
+      "小个子"
+    ],
+    "description": "夏季轻薄直筒裤，材质棉混纺；设计标签：夏天、轻薄、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-019",
+    "room_id": "demo-room",
+    "number": 19,
+    "name": "复古高腰牛仔裤 · 2款",
+    "category": "裤装",
+    "price": 133,
+    "stock": 21,
+    "on_sale": true,
+    "colors": [
+      "蓝",
+      "深蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "高腰",
+      "休闲",
+      "小个子"
+    ],
+    "description": "复古高腰牛仔裤，材质棉；设计标签：高腰、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-020",
+    "room_id": "demo-room",
+    "number": 20,
+    "name": "通勤九分西裤 · 2款",
+    "category": "裤装",
+    "price": 156,
+    "stock": 3,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "小个子",
+      "显瘦"
+    ],
+    "description": "通勤九分西裤，材质聚酯纤维；设计标签：通勤、上班、小个子、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-021",
+    "room_id": "demo-room",
+    "number": 21,
+    "name": "简约通勤西装外套 · 2款",
+    "category": "外套",
+    "price": 179,
+    "stock": 4,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "咖"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤西装外套，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-022",
+    "room_id": "demo-room",
+    "number": 22,
+    "name": "轻薄防晒外套 · 2款",
+    "category": "外套",
+    "price": 202,
+    "stock": 5,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "粉",
+      "浅蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "锦纶",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "防晒"
+    ],
+    "description": "轻薄防晒外套，材质锦纶；设计标签：夏天、轻薄、防晒。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-023",
+    "room_id": "demo-room",
+    "number": 23,
+    "name": "休闲短款夹克 · 2款",
+    "category": "外套",
+    "price": 225,
+    "stock": 6,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "绿",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "休闲",
+      "小个子"
+    ],
+    "description": "休闲短款夹克，材质棉；设计标签：休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-024",
+    "room_id": "demo-room",
+    "number": 24,
+    "name": "针织开衫外套 · 2款",
+    "category": "外套",
+    "price": 248,
+    "stock": 7,
+    "on_sale": true,
+    "colors": [
+      "米",
+      "粉",
+      "灰"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "休闲"
+    ],
+    "description": "针织开衫外套，材质棉混纺；设计标签：通勤、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-025",
+    "room_id": "demo-room",
+    "number": 25,
+    "name": "基础棉质短袖T恤 · 2款",
+    "category": "上衣",
+    "price": 91,
+    "stock": 8,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "黑",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉",
+    "tags": [
+      "夏天",
+      "休闲",
+      "轻薄"
+    ],
+    "description": "基础棉质短袖T恤，材质棉；设计标签：夏天、休闲、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-026",
+    "room_id": "demo-room",
+    "number": 26,
+    "name": "飘带通勤衬衫 · 2款",
+    "category": "上衣",
+    "price": 114,
+    "stock": 9,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "轻薄"
+    ],
+    "description": "飘带通勤衬衫，材质聚酯纤维；设计标签：通勤、上班、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-027",
+    "room_id": "demo-room",
+    "number": 27,
+    "name": "修身针织上衣 · 2款",
+    "category": "上衣",
+    "price": 137,
+    "stock": 10,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "棕"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "显瘦"
+    ],
+    "description": "修身针织上衣，材质棉混纺；设计标签：通勤、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-028",
+    "room_id": "demo-room",
+    "number": 28,
+    "name": "夏季宽松亚麻衬衫 · 2款",
+    "category": "上衣",
+    "price": 160,
+    "stock": 11,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "米",
+      "绿"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "亚麻",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "宽松",
+      "休闲"
+    ],
+    "description": "夏季宽松亚麻衬衫，材质亚麻；设计标签：夏天、轻薄、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-029",
+    "room_id": "demo-room",
+    "number": 29,
+    "name": "高腰A字半身裙 · 2款",
+    "category": "裙装",
+    "price": 183,
+    "stock": 12,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "高腰",
+      "梨形",
+      "通勤"
+    ],
+    "description": "高腰A字半身裙，材质棉混纺；设计标签：高腰、梨形、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-030",
+    "room_id": "demo-room",
+    "number": 30,
+    "name": "轻盈碎花连衣裙 · 2款",
+    "category": "裙装",
+    "price": 206,
+    "stock": 13,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "蓝",
+      "粉"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲"
+    ],
+    "description": "轻盈碎花连衣裙，材质聚酯纤维；设计标签：夏天、轻薄、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-031",
+    "room_id": "demo-room",
+    "number": 31,
+    "name": "简约通勤直筒裙 · 2款",
+    "category": "裙装",
+    "price": 229,
+    "stock": 14,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤直筒裙，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-032",
+    "room_id": "demo-room",
+    "number": 32,
+    "name": "宽松棉麻长裙 · 2款",
+    "category": "裙装",
+    "price": 252,
+    "stock": 15,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "绿",
+      "咖"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉麻",
+    "tags": [
+      "夏天",
+      "宽松",
+      "休闲"
+    ],
+    "description": "宽松棉麻长裙，材质棉麻；设计标签：夏天、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-033",
+    "room_id": "demo-room",
+    "number": 33,
+    "name": "高腰垂感阔腿裤 · 3款",
+    "category": "裤装",
+    "price": 95,
+    "stock": 16,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "浅灰"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "高腰",
+      "宽松",
+      "垂感",
+      "梨形",
+      "显瘦",
+      "通勤"
+    ],
+    "description": "高腰垂感阔腿裤，材质聚酯纤维；设计标签：高腰、宽松、垂感、梨形、显瘦、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-034",
+    "room_id": "demo-room",
+    "number": 34,
+    "name": "夏季轻薄直筒裤 · 3款",
+    "category": "裤装",
+    "price": 118,
+    "stock": 17,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "黑"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲",
+      "小个子"
+    ],
+    "description": "夏季轻薄直筒裤，材质棉混纺；设计标签：夏天、轻薄、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-035",
+    "room_id": "demo-room",
+    "number": 35,
+    "name": "复古高腰牛仔裤 · 3款",
+    "category": "裤装",
+    "price": 141,
+    "stock": 18,
+    "on_sale": false,
+    "colors": [
+      "蓝",
+      "深蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "高腰",
+      "休闲",
+      "小个子"
+    ],
+    "description": "复古高腰牛仔裤，材质棉；设计标签：高腰、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-036",
+    "room_id": "demo-room",
+    "number": 36,
+    "name": "通勤九分西裤 · 3款",
+    "category": "裤装",
+    "price": 164,
+    "stock": 19,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "小个子",
+      "显瘦"
+    ],
+    "description": "通勤九分西裤，材质聚酯纤维；设计标签：通勤、上班、小个子、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-037",
+    "room_id": "demo-room",
+    "number": 37,
+    "name": "简约通勤西装外套 · 3款",
+    "category": "外套",
+    "price": 187,
+    "stock": 20,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "咖"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤西装外套，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-038",
+    "room_id": "demo-room",
+    "number": 38,
+    "name": "轻薄防晒外套 · 3款",
+    "category": "外套",
+    "price": 210,
+    "stock": 21,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "粉",
+      "浅蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "锦纶",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "防晒"
+    ],
+    "description": "轻薄防晒外套，材质锦纶；设计标签：夏天、轻薄、防晒。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-039",
+    "room_id": "demo-room",
+    "number": 39,
+    "name": "休闲短款夹克 · 3款",
+    "category": "外套",
+    "price": 233,
+    "stock": 3,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "绿",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "休闲",
+      "小个子"
+    ],
+    "description": "休闲短款夹克，材质棉；设计标签：休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-040",
+    "room_id": "demo-room",
+    "number": 40,
+    "name": "针织开衫外套 · 3款",
+    "category": "外套",
+    "price": 256,
+    "stock": 4,
+    "on_sale": true,
+    "colors": [
+      "米",
+      "粉",
+      "灰"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "休闲"
+    ],
+    "description": "针织开衫外套，材质棉混纺；设计标签：通勤、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-041",
+    "room_id": "demo-room",
+    "number": 41,
+    "name": "基础棉质短袖T恤 · 3款",
+    "category": "上衣",
+    "price": 99,
+    "stock": 0,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "黑",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉",
+    "tags": [
+      "夏天",
+      "休闲",
+      "轻薄"
+    ],
+    "description": "基础棉质短袖T恤，材质棉；设计标签：夏天、休闲、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-042",
+    "room_id": "demo-room",
+    "number": 42,
+    "name": "飘带通勤衬衫 · 3款",
+    "category": "上衣",
+    "price": 122,
+    "stock": 6,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "轻薄"
+    ],
+    "description": "飘带通勤衬衫，材质聚酯纤维；设计标签：通勤、上班、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-043",
+    "room_id": "demo-room",
+    "number": 43,
+    "name": "修身针织上衣 · 3款",
+    "category": "上衣",
+    "price": 145,
+    "stock": 7,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "棕"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "显瘦"
+    ],
+    "description": "修身针织上衣，材质棉混纺；设计标签：通勤、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-044",
+    "room_id": "demo-room",
+    "number": 44,
+    "name": "夏季宽松亚麻衬衫 · 3款",
+    "category": "上衣",
+    "price": 168,
+    "stock": 8,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "米",
+      "绿"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "亚麻",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "宽松",
+      "休闲"
+    ],
+    "description": "夏季宽松亚麻衬衫，材质亚麻；设计标签：夏天、轻薄、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-045",
+    "room_id": "demo-room",
+    "number": 45,
+    "name": "高腰A字半身裙 · 3款",
+    "category": "裙装",
+    "price": 191,
+    "stock": 9,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "高腰",
+      "梨形",
+      "通勤"
+    ],
+    "description": "高腰A字半身裙，材质棉混纺；设计标签：高腰、梨形、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-046",
+    "room_id": "demo-room",
+    "number": 46,
+    "name": "轻盈碎花连衣裙 · 3款",
+    "category": "裙装",
+    "price": 214,
+    "stock": 10,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "蓝",
+      "粉"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲"
+    ],
+    "description": "轻盈碎花连衣裙，材质聚酯纤维；设计标签：夏天、轻薄、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-047",
+    "room_id": "demo-room",
+    "number": 47,
+    "name": "简约通勤直筒裙 · 3款",
+    "category": "裙装",
+    "price": 237,
+    "stock": 11,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤直筒裙，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-048",
+    "room_id": "demo-room",
+    "number": 48,
+    "name": "宽松棉麻长裙 · 3款",
+    "category": "裙装",
+    "price": 80,
+    "stock": 12,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "绿",
+      "咖"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉麻",
+    "tags": [
+      "夏天",
+      "宽松",
+      "休闲"
+    ],
+    "description": "宽松棉麻长裙，材质棉麻；设计标签：夏天、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-049",
+    "room_id": "demo-room",
+    "number": 49,
+    "name": "高腰垂感阔腿裤 · 4款",
+    "category": "裤装",
+    "price": 103,
+    "stock": 13,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "浅灰"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "高腰",
+      "宽松",
+      "垂感",
+      "梨形",
+      "显瘦",
+      "通勤"
+    ],
+    "description": "高腰垂感阔腿裤，材质聚酯纤维；设计标签：高腰、宽松、垂感、梨形、显瘦、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-050",
+    "room_id": "demo-room",
+    "number": 50,
+    "name": "夏季轻薄直筒裤 · 4款",
+    "category": "裤装",
+    "price": 126,
+    "stock": 14,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "黑"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲",
+      "小个子"
+    ],
+    "description": "夏季轻薄直筒裤，材质棉混纺；设计标签：夏天、轻薄、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-051",
+    "room_id": "demo-room",
+    "number": 51,
+    "name": "复古高腰牛仔裤 · 4款",
+    "category": "裤装",
+    "price": 149,
+    "stock": 15,
+    "on_sale": true,
+    "colors": [
+      "蓝",
+      "深蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "高腰",
+      "休闲",
+      "小个子"
+    ],
+    "description": "复古高腰牛仔裤，材质棉；设计标签：高腰、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-052",
+    "room_id": "demo-room",
+    "number": 52,
+    "name": "通勤九分西裤 · 4款",
+    "category": "裤装",
+    "price": 172,
+    "stock": 16,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "小个子",
+      "显瘦"
+    ],
+    "description": "通勤九分西裤，材质聚酯纤维；设计标签：通勤、上班、小个子、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-053",
+    "room_id": "demo-room",
+    "number": 53,
+    "name": "简约通勤西装外套 · 4款",
+    "category": "外套",
+    "price": 195,
+    "stock": 17,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "咖"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤西装外套，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-054",
+    "room_id": "demo-room",
+    "number": 54,
+    "name": "轻薄防晒外套 · 4款",
+    "category": "外套",
+    "price": 218,
+    "stock": 18,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "粉",
+      "浅蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "锦纶",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "防晒"
+    ],
+    "description": "轻薄防晒外套，材质锦纶；设计标签：夏天、轻薄、防晒。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-055",
+    "room_id": "demo-room",
+    "number": 55,
+    "name": "休闲短款夹克 · 4款",
+    "category": "外套",
+    "price": 241,
+    "stock": 19,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "绿",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "休闲",
+      "小个子"
+    ],
+    "description": "休闲短款夹克，材质棉；设计标签：休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-056",
+    "room_id": "demo-room",
+    "number": 56,
+    "name": "针织开衫外套 · 4款",
+    "category": "外套",
+    "price": 84,
+    "stock": 20,
+    "on_sale": true,
+    "colors": [
+      "米",
+      "粉",
+      "灰"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "休闲"
+    ],
+    "description": "针织开衫外套，材质棉混纺；设计标签：通勤、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-057",
+    "room_id": "demo-room",
+    "number": 57,
+    "name": "基础棉质短袖T恤 · 4款",
+    "category": "上衣",
+    "price": 107,
+    "stock": 21,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "黑",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉",
+    "tags": [
+      "夏天",
+      "休闲",
+      "轻薄"
+    ],
+    "description": "基础棉质短袖T恤，材质棉；设计标签：夏天、休闲、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-058",
+    "room_id": "demo-room",
+    "number": 58,
+    "name": "飘带通勤衬衫 · 4款",
+    "category": "上衣",
+    "price": 130,
+    "stock": 3,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "轻薄"
+    ],
+    "description": "飘带通勤衬衫，材质聚酯纤维；设计标签：通勤、上班、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-059",
+    "room_id": "demo-room",
+    "number": 59,
+    "name": "修身针织上衣 · 4款",
+    "category": "上衣",
+    "price": 153,
+    "stock": 4,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "棕"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "显瘦"
+    ],
+    "description": "修身针织上衣，材质棉混纺；设计标签：通勤、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-060",
+    "room_id": "demo-room",
+    "number": 60,
+    "name": "夏季宽松亚麻衬衫 · 4款",
+    "category": "上衣",
+    "price": 176,
+    "stock": 5,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "米",
+      "绿"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "亚麻",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "宽松",
+      "休闲"
+    ],
+    "description": "夏季宽松亚麻衬衫，材质亚麻；设计标签：夏天、轻薄、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-061",
+    "room_id": "demo-room",
+    "number": 61,
+    "name": "高腰A字半身裙 · 4款",
+    "category": "裙装",
+    "price": 199,
+    "stock": 6,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "高腰",
+      "梨形",
+      "通勤"
+    ],
+    "description": "高腰A字半身裙，材质棉混纺；设计标签：高腰、梨形、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-062",
+    "room_id": "demo-room",
+    "number": 62,
+    "name": "轻盈碎花连衣裙 · 4款",
+    "category": "裙装",
+    "price": 222,
+    "stock": 7,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "蓝",
+      "粉"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲"
+    ],
+    "description": "轻盈碎花连衣裙，材质聚酯纤维；设计标签：夏天、轻薄、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-063",
+    "room_id": "demo-room",
+    "number": 63,
+    "name": "简约通勤直筒裙 · 4款",
+    "category": "裙装",
+    "price": 245,
+    "stock": 8,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤直筒裙，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-064",
+    "room_id": "demo-room",
+    "number": 64,
+    "name": "宽松棉麻长裙 · 4款",
+    "category": "裙装",
+    "price": 88,
+    "stock": 9,
+    "on_sale": false,
+    "colors": [
+      "白",
+      "绿",
+      "咖"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉麻",
+    "tags": [
+      "夏天",
+      "宽松",
+      "休闲"
+    ],
+    "description": "宽松棉麻长裙，材质棉麻；设计标签：夏天、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-065",
+    "room_id": "demo-room",
+    "number": 65,
+    "name": "高腰垂感阔腿裤 · 5款",
+    "category": "裤装",
+    "price": 111,
+    "stock": 10,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "浅灰"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "高腰",
+      "宽松",
+      "垂感",
+      "梨形",
+      "显瘦",
+      "通勤"
+    ],
+    "description": "高腰垂感阔腿裤，材质聚酯纤维；设计标签：高腰、宽松、垂感、梨形、显瘦、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-066",
+    "room_id": "demo-room",
+    "number": 66,
+    "name": "夏季轻薄直筒裤 · 5款",
+    "category": "裤装",
+    "price": 134,
+    "stock": 11,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "黑"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲",
+      "小个子"
+    ],
+    "description": "夏季轻薄直筒裤，材质棉混纺；设计标签：夏天、轻薄、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-067",
+    "room_id": "demo-room",
+    "number": 67,
+    "name": "复古高腰牛仔裤 · 5款",
+    "category": "裤装",
+    "price": 157,
+    "stock": 0,
+    "on_sale": true,
+    "colors": [
+      "蓝",
+      "深蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "高腰",
+      "休闲",
+      "小个子"
+    ],
+    "description": "复古高腰牛仔裤，材质棉；设计标签：高腰、休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-068",
+    "room_id": "demo-room",
+    "number": 68,
+    "name": "通勤九分西裤 · 5款",
+    "category": "裤装",
+    "price": 180,
+    "stock": 13,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "小个子",
+      "显瘦"
+    ],
+    "description": "通勤九分西裤，材质聚酯纤维；设计标签：通勤、上班、小个子、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-069",
+    "room_id": "demo-room",
+    "number": 69,
+    "name": "简约通勤西装外套 · 5款",
+    "category": "外套",
+    "price": 203,
+    "stock": 14,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "咖"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤西装外套，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-070",
+    "room_id": "demo-room",
+    "number": 70,
+    "name": "轻薄防晒外套 · 5款",
+    "category": "外套",
+    "price": 226,
+    "stock": 15,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "粉",
+      "浅蓝"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "锦纶",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "防晒"
+    ],
+    "description": "轻薄防晒外套，材质锦纶；设计标签：夏天、轻薄、防晒。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-071",
+    "room_id": "demo-room",
+    "number": 71,
+    "name": "休闲短款夹克 · 5款",
+    "category": "外套",
+    "price": 249,
+    "stock": 16,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "绿",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉",
+    "tags": [
+      "休闲",
+      "小个子"
+    ],
+    "description": "休闲短款夹克，材质棉；设计标签：休闲、小个子。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-072",
+    "room_id": "demo-room",
+    "number": 72,
+    "name": "针织开衫外套 · 5款",
+    "category": "外套",
+    "price": 92,
+    "stock": 17,
+    "on_sale": true,
+    "colors": [
+      "米",
+      "粉",
+      "灰"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "休闲"
+    ],
+    "description": "针织开衫外套，材质棉混纺；设计标签：通勤、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-073",
+    "room_id": "demo-room",
+    "number": 73,
+    "name": "基础棉质短袖T恤 · 5款",
+    "category": "上衣",
+    "price": 115,
+    "stock": 18,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "黑",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉",
+    "tags": [
+      "夏天",
+      "休闲",
+      "轻薄"
+    ],
+    "description": "基础棉质短袖T恤，材质棉；设计标签：夏天、休闲、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-074",
+    "room_id": "demo-room",
+    "number": 74,
+    "name": "飘带通勤衬衫 · 5款",
+    "category": "上衣",
+    "price": 138,
+    "stock": 19,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "浅蓝",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班",
+      "轻薄"
+    ],
+    "description": "飘带通勤衬衫，材质聚酯纤维；设计标签：通勤、上班、轻薄。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-075",
+    "room_id": "demo-room",
+    "number": 75,
+    "name": "修身针织上衣 · 5款",
+    "category": "上衣",
+    "price": 161,
+    "stock": 20,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "棕"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "通勤",
+      "显瘦"
+    ],
+    "description": "修身针织上衣，材质棉混纺；设计标签：通勤、显瘦。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-076",
+    "room_id": "demo-room",
+    "number": 76,
+    "name": "夏季宽松亚麻衬衫 · 5款",
+    "category": "上衣",
+    "price": 184,
+    "stock": 21,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "米",
+      "绿"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "亚麻",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "宽松",
+      "休闲"
+    ],
+    "description": "夏季宽松亚麻衬衫，材质亚麻；设计标签：夏天、轻薄、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-077",
+    "room_id": "demo-room",
+    "number": 77,
+    "name": "高腰A字半身裙 · 5款",
+    "category": "裙装",
+    "price": 207,
+    "stock": 3,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "米",
+      "粉"
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "material": "棉混纺",
+    "tags": [
+      "高腰",
+      "梨形",
+      "通勤"
+    ],
+    "description": "高腰A字半身裙，材质棉混纺；设计标签：高腰、梨形、通勤。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-078",
+    "room_id": "demo-room",
+    "number": 78,
+    "name": "轻盈碎花连衣裙 · 5款",
+    "category": "裙装",
+    "price": 230,
+    "stock": 4,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "蓝",
+      "粉"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "夏天",
+      "轻薄",
+      "休闲"
+    ],
+    "description": "轻盈碎花连衣裙，材质聚酯纤维；设计标签：夏天、轻薄、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-079",
+    "room_id": "demo-room",
+    "number": 79,
+    "name": "简约通勤直筒裙 · 5款",
+    "category": "裙装",
+    "price": 253,
+    "stock": 5,
+    "on_sale": true,
+    "colors": [
+      "黑",
+      "灰",
+      "米"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "聚酯纤维",
+    "tags": [
+      "通勤",
+      "上班"
+    ],
+    "description": "简约通勤直筒裙，材质聚酯纤维；设计标签：通勤、上班。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  },
+  {
+    "id": "demo-080",
+    "room_id": "demo-room",
+    "number": 80,
+    "name": "宽松棉麻长裙 · 5款",
+    "category": "裙装",
+    "price": 96,
+    "stock": 6,
+    "on_sale": true,
+    "colors": [
+      "白",
+      "绿",
+      "咖"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "material": "棉麻",
+    "tags": [
+      "夏天",
+      "宽松",
+      "休闲"
+    ],
+    "description": "宽松棉麻长裙，材质棉麻；设计标签：夏天、宽松、休闲。",
+    "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值"
+  }
+]
