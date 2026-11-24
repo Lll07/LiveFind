@@ -59,3 +59,12 @@ python3 scripts_import_hm.py /path/to/articles.csv --output data/products.json -
 ## 发布状态
 
 这是可在本机运行的 MVP。Dify 云端凭据、真实直播间数据和 GitHub 仓库地址尚需在相应账户中配置。仓库不应提交 `.env` 或 API Key。
+
+连接 GitHub 账号并创建空仓库 `LiveFind` 后，在本目录运行：
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/LiveFind.git
+git push -u origin main
+```
+
+将 `YOUR_USERNAME` 替换为真实账号。当前提交已在本地 `main` 分支；上述命令需要有权限的 GitHub 登录或凭据。仓库演示可通过 README 的启动命令在本机复现。
