@@ -12,6 +12,24 @@ from test_catalog_db import call_api
 
 
 class AgentTests(unittest.TestCase):
+    def test_agent_keeps_the_search_counts_when_rag_has_no_evidence(self):
+        with TemporaryDirectory() as directory:
+            catalog = CatalogDB(Path(directory) / "agent.sqlite3")
+            decision = {"action": "search_products", "product_ids": [], "done": True}
+            with patch.object(server, "CATALOG", catalog), patch.object(server, "SESSIONS", {}), \
+                    patch.object(server, "extract", return_value=Extraction("invalid_response")), \
+                    patch.object(server, "run_workflow", side_effect=lambda query, state, eligible, sid:
+                                 (eligible, {"status": "no_eligible_retrieval", "evidence": {}})), \
+                    patch("livefind.agent.decide", return_value=(decision, "ok")), \
+                    patch.dict("os.environ", {"DIFY_AGENT_API_KEY": "fake", "DIFY_RAG_API_KEY": "fake"}):
+                result, status = call_api("/api/chat", {"query": "200 元以内、能折起来塞进包的外套"})
+            self.assertEqual(status, 200)
+            self.assertEqual((result["verified_count"], result["candidate_count"]), (1, 2))
+            self.assertIn("1 件已核实，2 件待确认", result["reply"])
+            step = result["agent"]["steps"][0]
+            self.assertEqual((step["verified_count"], step["candidate_count"]), (1, 2))
+            self.assertEqual(step["matches"][1]["missing_evidence"], ["折叠收纳"])
+
     def test_model_uses_search_observation_to_choose_a_second_tool(self):
         with TemporaryDirectory() as directory:
             catalog = CatalogDB(Path(directory) / "agent.sqlite3")

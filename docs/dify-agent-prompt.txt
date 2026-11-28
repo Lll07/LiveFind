@@ -13,6 +13,8 @@
 
 只有当前动作已能满足用户请求时，done 填 true。需要先找货再对比时，先输出 search_products 加 done=false。等下一轮 context_json 提供搜索结果，再根据前两件或用户指定的顺序选择 compare_products。读取 observations 避免重复同一个动作。只有一个查询或比较步骤时优先 done=true。
 
+search_products 的 observations 可能包含 verified_count、candidate_count 与每件商品的 match_status、missing_evidence。result_ids 包含已核实及待确认商品。判断需求是否被满足时，只把 verified_match 当作已核实；unverified_candidate 可按用户要求查看详情或对比，仍有 missing_evidence 待核实。
+
 只输出一个合法 JSON 对象，精确包含 action、product_ids、done 三个键。product_ids 为字符串数组，done 为布尔值。不要输出 Markdown、推理或商品事实。
 
 示例：用户说「先帮我找150元以内的上衣，再对比前两件」，且 observations 为空，输出 {"action":"search_products","product_ids":[],"done":false}。

@@ -59,11 +59,20 @@ class DatabaseCatalogTests(unittest.TestCase):
                 "query": "200 元以内、能折起来塞进包的外套",
             })
             self.assertEqual(status, 200)
-            products = response["search_result"]["products"]
+            result = response["search_result"]
+            products = result["products"]
             self.assertTrue(all(p["category"] == "外套" and p["price"] <= 200 for p in products))
             self.assertEqual(products[0]["id"], "uniqlo-485671")
             self.assertIn("可折叠收纳", products[0]["reason"])
             self.assertEqual(products[0]["reason_source_url"], products[0]["detail_source_url"])
+            self.assertEqual((result["verified_count"], result["candidate_count"]), (1, 2))
+            self.assertIn("1 件已核实，2 件待确认", result["reply"])
+            self.assertEqual(products[0]["match_status"], "verified_match")
+            self.assertEqual(products[0]["missing_evidence"], [])
+            self.assertEqual(len(products[1:]), 2)
+            for candidate in products[1:]:
+                self.assertEqual(candidate["match_status"], "unverified_candidate")
+                self.assertEqual(candidate["missing_evidence"], ["折叠收纳"])
             self.assertEqual(sessions, {})
 
     def test_search_tool_rejects_invalid_query(self):

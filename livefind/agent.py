@@ -150,8 +150,13 @@ def run_agent(query, previous, catalog, search, session_id):
         else:
             allowed = {p["product_id"] for p in last + mentioned}
             answer, outcome = read_or_compare(catalog, name, ids, allowed, state)
-        trace.append({"action": name, "status": outcome, "requested_ids": ids,
-                      "result_ids": [p["id"] for p in answer["products"]]})
+        step = {"action": name, "status": outcome, "requested_ids": ids,
+                "result_ids": [p["id"] for p in answer["products"]]}
+        if name == "search_products" and "verified_count" in answer:
+            step.update(verified_count=answer["verified_count"], candidate_count=answer["candidate_count"],
+                        matches=[{"product_id": p["id"], "match_status": p["match_status"],
+                                  "missing_evidence": p["missing_evidence"]} for p in answer["products"]])
+        trace.append(step)
         if action["done"]:
             status = "ok" if outcome == "ok" else outcome
             break

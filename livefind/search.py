@@ -168,48 +168,80 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         state["last_price"] = matches[0]["price"]
         state["last_ids"] = [p["id"] for p in matches]
         cards = [card(p, state) for p in matches]
+        rag = diagnostics.get("rag", {})
         for item in cards:
-            synthetic_quote = diagnostics.get("rag", {}).get("synthetic_evidence", {}).get(item["id"])
+            synthetic_quote = rag.get("synthetic_evidence", {}).get(item["id"])
             if synthetic_quote:
                 item["reason"] = f"模拟补充规格（仅测试）：{synthetic_quote}"
                 item["reason_is_demo"] = True
                 item.pop("reason_source_url", None)
                 continue
-            if item.get("reason_source_url"):
+            if item.get("reason_source_url") or item["missing_evidence"]:
                 continue
-            quote = diagnostics.get("rag", {}).get("evidence", {}).get(item["id"])
+            quote = rag.get("evidence", {}).get(item["id"])
             if quote:
                 item["reason"] = f"资料依据：{quote}"
                 item["reason_source_url"] = item["detail_source_url"] if item.get("detail_source_url") else item["source_url"]
-            elif rerank:
-                item["reason"] = "补充候选。商品资料暂未确认是否满足你描述的细节。"
-        return {"reply": f"找到 {len(matches)} 件符合筛选条件的商品。预算按参考价筛选，库存与在售状态采用演示设置。", "products": cards, "state": state, "no_result": False, **diagnostics}
+        verified_count = sum(item["match_status"] == "verified_match" for item in cards)
+        candidate_count = len(cards) - verified_count
+        if candidate_count:
+            reply = f"按已识别条件，{verified_count} 件已核实，{candidate_count} 件待确认。"
+        else:
+            reply = f"找到 {verified_count} 件符合已识别条件的商品。"
+        reply += "预算按参考价筛选，库存与在售状态采用演示设置。"
+        return {"reply": reply, "products": cards, "verified_count": verified_count,
+                "candidate_count": candidate_count, "state": state, "no_result": False, **diagnostics}
     state["last_ids"] = []
     reply = "当前直播间没有同时满足这些条件的在售商品。可以放宽预算、颜色或尺码后再试。"
     if "防晒" in state["terms"]:
         reply = "当前直播间没有找到符合这些条件、且商品资料注明防晒的在售商品。可以调整预算或规格后再试。"
-    return {"reply": reply, "products": [], "state": state, "no_result": True, **diagnostics}
+    return {"reply": reply, "products": [], "verified_count": 0, "candidate_count": 0,
+            "state": state, "no_result": True, **diagnostics}
 
 
 def card(p, state):
-    if "防晒" in state.get("terms", []):
-        evidence = sun_protection_evidence(p)
-        if evidence:
-            quote, source_url = evidence
-            return {**p, "reason": f"商品资料：{quote}", "reason_source_url": source_url}
-    if "折叠" in state.get("terms", []):
-        source_url = p.get("detail_source_url") or p.get("source_url")
-        for sentence in re.split(r"(?<=[。！？；])", p["description"]):
-            if source_url and "可折叠" in sentence and "不可折叠" not in sentence:
-                return {**p, "reason": f"商品资料：{sentence.strip()}", "reason_source_url": source_url}
-    reasons = [t for t in state.get("terms", []) if t in p["tags"] or t in p["description"]]
-    if reasons:
-        reason = "资料匹配：" + "、".join(reasons[:3]) + "。"
-    elif state.get("terms"):
-        reason = "符合筛选条件，来源资料暂未确认所选风格偏好。"
+    terms = state.get("terms", [])
+    known = []
+    missing = []
+    evidence = []
+    for term in terms:
+        label = "折叠收纳" if term == "折叠" else term
+        if term == "防晒":
+            claim = sun_protection_evidence(p)
+        elif term == "折叠":
+            claim = folding_evidence(p)
+        else:
+            claim = None
+            if term in p["tags"] or term in p["description"]:
+                known.append(label)
+                continue
+        if claim:
+            known.append(label)
+            evidence.append(claim)
+        else:
+            missing.append(label)
+
+    item = {**p, "match_status": "unverified_candidate" if missing else "verified_match",
+            "missing_evidence": missing}
+    if evidence:
+        quote, source_url = evidence[0]
+        item.update(reason=f"商品资料：{quote}", reason_source_url=source_url)
+    elif known:
+        item["reason"] = "资料匹配：" + "、".join(known[:3]) + "。"
     else:
-        reason = "符合筛选条件。"
-    return {**p, "reason": reason}
+        item["reason"] = "符合预算、品类等已识别的筛选条件。" if missing else "符合已识别的筛选条件。"
+    if missing:
+        item["reason"] += " 补充候选，待核实：" + "、".join(missing) + "。"
+    return item
+
+
+def folding_evidence(product):
+    source_url = product.get("detail_source_url") or product.get("source_url")
+    if source_url:
+        for sentence in re.split(r"(?<=[。！？；])", product["description"]):
+            if re.search(r"(?<![不无])可(?:以)?折叠", sentence):
+                return sentence.strip(), source_url
+    return None
 
 
 def compare(products, ids):
