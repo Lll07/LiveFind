@@ -27,7 +27,7 @@
 | --- | --- |
 | **用户输入 / Start** | 新增必填的 `query` 和 `eligible_json`，两项都选 **Paragraph / 长文本**。如果有最大长度设置，`query` 至少 `800` 字符，`eligible_json` 至少 `12000` 字符。后端会将筛过的商品编码成 JSON 文本。 |
 | **Classic Knowledge Retrieval / 经典知识检索** | Query Text 选 `Start → query`。知识库选刚建的 `LiveFind 商品资料`。 |
-| **Code / 候选校验** | 选择 Python，粘贴 [代码](dify-rag-code.py)。输入 `retrieved` 绑定知识检索的 `result`，`eligible_json` 绑定 Start 的同名变量。输出新增两个 **String**，分别命名 `retrieved_ids_json` 和 `candidates_json`。 |
+| **Code / 候选校验** | 选择 Python，粘贴 [代码](dify-rag-code.py)。输入 `retrieved` 绑定知识检索的 `result`，`eligible_json` 绑定 Start 的同名变量。声明三个 **String** 输出：`retrieved_ids_json`、`candidates_json`、`retrieved_synthetic_ids_json`。最后一项供下文的测试库使用。 |
 | **LLM / 商品排序与依据** | System 粘贴 [排序提示词](dify-rag-prompt.txt)。User 消息写两行，第一行标签「顾客需求」后用变量选择器插入 `Start → query`，第二行标签「合格候选资料」后插入 `Code → candidates_json`。选支持中文的聊天模型，输出使用文本。 |
 | **Output / 输出** | 添加 `retrieved_ids_json`，选 `Code → retrieved_ids_json`。添加 `recommendations_json`，选 `LLM → text`。这两个输出名须与后端一致。 |
 
@@ -96,3 +96,25 @@ python3 evaluate_dify.py --mode all \
 | P95、模型 token 数、失败次数 | 评估两次模型调用增加的等待、所计 token 和失败情况。小样本 P95 只能作开发参考，不能用于承诺线上延迟 |
 
 目前的 `rag_eval_seed.json` 是开发样例。面试前建议另外标注 20～30 个任务，留一批未用于调参的题。每道题写下可接受商品及页面依据。包括带口袋、可收纳、裤脚长度等细节题，也包括精确品类、无货、预算边界及追问。
+
+## 5. 用独立测试库验证补充规格
+
+`data/rag_synthetic_evidence.json` 给当前 43 件商品各补一条模拟规格。它们是虚构测试数据。原商品事实、价格、库存和来源保持原样，默认导出与公网找货接口不使用这些规格。
+
+```bash
+python3 export_rag_catalog.py --include-synthetic --output /tmp/livefind-rag-synthetic.txt
+python3 evaluate_rag_synthetic.py
+```
+
+第一条命令生成完整导入文件，每件商品仍分成一段，新增字段为「模拟补充规格（仅测试）」。第二条用预设召回与摘录验证候选交集、引用核验和展示标签。脚本分别统计前三命中、预期测试事实覆盖，以及超预算目标是否被排除。这个离线结果不衡量实际模型的召回率。
+
+实测 Dify 时，把导出的文件加到新的测试知识库，复制现有 RAG Workflow 并把检索节点切到该库。复制此页链接的 Code 和提示词到测试 Workflow，确认 Code 节点声明了 String `retrieved_synthetic_ids_json`，在最终 Output 中绑定这个同名结果。保留原有的 `retrieved_ids_json` 与 `recommendations_json`。发布测试 Workflow 后，用专用的应用 Key 运行：
+
+```bash
+export DIFY_BASE_URL=https://api.dify.ai/v1
+read -rsp '测试 RAG Workflow Key: ' DIFY_TEST_RAG_API_KEY; printf '\n'
+export DIFY_TEST_RAG_API_KEY
+python3 evaluate_rag_synthetic.py --live
+```
+
+两组使用同一 SQLite 快照和规则解析。测试补充规格只有在知识库检索到对应商品、且逐字摘录通过后端校验时才显示。测试依据标为「仅测试」，不会附上真实品牌链接。实测结果仅用于说明在合成资料上补充证据的效果。

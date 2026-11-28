@@ -60,6 +60,24 @@ class RagTests(unittest.TestCase):
         self.assertEqual(trace["rejected_count"], 1)
         self.assertEqual(ordered, self.products)
 
+    def test_synthetic_quote_needs_test_allowlist_and_retrieved_product_marker(self):
+        quote = "折叠后约 21 × 13 × 7 厘米"
+        facts = {ID: quote}
+        outputs = {"retrieved_ids_json": json.dumps([ID]), "retrieved_synthetic_ids_json": "[]",
+                   "recommendations_json": json.dumps([{"product_id": ID, "evidence": quote}])}
+        _, trace = verify_workflow_output(self.products, outputs, synthetic_facts=facts)
+        self.assertEqual(trace["status"], "no_verified_evidence")
+        outputs["retrieved_synthetic_ids_json"] = json.dumps([ID])
+        _, trace = verify_workflow_output(self.products, outputs)
+        self.assertEqual(trace["status"], "no_verified_evidence")
+        result = recommend(self.products, "200 元以内能折起来塞进包的外套", rerank=lambda state, eligible:
+                           verify_workflow_output(eligible, outputs, synthetic_facts=facts))
+        first = result["products"][0]
+        self.assertEqual(first["id"], ID)
+        self.assertTrue(first["reason_is_demo"])
+        self.assertNotIn("reason_source_url", first)
+        self.assertIn(quote, first["reason"])
+
     @patch("livefind.rag.urllib.request.urlopen")
     def test_no_eligible_products_does_not_call_model(self, open_url):
         items, trace = run_workflow("20元以内的外套", {}, [], "test")

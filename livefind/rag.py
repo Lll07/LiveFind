@@ -6,11 +6,11 @@ from time import perf_counter
 from urllib.error import HTTPError
 
 
-def run_workflow(query, state, products, session_id):
+def run_workflow(query, state, products, session_id, *, workflow_key=None, synthetic_facts=None):
     if not products:
         return products, {"status": "no_eligible_products", "elapsed_ms": 0}
     base = os.getenv("DIFY_BASE_URL")
-    key = os.getenv("DIFY_RAG_API_KEY")
+    key = workflow_key or os.getenv("DIFY_RAG_API_KEY")
     if not base or not key:
         return products, {"status": "not_configured", "elapsed_ms": 0}
 
@@ -37,7 +37,7 @@ def run_workflow(query, state, products, session_id):
             raise ValueError("Missing workflow data")
         if run.get("status") != "succeeded":
             return products, {"status": "workflow_failed", "elapsed_ms": elapsed_ms(started)}
-        ranked, trace = verify_workflow_output(products, run.get("outputs"))
+        ranked, trace = verify_workflow_output(products, run.get("outputs"), synthetic_facts=synthetic_facts)
         return ranked, {**trace, "elapsed_ms": elapsed_ms(started), "tokens": run.get("total_tokens")}
     except HTTPError as error:
         error.close()
@@ -64,7 +64,7 @@ def read_array(text):
     return data
 
 
-def verify_workflow_output(products, outputs):
+def verify_workflow_output(products, outputs, *, synthetic_facts=None):
     if not isinstance(outputs, dict):
         raise ValueError("Missing workflow outputs")
     retrieved = read_array(outputs.get("retrieved_ids_json"))
@@ -75,6 +75,12 @@ def verify_workflow_output(products, outputs):
     eligible_retrieved_ids = [pid for pid in retrieved if pid in eligible]
     candidate_ids = set(eligible_retrieved_ids[:8])
     trace = {"retrieved_ids": retrieved, "eligible_retrieved_ids": eligible_retrieved_ids}
+    synthetic_ids = set()
+    if synthetic_facts is not None:
+        ids = read_array(outputs.get("retrieved_synthetic_ids_json"))
+        if any(not isinstance(pid, str) for pid in ids):
+            raise ValueError("Invalid retrieved synthetic product ID")
+        synthetic_ids = set(ids) & candidate_ids
     if "recommendations_json" not in outputs:
         raise ValueError("Missing recommendation output")
     try:
@@ -83,15 +89,21 @@ def verify_workflow_output(products, outputs):
         return products, {**trace, "status": "invalid_generation"}
     promoted = []
     evidence = {}
+    synthetic_evidence = {}
     rejected_count = 0
     for item in recommendations[:3]:
         pid = item.get("product_id") if isinstance(item, dict) else None
         quote = item.get("evidence") if isinstance(item, dict) else None
         if (not isinstance(pid, str) or pid not in candidate_ids or pid in evidence
-                or not isinstance(quote, str) or len(quote.strip()) < 8
-                or quote not in eligible[pid]["description"] or not eligible[pid].get("source_url")):
+                or not isinstance(quote, str) or len(quote.strip()) < 8):
             rejected_count += 1
             continue
+        product = eligible[pid]
+        if not (quote in product["description"] and product.get("source_url")):
+            if pid not in synthetic_ids or quote not in synthetic_facts.get(pid, ""):
+                rejected_count += 1
+                continue
+            synthetic_evidence[pid] = quote
         promoted.append(eligible[pid])
         evidence[pid] = quote
     if not candidate_ids:
@@ -100,6 +112,8 @@ def verify_workflow_output(products, outputs):
         status = "no_verified_evidence"
     else:
         status = "ok"
+    if synthetic_facts is not None:
+        trace["synthetic_evidence"] = synthetic_evidence
     return promoted + [p for p in products if p["id"] not in evidence], {
         **trace, "status": status,
         "evidence": evidence,

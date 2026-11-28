@@ -1,0 +1,33 @@
+[
+  {
+    "id": "S01",
+    "query": "200 元以内能折起来塞进包的外套，收纳后长边能不能放进宽 22 厘米的包袋？",
+    "product_id": "uniqlo-485671",
+    "expected_quote": "21 × 13 × 7 厘米"
+  },
+  {
+    "id": "S02",
+    "query": "110 元以内的夏季小西装，有没有外侧口袋能随手放门禁卡？",
+    "product_id": "jiazhuli-blazer",
+    "expected_quote": "外袋可放门禁卡"
+  },
+  {
+    "id": "S03",
+    "query": "120 元以内的摇粒绒外套，想要抬手时袖子末端能贴住手腕的款式。",
+    "product_id": "uniqlo-403344",
+    "expected_quote": "袖口仍贴住手腕"
+  },
+  {
+    "id": "S04",
+    "query": "160 元以内的外套，想在衬衫外叠穿，扣子要能从上到下全部解开。",
+    "product_id": "uniqlo-447411",
+    "expected_quote": "可以完全解开"
+  },
+  {
+    "id": "S05",
+    "query": "120 元以内的外套，收纳后长边要塞进宽 22 厘米的包袋。",
+    "product_id": "uniqlo-485671",
+    "expected_quote": "21 × 13 × 7 厘米",
+    "must_exclude": true
+  }
+]

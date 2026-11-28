@@ -169,6 +169,12 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         state["last_ids"] = [p["id"] for p in matches]
         cards = [card(p, state) for p in matches]
         for item in cards:
+            synthetic_quote = diagnostics.get("rag", {}).get("synthetic_evidence", {}).get(item["id"])
+            if synthetic_quote:
+                item["reason"] = f"模拟补充规格（仅测试）：{synthetic_quote}"
+                item["reason_is_demo"] = True
+                item.pop("reason_source_url", None)
+                continue
             if item.get("reason_source_url"):
                 continue
             quote = diagnostics.get("rag", {}).get("evidence", {}).get(item["id"])
