@@ -1,0 +1,107 @@
+"""Dify retrieval and evidence ranking over the current room catalog."""
+import json
+import os
+import urllib.request
+from time import perf_counter
+from urllib.error import HTTPError
+
+
+def run_workflow(query, state, products, session_id):
+    if not products:
+        return products, {"status": "no_eligible_products", "elapsed_ms": 0}
+    base = os.getenv("DIFY_BASE_URL")
+    key = os.getenv("DIFY_RAG_API_KEY")
+    if not base or not key:
+        return products, {"status": "not_configured", "elapsed_ms": 0}
+
+    preferences = [state.get("category"), *state.get("terms", [])]
+    query_context = "、".join(preference for preference in preferences if preference)
+    eligible = [{"product_id": p["id"], "name": p["name"], "description": p["description"]} for p in products]
+    payload = json.dumps({
+        "inputs": {
+            "query": f"{query}\n已确认的品类和偏好：{query_context}" if query_context else query,
+            "eligible_json": json.dumps(eligible, ensure_ascii=False),
+        },
+        "response_mode": "blocking",
+        "user": session_id,
+    }, ensure_ascii=False).encode()
+    started = perf_counter()
+    try:
+        request = urllib.request.Request(base.rstrip("/") + "/workflows/run", payload, {
+            "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+        })
+        with urllib.request.urlopen(request, timeout=18) as response:
+            result = json.load(response)
+        run = result.get("data") if isinstance(result, dict) else None
+        if not isinstance(run, dict):
+            raise ValueError("Missing workflow data")
+        if run.get("status") != "succeeded":
+            return products, {"status": "workflow_failed", "elapsed_ms": elapsed_ms(started)}
+        ranked, trace = verify_workflow_output(products, run.get("outputs"))
+        return ranked, {**trace, "elapsed_ms": elapsed_ms(started), "tokens": run.get("total_tokens")}
+    except HTTPError as error:
+        error.close()
+        return products, {"status": f"http_{error.code}", "elapsed_ms": elapsed_ms(started)}
+    except OSError:
+        return products, {"status": "network_error", "elapsed_ms": elapsed_ms(started)}
+    except ValueError:
+        return products, {"status": "invalid_response", "elapsed_ms": elapsed_ms(started)}
+
+
+def elapsed_ms(started):
+    return round((perf_counter() - started) * 1000)
+
+
+def read_array(text):
+    if not isinstance(text, str):
+        raise ValueError("Expected a JSON array encoded as text")
+    text = text.strip()
+    if text.startswith("```json\n") and text.endswith("```"):
+        text = text[len("```json\n"):-3]
+    data = json.loads(text)
+    if not isinstance(data, list):
+        raise ValueError("Expected a JSON array")
+    return data
+
+
+def verify_workflow_output(products, outputs):
+    if not isinstance(outputs, dict):
+        raise ValueError("Missing workflow outputs")
+    retrieved = read_array(outputs.get("retrieved_ids_json"))
+    if any(not isinstance(item, str) for item in retrieved):
+        raise ValueError("Invalid retrieved product ID")
+    retrieved = list(dict.fromkeys(retrieved))[:20]
+    eligible = {p["id"]: p for p in products}
+    eligible_retrieved_ids = [pid for pid in retrieved if pid in eligible]
+    candidate_ids = set(eligible_retrieved_ids[:8])
+    trace = {"retrieved_ids": retrieved, "eligible_retrieved_ids": eligible_retrieved_ids}
+    if "recommendations_json" not in outputs:
+        raise ValueError("Missing recommendation output")
+    try:
+        recommendations = read_array(outputs["recommendations_json"])
+    except ValueError:
+        return products, {**trace, "status": "invalid_generation"}
+    promoted = []
+    evidence = {}
+    rejected_count = 0
+    for item in recommendations[:3]:
+        pid = item.get("product_id") if isinstance(item, dict) else None
+        quote = item.get("evidence") if isinstance(item, dict) else None
+        if (not isinstance(pid, str) or pid not in candidate_ids or pid in evidence
+                or not isinstance(quote, str) or len(quote.strip()) < 8
+                or quote not in eligible[pid]["description"] or not eligible[pid].get("source_url")):
+            rejected_count += 1
+            continue
+        promoted.append(eligible[pid])
+        evidence[pid] = quote
+    if not candidate_ids:
+        status = "no_eligible_retrieval"
+    elif not evidence:
+        status = "no_verified_evidence"
+    else:
+        status = "ok"
+    return promoted + [p for p in products if p["id"] not in evidence], {
+        **trace, "status": status,
+        "evidence": evidence,
+        "rejected_count": rejected_count,
+    }

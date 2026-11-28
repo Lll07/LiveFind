@@ -1,0 +1,10 @@
+[
+  {"id":"R01","group":"便携细节","turns":[{"query":"200元以内的外套，想能叠起来塞进包里方便带走","state":{"category":"外套","max_price":200},"acceptable":["uniqlo-485671"]}]},
+  {"id":"R02","group":"功能细节","turns":[{"query":"250元以内的裙子，我想随身放钥匙，要有口袋","state":{"category":"裙装","max_price":250},"acceptable":["uniqlo-458117","uniqlo-459246"]}]},
+  {"id":"R03","group":"版型细节","turns":[{"query":"150元以内的裤子，裤脚别拖地，想露一点脚踝","state":{"category":"裤装","max_price":150},"acceptable":["giordano-05426696"]}]},
+  {"id":"R04","group":"面料细节","turns":[{"query":"150元以内的裤子，想要亚麻混纺，腰上能抽紧","state":{"category":"裤装","max_price":150},"acceptable":["uniqlo-473791"]}]},
+  {"id":"R05","group":"运动用途","turns":[{"query":"200元以内的上衣，跑步出汗想干得快一点","state":{"category":"上衣","max_price":200},"acceptable":["anta-run","anta-land-t"]}]},
+  {"id":"R06","group":"连续追问","turns":[{"query":"150元以内的上衣","state":{"category":"上衣","max_price":150},"acceptable":["easysafe-yp16c078","hla-white-shirt","uniqlo-474404","uniqlo-483576","uniqlo-474408","uniqlo-433622","polo-white","anta-run","bbab-henley"]},{"query":"白色的，正式一些，面试那天穿","state":{"category":"上衣","color":"白","max_price":150},"acceptable":["polo-white","hla-white-shirt"]}]},
+  {"id":"R07","group":"无结果预算","turns":[{"query":"20元以内、想要可以折叠收纳的外套","state":{"category":"外套","max_price":20},"acceptable":[]}]},
+  {"id":"R08","group":"规格与价格边界","turns":[{"query":"53.50元以内的深灰色裙子，要4XL码","state":{"category":"裙装","max_price":53.5,"color":"灰","size":"4XL"},"acceptable":["easysafe-yp20b177"]}]}
+]

@@ -30,7 +30,7 @@ def convert(source, target, count=80):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("articles_csv")
-    parser.add_argument("--output", default="data/products.json")
+    parser.add_argument("--output", default="data/products.hm.json")
     parser.add_argument("--count", type=int, default=80)
     args = parser.parse_args()
     print(f"Imported {convert(args.articles_csv, args.output, args.count)} products")

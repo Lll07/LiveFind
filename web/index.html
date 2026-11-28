@@ -5,15 +5,15 @@
 <header class="top"><div class="brand"><span class="mark">✦</span><div><b>LiveFind</b><small>直播间 AI 智能找货</small></div></div><span class="top-label">产品原型 · 模拟直播间</span></header>
 <main class="layout">
   <section class="live">
-    <div class="stage"><div class="stage-top"><span class="live-badge">● LIVE 模拟直播</span><span>轻松穿搭研究所</span></div><div class="stage-center"><span class="hanger">✳</span><h1>找到适合你的<br><em>那一件</em></h1><p>80 件服装商品 · 当前直播间</p></div><div class="stage-bottom"><span>✦ 本场上新</span><span>无需翻找购物车</span></div></div>
-    <div class="intro"><p class="eyebrow">THE ROOM</p><h2>边看直播，边找到心仪商品。</h2><p>描述预算、场景或版型，AI 会从本直播间的在售商品里筛选，并带你定位到商品卡。</p><div class="disclaimer">演示商品、价格和库存均为模拟数据；不代表抖音实时直播间。</div></div>
+    <div class="stage"><div class="stage-top"><span class="live-badge">● LIVE 模拟直播</span><span>轻松穿搭研究所</span></div><div class="stage-center"><span class="hanger">✳</span><h1>找到适合你的<br><em>那一件</em></h1><p><span id="stage-count">—</span> 件服装商品 · 当前直播间</p></div><div class="stage-bottom"><span>✦ 本场上新</span><span>无需翻找购物车</span></div></div>
+    <div class="intro"><p class="eyebrow">THE ROOM</p><h2>边看直播，边找到心仪商品。</h2><p>描述预算、场景或版型，AI 会从当前商品池筛选并定位商品卡。</p><div class="disclaimer">商品信息来自天猫相关公开资料。标价为历史参考价，挂车和库存为演示设置。</div></div>
   </section>
-  <section class="shop"><div class="shop-head"><div><p class="eyebrow">SHOPPING BAG</p><h2>直播间购物车 <span id="count">80</span></h2></div><button id="toggle" class="text-button">查看全部商品 ↓</button></div>
+  <section class="shop"><div class="shop-head"><div><p class="eyebrow">SHOPPING BAG</p><h2>直播间购物车 <span id="count">—</span></h2></div><button id="toggle" class="text-button">查看全部商品 ↓</button></div>
     <div class="assistant"><div class="assistant-heading"><span class="avatar">✦</span><div><strong>AI 找商品</strong><small>只从当前直播间筛选</small></div><span class="online">在线</span></div>
       <div id="messages" class="messages"><div class="bubble ai">你好，告诉我你想找什么？可以说预算、场景、版型、颜色或尺码。</div></div>
-      <div class="chips"><button data-query="150元以内适合梨形身材、显瘦的裤子">梨形身材的裤子</button><button data-query="200元以内适合上班穿的外套">通勤外套</button><button data-query="有没有浅色、适合夏天的？">浅色夏装</button><button id="compare-button" type="button">对比已选商品 (0)</button></div>
+      <div class="chips"><button data-query="150元以内适合上班穿的裤子">通勤裤装</button><button data-query="200元以内在太阳底下排队不容易晒着的外套">户外防晒</button><button data-query="150元以内的白色上衣">白色上衣</button><button id="compare-button" type="button">对比已选商品 (0)</button></div>
       <form id="chat-form"><input id="query" placeholder="例如：150 元以内、适合夏天的裤子" autocomplete="off" aria-label="输入购物需求"><button type="submit">发送 ↗</button></form>
     </div>
     <div id="catalog" class="catalog"><div class="catalog-head"><h3>全部商品</h3><div class="filters"><button class="active" data-category="全部">全部</button><button data-category="裤装">裤装</button><button data-category="外套">外套</button><button data-category="上衣">上衣</button><button data-category="裙装">裙装</button></div></div><div id="products" class="products"></div></div>
   </section>
-</main><footer>LiveFind · AI 产品作品演示 · 当前商品池为虚构快照</footer><script src="/app.js"></script></body></html>
+</main><footer>LiveFind · AI 产品作品演示</footer><script src="/app.js"></script></body></html>

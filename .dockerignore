@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!livefind/
+!livefind/**/*.py
+!web/
+!web/**
+!data/
+!data/products.json
+!data/sku_inventory.json

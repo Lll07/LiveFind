@@ -1,26 +1,52 @@
+import math
 import re
 
+ROOM_ID = "demo-room"
 CATEGORIES = {
-    "裤装": ("裤", "牛仔", "阔腿", "西裤"),
+    "裤装": ("裤", "阔腿", "西裤"),
     "外套": ("外套", "西装", "风衣", "夹克", "开衫"),
     "上衣": ("上衣", "衬衫", "t恤", "短袖", "针织"),
     "裙装": ("裙",),
 }
-COLORS = ("黑", "白", "米", "蓝", "灰", "粉", "绿", "咖", "棕")
-STYLES = ("通勤", "上班", "夏天", "夏季", "轻薄", "显瘦", "梨形", "小个子", "高腰", "宽松", "垂感", "休闲", "防晒")
+COLORS = ("黑", "白", "米", "蓝", "灰", "粉", "绿", "咖", "棕", "红", "紫", "黄")
+COLOR_GROUPS = {"浅色": ("白", "米", "粉", "浅蓝", "浅灰"), "深色": ("黑", "深蓝", "咖", "棕", "深灰")}
+STYLES = ("通勤", "上班", "夏天", "夏季", "轻薄", "显瘦", "梨形", "小个子", "高腰", "宽松", "垂感", "休闲", "防晒", "运动", "户外")
+TERM_ALIASES = {"上班": "通勤", "夏季": "夏天"}
+SIZE_PATTERN = r"(?:\d{3}/\d{2}[A-Z]|[2-9]XL|X{1,3}L|XS|S|M|L)"
+PRICE_PATTERN = r"\d{1,5}(?:\.\d{1,2})?"
+BUDGET_CLEAR = ("不限预算", "不限制预算", "预算不限", "价格不限")
+SUN_PROTECTION_REQUEST = r"(?:防晒|防紫外线|不(?:容易|想|要)?晒(?:着|到|伤|黑)|[挡遮](?:住)?(?:太阳|阳光))"
+SUN_PROTECTION_OPTIONAL = re.compile(
+    rf"(?:不用|不需要|不要求|不必|无需|不要){SUN_PROTECTION_REQUEST}|{SUN_PROTECTION_REQUEST}(?:不限|无所谓|不重要)"
+)
+SUN_PROTECTION_CLAIM = re.compile(r"(?<![不无])防(?:晒|紫外线)")
+
+
+def valid_budget(value):
+    return type(value) in (int, float) and 0 <= value <= 99999.99 and math.isfinite(value)
 
 
 def parse_query(query, previous=None, dify=None):
     state = dict(previous or {})
     q = query.strip().lower()
-    number = re.search(r"(?:预算|价格|不超过|低于|以内|以下|最多|至多|少于)\s*[¥￥]?\s*(\d{2,5})|[¥￥]?\s*(\d{2,5})\s*元?\s*(?:以内|以下|以下的|以下就行)", q)
-    if number:
-        state["max_price"] = int(number.group(1) or number.group(2))
-    elif "不限预算" in q or "不限制预算" in q:
+    number = re.search(
+        r"(?:(?:预算|价格)\s*(?:(?:改成|改为|调整到)\s*)?)?"
+        rf"(?P<operator>不超过|低于|以内|以下|最多|至多|少于|小于)\s*[¥￥]?\s*(?P<prefix>{PRICE_PATTERN})(?![\d.])"
+        rf"|(?:预算|价格)\s*(?:(?:改成|改为|调整到)\s*)?[¥￥]?\s*(?P<budget>{PRICE_PATTERN})(?![\d.])"
+        rf"|(?<![\d.])[¥￥]?\s*(?P<suffix>{PRICE_PATTERN})\s*元?\s*(?:以内|以下)", q)
+    budget_cleared = any(phrase in q for phrase in BUDGET_CLEAR)
+    if budget_cleared:
         state.pop("max_price", None)
-    if "更便宜" in q and previous and previous.get("last_price"):
-        state["max_price"] = previous["last_price"] - 1
-    for category, words in CATEGORIES.items():
+        state.pop("price_exclusive", None)
+    elif number:
+        state["max_price"] = float(number.group("prefix") or number.group("budget") or number.group("suffix"))
+        state["price_exclusive"] = number.group("operator") in ("低于", "少于", "小于")
+    elif "更便宜" in q and previous and previous.get("last_price"):
+        state["max_price"] = previous["last_price"]
+        state["price_exclusive"] = True
+    categories = ("裙装", "裤装", "外套", "上衣")  # Prefer the final garment type in 衬衫连衣裙.
+    for category in categories:
+        words = CATEGORIES[category]
         if any(word in q for word in words):
             state["category"] = category
             break
@@ -38,74 +64,141 @@ def parse_query(query, previous=None, dify=None):
     if "颜色不限" in q:
         state.pop("color", None)
         state.pop("color_group", None)
-    for size in ("XS", "S", "M", "L", "XL", "XXL"):
-        if re.search(r"(?<![a-z])" + size.lower() + r"(?:码|号|\b)", q):
-            state["size"] = size
-            break
+    size = re.search(rf"(?<![a-z0-9])({SIZE_PATTERN})(?:码|号|\b)", q, re.IGNORECASE)
+    if size:
+        state["size"] = size.group(1).upper()
     if "尺码不限" in q:
         state.pop("size", None)
     terms = list(state.get("terms", []))
     for term in STYLES:
-        if term in q and term not in terms:
-            terms.append(term)
+        canonical_term = TERM_ALIASES.get(term, term)
+        if term in q and canonical_term not in terms:
+            terms.append(canonical_term)
+    sun_protection_optional = SUN_PROTECTION_OPTIONAL.search(q)
+    if sun_protection_optional:
+        terms = [term for term in terms if term != "防晒"]
+    elif re.search(SUN_PROTECTION_REQUEST, q) and "防晒" not in terms:
+        terms.append("防晒")
     if "风格不限" in q or "清除偏好" in q:
         terms = []
     state["terms"] = terms
-    # Dify only supplies soft semantic labels and explicit fields. The local parser
-    # retains authority over numeric constraints and product eligibility.
+    # The model supplements the rule parser. Do not overwrite an explicit or saved cap.
     if isinstance(dify, dict):
-        allowed = {"category": CATEGORIES, "color": COLORS, "color_group": ("浅色", "深色"), "size": ("XS", "S", "M", "L", "XL", "XXL")}
+        model_budget = dify.get("max_price")
+        budget_words = ("预算", "不超过", "低于", "以内", "以下", "最多", "至多", "少于", "小于")
+        if (not budget_cleared and "max_price" not in state and valid_budget(model_budget)
+                and any(word in q for word in budget_words)):
+            state["max_price"] = model_budget
+            state["price_exclusive"] = any(word in q for word in ("低于", "少于", "小于"))
+        allowed = {"category": CATEGORIES, "color": COLORS, "color_group": ("浅色", "深色")}
         for key, values in allowed.items():
+            if key in ("color", "color_group") and ("颜色不限" in q or "color" in state or "color_group" in state):
+                continue
             value = dify.get(key)
-            if value in values and key not in state:
+            if isinstance(value, str) and value in values and key not in state:
                 state[key] = value
-        for term in dify.get("terms", []) if isinstance(dify.get("terms"), list) else []:
-            if term in STYLES and term not in state["terms"]:
-                state["terms"].append(term)
+        size = dify.get("size")
+        if "尺码不限" not in q and "size" not in state and isinstance(size, str) and re.fullmatch(SIZE_PATTERN, size):
+            state["size"] = size
+        if "风格不限" not in q and "清除偏好" not in q and isinstance(dify.get("terms"), list):
+            for term in dify["terms"]:
+                if term in STYLES and not (term == "防晒" and sun_protection_optional):
+                    canonical_term = TERM_ALIASES.get(term, term)
+                    if canonical_term not in state["terms"]:
+                        state["terms"].append(canonical_term)
     return state
 
 
 def search(products, state, limit=3):
     eligible = []
+    budget = state.get("max_price")
+    color_group = COLOR_GROUPS.get(state.get("color_group"))
     for p in products:
-        if p["room_id"] != "demo-room" or not p["on_sale"] or p["stock"] <= 0:
+        if p["room_id"] != ROOM_ID or not p["on_sale"] or p["stock"] <= 0:
             continue
-        if state.get("max_price") is not None and p["price"] > state["max_price"]:
+        if budget is not None and (p["price"] > budget or (state.get("price_exclusive") and p["price"] == budget)):
             continue
         if state.get("category") and p["category"] != state["category"]:
             continue
         if state.get("color") and not any(state["color"] in c for c in p["colors"]):
             continue
-        if state.get("color_group") == "浅色" and not any(c in ("白", "米", "粉", "浅蓝", "浅灰") for c in p["colors"]):
-            continue
-        if state.get("color_group") == "深色" and not any(c in ("黑", "深蓝", "咖", "棕", "深灰") for c in p["colors"]):
+        if color_group and not any(c in color_group for c in p["colors"]):
             continue
         if state.get("size") and state["size"] not in p["sizes"]:
             continue
-        terms = state.get("terms", [])
+        eligible.append(p)
+    return rank_products(eligible, state, limit)
+
+
+def sun_protection_evidence(product):
+    detail_source = product.get("detail_source_url") or product.get("source_url")
+    if detail_source:
+        for sentence in re.split(r"(?<=[。！？；])", product["description"]):
+            if SUN_PROTECTION_CLAIM.search(sentence):
+                return sentence.strip(), detail_source
+    source = product.get("source_url")
+    if source and SUN_PROTECTION_CLAIM.search(product["name"]):
+        return product["name"], source
+    return None
+
+
+def rank_products(products, state, limit=3):
+    terms = state.get("terms", [])
+    scores = []
+    for p in products:
+        if "防晒" in terms and not sun_protection_evidence(p):
+            continue
         hay = " ".join([p["name"], p["description"], *p["tags"]])
         score = sum(2 if t in p["tags"] else 1 if t in hay else 0 for t in terms)
-        eligible.append((score, p))
-    eligible.sort(key=lambda item: (-item[0], item[1]["price"], item[1]["id"]))
-    return [p for _, p in eligible[:limit]]
+        scores.append((score, p))
+    scores.sort(key=lambda item: (-item[0], item[1]["price"], item[1]["id"]))
+    return [p for _, p in scores[:limit]]
 
 
-def recommend(products, query, previous=None, dify=None):
+def recommend(products, query, previous=None, dify=None, rerank=None, *, eligible_query=None):
     state = parse_query(query, previous, dify)
-    matches = search(products, state)
+    limit = None if rerank else 3
+    matches = rank_products(eligible_query(state), state, limit) if eligible_query else search(products, state, limit)
+    diagnostics = {}
+    if rerank:
+        matches, trace = rerank(state, matches)
+        diagnostics["rag"] = trace
+        matches = matches[:3]
     if matches:
         state["last_price"] = matches[0]["price"]
         state["last_ids"] = [p["id"] for p in matches]
-        return {"reply": f"在当前直播间找到 {len(matches)} 件优先匹配的商品。价格、库存和在售状态已按演示快照校验。", "products": [card(p, state) for p in matches], "state": state, "no_result": False}
+        cards = [card(p, state) for p in matches]
+        for item in cards:
+            if item.get("reason_source_url"):
+                continue
+            quote = diagnostics.get("rag", {}).get("evidence", {}).get(item["id"])
+            if quote:
+                item["reason"] = f"资料依据：{quote}"
+                item["reason_source_url"] = item["detail_source_url"] if item.get("detail_source_url") else item["source_url"]
+            elif rerank:
+                item["reason"] = "补充候选。商品资料暂未确认是否满足你描述的细节。"
+        return {"reply": f"找到 {len(matches)} 件符合筛选条件的商品。预算按参考价筛选，库存与在售状态采用演示设置。", "products": cards, "state": state, "no_result": False, **diagnostics}
     state["last_ids"] = []
-    return {"reply": "当前直播间没有同时满足这些条件的在售商品。可以放宽预算、颜色或尺码后再试。", "products": [], "state": state, "no_result": True}
+    reply = "当前直播间没有同时满足这些条件的在售商品。可以放宽预算、颜色或尺码后再试。"
+    if "防晒" in state["terms"]:
+        reply = "当前直播间没有找到符合这些条件、且商品资料注明防晒的在售商品。可以调整预算或规格后再试。"
+    return {"reply": reply, "products": [], "state": state, "no_result": True, **diagnostics}
 
 
 def card(p, state):
+    if "防晒" in state.get("terms", []):
+        evidence = sun_protection_evidence(p)
+        if evidence:
+            quote, source_url = evidence
+            return {**p, "reason": f"商品资料：{quote}", "reason_source_url": source_url}
     reasons = [t for t in state.get("terms", []) if t in p["tags"] or t in p["description"]]
-    if not reasons:
-        reasons = [p["category"], p["material"]]
-    return {**p, "reason": "依据商品资料匹配：" + "、".join(reasons[:3]) + "。"}
+    if reasons:
+        reason = "资料匹配：" + "、".join(reasons[:3]) + "。"
+    elif state.get("terms"):
+        reason = "符合筛选条件，来源资料暂未确认所选风格偏好。"
+    else:
+        reason = "符合筛选条件。"
+    return {**p, "reason": reason}
 
 
 def compare(products, ids):

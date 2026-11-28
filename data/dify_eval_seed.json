@@ -1,0 +1,11 @@
+[
+  {"id":"D01","group":"精确条件","turns":[{"query":"150元以内的黑色XS码连衣裙","state":{"category":"裙装","size":"XS","color":"黑","max_price":150},"acceptable":["uniqlo-457823"]}]},
+  {"id":"D02","group":"口语需求","turns":[{"query":"想要一件在太阳底下排队不容易晒着的外套，200元以内","state":{"category":"外套","max_price":200},"terms":["防晒"],"acceptable":["uniqlo-485671","camel-a33ba6b049","beneunder-24ss0201142"]}]},
+  {"id":"D03","group":"口语需求","turns":[{"query":"想买坐办公室穿的裤子，150元以内","state":{"category":"裤装","max_price":150},"terms":["通勤"],"acceptable":["uniqlo-436176"]}]},
+  {"id":"D04","group":"连续追问","turns":[{"query":"150元以内适合上班穿的上衣","state":{"category":"上衣","max_price":150},"acceptable":["polo-white","bbab-henley","easysafe-yp16c078","hla-white-shirt"]},{"query":"有没有白色的？","state":{"category":"上衣","max_price":150,"color":"白"},"acceptable":["polo-white","hla-white-shirt"]}]},
+  {"id":"D05","group":"连续追问","turns":[{"query":"150元以内黑色XS码的裙子","state":{"category":"裙装","max_price":150,"color":"黑","size":"XS"},"acceptable":["uniqlo-457823"]},{"query":"颜色不限，尺码不限，预算改成100","state":{"category":"裙装","max_price":100,"color":null,"color_group":null,"size":null},"acceptable":["easysafe-yp20b177","uniqlo-446245"]}]},
+  {"id":"D06","group":"无结果","turns":[{"query":"20元以内的外套","state":{"category":"外套","max_price":20},"acceptable":[]}]},
+  {"id":"D07","group":"预算边界","turns":[{"query":"53.50元以内的裙子","state":{"category":"裙装","max_price":53.5,"price_exclusive":false},"acceptable":["easysafe-yp20b177"]}]},
+  {"id":"D08","group":"预算边界","turns":[{"query":"预算低于53.50元的裙子","state":{"category":"裙装","max_price":53.5,"price_exclusive":true},"acceptable":[]}]},
+  {"id":"D09","group":"中文预算","turns":[{"query":"办公室穿的衣服，预算一百以内","state":{"category":null,"max_price":100},"terms":["通勤"],"acceptable":["uniqlo-436176","jiazhuli-blazer","easysafe-yp16c078","hla-white-shirt","easysafe-yp20b177","uniqlo-446245"]}]}
+]

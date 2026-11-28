@@ -3,13 +3,121 @@ let products = [], sessionId = null, category = '全部';
 const selected = new Set();
 const messages = $('#messages');
 function bubble(text, role='ai') { const el=document.createElement('div'); el.className=`bubble ${role}`; el.textContent=text; messages.append(el); messages.scrollTop=messages.scrollHeight; }
-function renderCatalog() { const list=category==='全部'?products:products.filter(p=>p.category===category); $('#products').replaceChildren(...list.map(p=>{const el=document.createElement('article');el.className='product';el.id=`product-${p.id}`;const art=document.createElement('div');art.className='product-art';art.textContent=({裤装:'♧',外套:'✳',上衣:'✦',裙装:'❋'})[p.category];const body=document.createElement('div');body.className='product-body';const small=document.createElement('small');small.textContent=`${p.number}号 · ${p.category}${p.stock<=0||!p.on_sale?' · 暂不可售':''}`;const name=document.createElement('b');name.textContent=p.name;const price=document.createElement('span');price.textContent=`¥${p.price}`;body.append(small,name,price);el.append(art,body);return el;})); }
+function renderCatalog() {
+  const list = category === '全部' ? products : products.filter(p => p.category === category);
+  $('#products').replaceChildren(...list.map(p => {
+    const card = document.createElement('article');
+    card.className = 'product';
+    card.id = `product-${p.id}`;
+
+    const art = document.createElement('div');
+    art.className = 'product-art';
+    art.textContent = ({裤装: '♧', 外套: '✳', 上衣: '✦', 裙装: '❋'})[p.category];
+    const body = document.createElement('div');
+    body.className = 'product-body';
+    const label = document.createElement('small');
+    label.textContent = `${p.number}号 · ${p.category}${p.stock <= 0 || !p.on_sale ? ' · 演示缺货' : ''}`;
+    const name = document.createElement('b');
+    name.textContent = p.name;
+    name.title = p.name;
+    const price = document.createElement('span');
+    price.textContent = `参考 ¥${p.price}`;
+
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = '商品资料';
+    const description = document.createElement('p');
+    description.textContent = p.description;
+    details.append(summary, description);
+    if (p.material || p.colors.length || p.sizes.length) {
+      const facts = document.createElement('p');
+      facts.textContent = [p.material, p.colors.join('、'), p.sizes.join('、')].filter(Boolean).join(' · ');
+      details.append(facts);
+    }
+    for (const [url, text] of [[p.source_url, '商品与价格来源 ↗'], [p.detail_source_url, '品牌规格资料 ↗']]) {
+      if (!url) continue;
+      const source = document.createElement('a');
+      source.href = url;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      source.textContent = text;
+      details.append(source);
+    }
+    body.append(label, name, price, details);
+    card.append(art, body);
+    return card;
+  }));
+}
 function locate(id) {const p=products.find(x=>x.id===id);if(!p)return;category=p.category;document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('active',b.dataset.category===category));renderCatalog();const el=document.getElementById(`product-${id}`);el?.scrollIntoView({behavior:'smooth',block:'center'});el?.classList.add('highlight');setTimeout(()=>el?.classList.remove('highlight'),3500);}
-function resultCard(p) {const el=document.createElement('div');el.className='result';const row=document.createElement('div');row.className='row';const title=document.createElement('strong');title.textContent=p.name;const num=document.createElement('span');num.className='num';num.textContent=`${p.number}号`;row.append(title,num);const why=document.createElement('p');why.textContent=p.reason;const foot=document.createElement('div');foot.className='row';const price=document.createElement('span');price.className='price';price.textContent=`¥${p.price}`;const actions=document.createElement('div');const select=document.createElement('button');select.textContent=selected.has(p.id)?'取消对比':'加入对比';select.onclick=()=>{if(selected.has(p.id))selected.delete(p.id);else if(selected.size<3)selected.add(p.id);else {bubble('最多比较 3 件商品。');return}select.textContent=selected.has(p.id)?'取消对比':'加入对比';$('#compare-button').textContent=`对比已选商品 (${selected.size})`};const btn=document.createElement('button');btn.textContent='定位商品 ↗';btn.onclick=()=>locate(p.id);actions.append(select,btn);foot.append(price,actions);el.append(row,why,foot);messages.append(el);}
+function resultCard(p) {
+  const el = document.createElement('div');
+  el.className = 'result';
+  const row = document.createElement('div');
+  row.className = 'row';
+  const title = document.createElement('strong');
+  title.textContent = p.name;
+  const number = document.createElement('span');
+  number.className = 'num';
+  number.textContent = `${p.number}号`;
+  row.append(title, number);
+
+  const reason = document.createElement('p');
+  reason.textContent = p.reason;
+  if (p.reason_source_url) {
+    const source = document.createElement('a');
+    source.href = p.reason_source_url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.textContent = '查看依据 ↗';
+    reason.append(' ', source);
+  }
+
+  const foot = document.createElement('div');
+  foot.className = 'row';
+  const price = document.createElement('span');
+  price.className = 'price';
+  price.textContent = `参考 ¥${p.price}`;
+  const actions = document.createElement('div');
+  const select = document.createElement('button');
+  select.textContent = selected.has(p.id) ? '取消对比' : '加入对比';
+  select.onclick = () => {
+    if (selected.has(p.id)) selected.delete(p.id);
+    else if (selected.size < 3) selected.add(p.id);
+    else {
+      bubble('最多比较 3 件商品。');
+      return;
+    }
+    select.textContent = selected.has(p.id) ? '取消对比' : '加入对比';
+    $('#compare-button').textContent = `对比已选商品 (${selected.size})`;
+  };
+  const locateButton = document.createElement('button');
+  locateButton.textContent = '定位商品 ↗';
+  locateButton.onclick = () => locate(p.id);
+  actions.append(select, locateButton);
+  foot.append(price, actions);
+  el.append(row, reason, foot);
+  messages.append(el);
+}
 async function ask(query) {bubble(query,'user');$('#query').value='';const button=$('#chat-form button');button.disabled=true;button.textContent='查找中…';try{const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,session_id:sessionId})});const data=await res.json();if(!res.ok)throw Error(data.error||'请求失败');sessionId=data.session_id;bubble(data.reply);data.products.forEach(resultCard);}catch(e){bubble(`暂时无法查找：${e.message}`)}finally{button.disabled=false;button.textContent='发送 ↗';messages.scrollTop=messages.scrollHeight;}}
-fetch('/api/products').then(r=>r.json()).then(data=>{products=data.products;$('#count').textContent=products.length;renderCatalog()}).catch(()=>bubble('商品列表加载失败，请刷新页面。'));
+fetch('/api/products').then(r=>r.json()).then(data=>{products=data.products;$('#count').textContent=products.length;$('#stage-count').textContent=products.length;renderCatalog()}).catch(()=>bubble('商品列表加载失败，请刷新页面。'));
 $('#chat-form').addEventListener('submit',e=>{e.preventDefault();const q=$('#query').value.trim();if(q)ask(q)});
 document.querySelectorAll('.chips button[data-query]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.query)));
-$('#compare-button').addEventListener('click',async()=>{if(selected.size<2){bubble('请先在推荐结果中选择至少 2 件商品。');return}try{const res=await fetch('/api/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:[...selected]})});const data=await res.json();bubble(data.reply);data.products.forEach(p=>bubble(`${p.number}号 ${p.name}｜¥${p.price}｜${p.material}｜颜色：${p.colors.join('、')}｜尺码：${p.sizes.join('、')}`));}catch(e){bubble('暂时无法比较商品。')}});
+$('#compare-button').addEventListener('click', async () => {
+  if (selected.size < 2) {
+    bubble('请先在推荐结果中选择至少 2 件商品。');
+    return;
+  }
+  try {
+    const res = await fetch('/api/compare', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ids: [...selected]})
+    });
+    if (!res.ok) throw Error('对比失败');
+    const data = await res.json();
+    bubble(data.reply);
+    data.products.forEach(p => bubble(`${p.number}号 ${p.name}｜参考 ¥${p.price}｜材质：${p.material || '未收录'}｜颜色：${p.colors.join('、') || '未收录'}｜尺码：${p.sizes.join('、') || '未收录'}`));
+  } catch (e) {
+    bubble('暂时无法比较商品。');
+  }
+});
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));renderCatalog()}));
 $('#toggle').addEventListener('click',()=>$('#catalog').scrollIntoView({behavior:'smooth'}));

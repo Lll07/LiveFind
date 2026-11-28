@@ -17,54 +17,52 @@ python3 -m unittest discover -s tests -v
 python3 evaluate.py
 ```
 
+服务首次启动从 `data/products.json` 初始化 `data/livefind.sqlite3`。商品列表、对比和搜索都读取 SQLite。更新商品快照和同步 Dify 知识库的步骤见[商品数据库说明](docs/catalog.md#后端数据库)。
+
 ## 演示路径
 
-1. 输入“150元以内适合梨形身材、显瘦的裤子”。
-2. 追问“有没有浅色、适合夏天的？”，观察预算和品类保留。
+1. 输入“150 元以内适合上班穿的上衣”。
+2. 追问“有没有白色的？”，观察预算和品类保留。
 3. 点击“定位商品”，跳到对应编号的购物车卡片。
 4. 选择两件推荐商品，点击“对比已选商品”。
-5. 输入“20元以内的外套”，观察无结果处理。
+5. 打开新会话输入“20 元以内的外套”，观察无结果处理。
 
 ## 系统边界
 
-演示商品池包含 80 件**虚构服装商品**。价格、库存、尺码和在售状态都不是抖音数据。项目没有接入抖音 API，也没有原生抖音直播间入口。推荐理由只引用数据中的商品标签和描述；“显瘦”“适合梨形”等属于资料标签，不构成穿着效果保证。
+默认商品池包含 43 条**公开天猫商品记录**。卡片提供产品资料和出处。预算按来源的历史参考价筛选，直播间挂车、在售与库存为演示设置。尺码、颜色或材质未知时保留缺失。项目用于模拟单个直播间的找货流程。 [数据说明](docs/catalog.md)
 
-当前检索是结构化过滤 + 标签匹配。尚未加入向量检索；在 80 件商品的 MVP 中，先用可解释基线评估语义检索是否值得增加。
+规则模式使用结构化过滤与标签匹配。配置可选的 Dify RAG Workflow 后，网页能用商品描述检索和经校验的依据调整排名。
 
 ## 公开数据集导入
 
-可使用 [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data) 的 `articles.csv` 替换虚构商品名称和描述：
+可使用 [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data) 的 `articles.csv` 另建实验数据：
 
 ```bash
-python3 scripts_import_hm.py /path/to/articles.csv --output data/products.json --count 80
+python3 scripts_import_hm.py /path/to/articles.csv --output /tmp/livefind-hm.json --count 80
 ```
 
 导入器保留原始 `article_id`、名称、类别、颜色和描述。该数据集不含直播间挂车状态，导入后的**人民币价格、库存、尺码、直播间编号均为模拟值**，每条商品的 `source` 字段会写明。使用公开数据集时，需自行核对来源条款及对图片、品牌名称的使用要求。本仓库不再分发原始数据集。
 
 ## Dify 接入
 
-项目可选接入 Dify Chatflow 做自然语言需求抽取，配置见 [docs/dify.md](docs/dify.md)。程序始终本地执行硬性过滤和商品事实校验。没有 Dify 凭据时自动使用本地解析器，页面仍可完整演示。
+使用 [Dify Parameter Extractor](docs/parameter-extractor.md) 抽取预算、品类、颜色、尺码、用途和风格。商品资格与价格由后端校验。无 Dify 凭据时使用本地解析。`/api/chat` 中的 `dify.status` 可查看每轮调用。联调及评测见 [Dify 接入手册](docs/dify.md)。
+
+按 [RAG 接入指南](docs/rag.md) 导入商品资料、搭建独立 Workflow，再配置 `DIFY_RAG_API_KEY` 启用。项目提供三组对照和[面试证据模板](docs/interview.md)。
+
+按 [Agent 接入指南](docs/agent.md) 配置 `DIFY_AGENT_API_KEY` 后，模型可以选择找货、查详情、对比或追问。后端执行工具并记录轨迹，支持同一轮「先找货，再对比」。
 
 ## API
 
 - `GET /api/products`：当前模拟直播间商品池。
 - `POST /api/chat`：`{"query":"150元以内的裤子","session_id":null}`；返回商品卡与会话 ID。
 - `POST /api/compare`：`{"ids":["demo-001","demo-002"]}`。
+- `POST /api/tools/check-stock`：`{"product_id":"uniqlo-485671","color":"白","size":"M"}`；按同一条 SKU 记录返回 `stock_status`（`in_stock`、`out_of_stock` 或 `unknown`）和 `is_demo`。
 - `GET /api/health`：服务状态与 Dify 配置状态。
 
 ## 评测计划
 
-`evaluate.py` 仅做可复现的**约束符合率审计**，不代表用户测试或推荐相关性。后续使用真实商家授权的某场直播挂车快照时，需记录采集时间、商品 ID、价格、库存和权限范围，再进行传统浏览、关键词搜索与 LiveFind 的同题任务对比。记录找货耗时、成功率、Top-3 命中率、事实错误率和点击率，避免声称已验证转化效果。
+`evaluate.py` 做基本的约束符合率审计。`python3 evaluate_dify.py` 使用一批种子题输出规则版的 Hit@3 等指标，配置 Dify 后可传 `--mode both` 做同题对比。种子题为演示样例，适合调试；用户研究和独立保留题需另行准备。若使用商家授权的直播商品快照，记录采集时间、商品 ID、价格、库存与权限范围。
 
 ## 发布状态
 
-这是可在本机运行的 MVP。Dify 云端凭据、真实直播间数据和 GitHub 仓库地址尚需在相应账户中配置。仓库不应提交 `.env` 或 API Key。
-
-连接 GitHub 账号并创建空仓库 `LiveFind` 后，在本目录运行：
-
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/LiveFind.git
-git push -u origin main
-```
-
-将 `YOUR_USERNAME` 替换为真实账号。当前提交已在本地 `main` 分支；上述命令需要有权限的 GitHub 登录或凭据。仓库演示可通过 README 的启动命令在本机复现。
+这是可在本机运行的 MVP。仓库中的商品和 SKU 库存样例足以复现演示。Dify 云端凭据和真实直播间数据在部署时单独配置，`.env` 和 API Key 不提交到仓库。

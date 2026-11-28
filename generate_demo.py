@@ -35,4 +35,4 @@ for i in range(80):
         "description": f"{base}，材质{material}；设计标签：{'、'.join(tags)}。",
         "source": "虚构演示商品；价格、库存、尺码、挂车状态均为模拟值",
     })
-Path("data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=2), encoding="utf-8")
+Path("data/products.synthetic.json").write_text(json.dumps(products, ensure_ascii=False, indent=2), encoding="utf-8")

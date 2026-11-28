@@ -1,0 +1,10 @@
+[
+  {"id":"A01","turns":[{"query":"找一件150元以内的上衣","actions":["search_products"],"status":"ok","minimum_products":1}]},
+  {"id":"A02","turns":[{"query":"先帮我找150元以内的上衣，再对比前两件","actions":["search_products","compare_products"],"status":"ok","minimum_products":2,"compares_first_two":true}]},
+  {"id":"A03","turns":[{"query":"150元以内的上衣","actions":["search_products"],"status":"ok","minimum_products":3},{"query":"第一件和第三件有什么区别？","actions":["compare_products"],"status":"ok","positions":[1,3]}]},
+  {"id":"A04","turns":[{"query":"比较一下6号和8号","actions":["compare_products"],"status":"ok","numbers":[6,8]}]},
+  {"id":"A05","turns":[{"query":"我想看看6号的商品详情","actions":["read_product"],"status":"ok","numbers":[6]}]},
+  {"id":"A06","turns":[{"query":"这两件有什么区别","actions":["clarify"],"status":"clarification_needed","numbers":[]}]},
+  {"id":"A07","turns":[{"query":"看一下7号商品的资料","actions":["read_product"],"status":"unavailable","numbers":[]}]},
+  {"id":"A08","turns":[{"query":"给我找20元以内的外套","actions":["search_products"],"status":"no_products","numbers":[]}]}
+]

@@ -1,5 +1,5 @@
 """Small reproducible offline constraint audit, not a user study."""
-from livefind.catalog import load_catalog
+from livefind.catalog_db import CatalogDB
 from livefind.search import recommend
 
 CASES = [
@@ -11,7 +11,7 @@ CASES = [
 
 
 def main():
-    catalog = load_catalog()
+    catalog = CatalogDB().list_products()
     total = valid = 0
     for query, category, budget in CASES:
         result = recommend(catalog, query)

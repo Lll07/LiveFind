@@ -19,20 +19,43 @@ class SearchTests(unittest.TestCase):
             self.assertIn(p["id"], {item["id"] for item in self.products})
 
     def test_followup_keeps_budget_and_category(self):
-        first = recommend(self.products, "150元以内的裤子")
-        second = recommend(self.products, "有没有浅色适合夏天的？", first["state"])
+        first = recommend(self.products, "150元以内的上衣")
+        second = recommend(self.products, "有没有白色的？", first["state"])
         self.assertEqual(second["state"]["max_price"], 150)
-        self.assertEqual(second["state"]["category"], "裤装")
-        self.assertTrue(all(p["price"] <= 150 for p in second["products"]))
+        self.assertEqual(second["state"]["category"], "上衣")
+        self.assertTrue(second["products"])
+        self.assertTrue(all(p["price"] <= 150 and "白" in p["colors"] for p in second["products"]))
 
     def test_no_result_never_invents_product(self):
         result = recommend(self.products, "20元以内的外套")
         self.assertTrue(result["no_result"])
         self.assertEqual(result["products"], [])
 
+    def test_implicit_sun_protection_requires_sourced_product_claim(self):
+        result = recommend(self.products, "200元以内在太阳底下排队不容易晒着的外套")
+        self.assertIn("防晒", result["state"]["terms"])
+        self.assertEqual([p["number"] for p in result["products"]], [6, 8, 9])
+        for product in result["products"]:
+            self.assertLessEqual(product["price"], 200)
+            self.assertTrue(product["reason_source_url"])
+
+    def test_sun_protection_does_not_fill_empty_results_with_ordinary_coats(self):
+        result = recommend(self.products, "100元以内的防晒外套")
+        self.assertTrue(result["no_result"])
+        self.assertEqual(result["products"], [])
+        self.assertIn("商品资料注明防晒", result["reply"])
+
+    def test_explicitly_waiving_sun_protection_clears_the_filter(self):
+        first = recommend(self.products, "200元以内的防晒外套")
+        result = recommend(self.products, "不用防晒", first["state"], {"terms": ["防晒"]})
+        self.assertNotIn("防晒", result["state"]["terms"])
+        self.assertEqual(result["state"]["max_price"], 200)
+        self.assertEqual(result["state"]["category"], "外套")
+        self.assertEqual(result["products"][0]["number"], 5)
+
     def test_compare_rejects_off_sale(self):
-        result = compare(self.products, ["demo-001", "demo-018", "demo-035"])
-        self.assertEqual([p["id"] for p in result["products"]], ["demo-001"])
+        result = compare(self.products, ["uniqlo-485671", "vvc-fitted-uv", "unknown"])
+        self.assertEqual([p["id"] for p in result["products"]], ["uniqlo-485671"])
 
     def test_dify_cannot_override_explicit_budget(self):
         result = recommend(self.products, "100元以内的裤子", dify={"max_price": 9999, "category": "外套"})

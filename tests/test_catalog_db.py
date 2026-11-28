@@ -1,0 +1,79 @@
+import io
+import json
+from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from livefind import server
+from livefind.catalog import load_catalog
+from livefind.catalog_db import CatalogDB
+from livefind.dify import Extraction
+
+
+def call_api(path, payload=None):
+    handler = server.Handler.__new__(server.Handler)
+    handler.path = path
+    replies = []
+    handler.send_json = lambda body, status=200: replies.append((body, status))
+    if payload is None:
+        handler.do_GET()
+    else:
+        request = json.dumps(payload).encode()
+        handler.headers = {"Content-Length": str(len(request))}
+        handler.rfile = io.BytesIO(request)
+        handler.do_POST()
+    return replies[0]
+
+
+class DatabaseCatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.catalog = CatalogDB(Path(self.directory.name) / "catalog.sqlite3")
+
+    def test_sql_combines_room_price_color_size_and_stock_filters(self):
+        seed = load_catalog()
+        variant = next(p for p in seed if p["id"] == "easysafe-yp20b177")
+        other_room = {**variant, "id": "other-room-skirt", "room_id": "other-room"}
+        self.catalog.replace([*seed, other_room])
+        self.assertEqual(self.catalog.list_products(), seed)
+
+        constraints = {"category": "裙装", "size": "4XL", "color": "灰", "max_price": 53.5}
+        self.assertEqual(self.catalog.eligible_products(constraints), [variant])
+        self.assertEqual(self.catalog.eligible_products({**constraints, "price_exclusive": True}), [])
+        self.assertEqual(self.catalog.eligible_products({**constraints, "color": "白"}), [])
+        self.assertNotIn("vvc-fitted-uv", [p["id"] for p in self.catalog.eligible_products({})])
+
+    def test_failed_snapshot_import_preserves_live_data(self):
+        seed = self.catalog.list_products()
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.catalog.replace([seed[0], seed[0]])
+        self.assertEqual(self.catalog.list_products(), seed)
+
+    def test_live_api_and_rag_candidates_share_database_state(self):
+        target = "uniqlo-485671"
+        candidates = []
+
+        def workflow(query, state, eligible, sid):
+            candidates.extend(product["id"] for product in eligible)
+            return eligible, {"status": "test_fallback"}
+
+        seed = self.catalog.list_products()
+        self.catalog.replace([{**p, "stock": 0} if p["id"] == target else p for p in seed])
+        with patch.object(server, "CATALOG", self.catalog), patch.object(server, "SESSIONS", {}), \
+                patch.object(server, "extract", return_value=Extraction("not_configured")), \
+                patch.object(server, "run_workflow", side_effect=workflow), \
+                patch.dict("os.environ", {"DIFY_RAG_API_KEY": "local-test"}):
+            listing, status = call_api("/api/products")
+            self.assertEqual(status, 200)
+            self.assertEqual(next(p for p in listing["products"] if p["id"] == target)["stock"], 0)
+            result, status = call_api("/api/chat", {"query": "200元以内的防晒外套"})
+            self.assertEqual(status, 200)
+            self.assertTrue(candidates)
+            self.assertNotIn(target, candidates)
+            self.assertNotIn(target, [p["id"] for p in result["products"]])
+            comparison, status = call_api("/api/compare", {"ids": [target, "camel-a33ba6b049"]})
+            self.assertEqual(status, 200)
+            self.assertEqual([p["id"] for p in comparison["products"]], ["camel-a33ba6b049"])

@@ -2,16 +2,28 @@ import json
 import os
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 from urllib.parse import urlparse
 
-from .catalog import ROOT, load_catalog
+from .agent import run_agent
+from .catalog import ROOT
+from .catalog_db import CatalogDB
 from .dify import extract
-from .search import compare, recommend
+from .rag import run_workflow
+from .search import ROOM_ID, compare, recommend
 
-PRODUCTS = load_catalog()
+CATALOG = CatalogDB()
 SESSIONS = {}
 WEB = ROOT / "web"
+
+
+def find_products(query, state, session_id):
+    extraction = extract(query, session_id)
+    rerank = None
+    if os.getenv("DIFY_RAG_API_KEY"):
+        rerank = lambda search_state, eligible: run_workflow(query, search_state, eligible, session_id)
+    answer = recommend([], query, state, extraction.conditions, rerank=rerank,
+                       eligible_query=CATALOG.eligible_products)
+    return {**answer, "dify": {"status": extraction.status, "elapsed_ms": extraction.elapsed_ms}}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -26,10 +38,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/products":
-            self.send_json({"room_id": "demo-room", "snapshot": "演示数据，非实时抖音商品", "products": PRODUCTS})
+            self.send_json({"room_id": ROOM_ID, "snapshot": "天猫公开商品资料与历史参考价，挂车和库存为演示设置", "products": CATALOG.list_products()})
             return
         if path == "/api/health":
-            self.send_json({"ok": True, "dify_configured": bool(os.getenv("DIFY_API_KEY") and os.getenv("DIFY_BASE_URL"))})
+            base = os.getenv("DIFY_BASE_URL")
+            self.send_json({"ok": True, "catalog_storage": "sqlite", "dify_configured": bool(os.getenv("DIFY_API_KEY") and base),
+                            "rag_configured": bool(os.getenv("DIFY_RAG_API_KEY") and base),
+                            "agent_configured": bool(os.getenv("DIFY_AGENT_API_KEY") and base)})
             return
         name = "index.html" if path == "/" else path.lstrip("/")
         file = (WEB / name).resolve()
@@ -54,30 +69,48 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, TypeError):
             self.send_json({"error": "JSON 格式错误"}, 400)
             return
-        if self.path == "/api/chat":
+        if self.path == "/api/tools/check-stock":
+            if not isinstance(body, dict) or any(
+                not isinstance(body.get(key), str) or not body[key].strip()
+                for key in ("product_id", "color", "size")
+            ):
+                self.send_json({"error": "product_id、color 和 size 必须是非空字符串"}, 400)
+                return
+            self.send_json(CATALOG.check_stock(body["product_id"], body["color"], body["size"]))
+        elif self.path == "/api/chat":
             query = str(body.get("query", "")).strip()[:500]
             if not query:
                 self.send_json({"error": "请输入需求"}, 400)
                 return
             sid = str(body.get("session_id") or secrets.token_urlsafe(12))[:80]
             previous = SESSIONS.get(sid, {})
-            answer = recommend(PRODUCTS, query, previous, extract(query, sid))
+            answer = None
+            agent_trace = None
+            if os.getenv("DIFY_AGENT_API_KEY"):
+                answer, agent_trace = run_agent(query, previous, CATALOG, lambda state: find_products(query, state, sid), sid)
+            if answer is None:
+                answer = find_products(query, previous, sid)
+                if agent_trace is not None:
+                    agent_trace["fallback"] = "search_products"
             SESSIONS[sid] = answer["state"]
-            self.send_json({"session_id": sid, **answer})
+            self.send_json({"session_id": sid, **answer, **({"agent": agent_trace} if agent_trace is not None else {})})
         elif self.path == "/api/compare":
             ids = body.get("ids", [])
-            if not isinstance(ids, list) or len(ids) > 3:
+            if not isinstance(ids, list) or len(ids) > 3 or any(not isinstance(pid, str) for pid in ids):
                 self.send_json({"error": "最多比较 3 件商品"}, 400)
                 return
-            self.send_json(compare(PRODUCTS, ids))
+            self.send_json(compare(CATALOG.list_products(ids=ids), ids))
         else:
             self.send_json({"error": "未找到接口"}, 404)
 
 
 def main():
+    CATALOG.initialize()
+    host = os.getenv("HOST", "0.0.0.0")
     port = int(os.getenv("PORT", "8765"))
-    print(f"LiveFind: http://localhost:{port}", flush=True)
-    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+    with ThreadingHTTPServer((host, port), Handler) as httpd:
+        print(f"LiveFind: http://{host}:{port}", flush=True)
+        httpd.serve_forever()
 
 
 if __name__ == "__main__":
