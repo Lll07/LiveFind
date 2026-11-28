@@ -10,8 +10,8 @@ CATEGORIES = {
 }
 COLORS = ("黑", "白", "米", "蓝", "灰", "粉", "绿", "咖", "棕", "红", "紫", "黄")
 COLOR_GROUPS = {"浅色": ("白", "米", "粉", "浅蓝", "浅灰"), "深色": ("黑", "深蓝", "咖", "棕", "深灰")}
-STYLES = ("通勤", "上班", "夏天", "夏季", "轻薄", "显瘦", "梨形", "小个子", "高腰", "宽松", "垂感", "休闲", "防晒", "运动", "户外")
-TERM_ALIASES = {"上班": "通勤", "夏季": "夏天"}
+STYLES = ("通勤", "上班", "夏天", "夏季", "轻薄", "显瘦", "梨形", "小个子", "高腰", "宽松", "垂感", "休闲", "防晒", "运动", "户外", "折叠")
+TERM_ALIASES = {"上班": "通勤", "夏季": "夏天", "折起来": "折叠"}
 SIZE_PATTERN = r"(?:\d{3}/\d{2}[A-Z]|[2-9]XL|X{1,3}L|XS|S|M|L)"
 PRICE_PATTERN = r"\d{1,5}(?:\.\d{1,2})?"
 BUDGET_CLEAR = ("不限预算", "不限制预算", "预算不限", "价格不限")
@@ -70,7 +70,7 @@ def parse_query(query, previous=None, dify=None):
     if "尺码不限" in q:
         state.pop("size", None)
     terms = list(state.get("terms", []))
-    for term in STYLES:
+    for term in (*STYLES, "折起来"):
         canonical_term = TERM_ALIASES.get(term, term)
         if term in q and canonical_term not in terms:
             terms.append(canonical_term)
@@ -191,6 +191,11 @@ def card(p, state):
         if evidence:
             quote, source_url = evidence
             return {**p, "reason": f"商品资料：{quote}", "reason_source_url": source_url}
+    if "折叠" in state.get("terms", []):
+        source_url = p.get("detail_source_url") or p.get("source_url")
+        for sentence in re.split(r"(?<=[。！？；])", p["description"]):
+            if source_url and "可折叠" in sentence and "不可折叠" not in sentence:
+                return {**p, "reason": f"商品资料：{sentence.strip()}", "reason_source_url": source_url}
     reasons = [t for t in state.get("terms", []) if t in p["tags"] or t in p["description"]]
     if reasons:
         reason = "资料匹配：" + "、".join(reasons[:3]) + "。"

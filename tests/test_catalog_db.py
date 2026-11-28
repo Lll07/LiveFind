@@ -52,6 +52,26 @@ class DatabaseCatalogTests(unittest.TestCase):
             self.catalog.replace([seed[0], seed[0]])
         self.assertEqual(self.catalog.list_products(), seed)
 
+    def test_search_tool_returns_catalog_evidence_without_a_chat_session(self):
+        with patch.object(server, "CATALOG", self.catalog), \
+                patch.object(server, "SESSIONS", {}) as sessions, patch.dict("os.environ", {}, clear=True):
+            response, status = call_api("/api/tools/search-products", {
+                "query": "200 元以内、能折起来塞进包的外套",
+            })
+            self.assertEqual(status, 200)
+            products = response["search_result"]["products"]
+            self.assertTrue(all(p["category"] == "外套" and p["price"] <= 200 for p in products))
+            self.assertEqual(products[0]["id"], "uniqlo-485671")
+            self.assertIn("可折叠收纳", products[0]["reason"])
+            self.assertEqual(products[0]["reason_source_url"], products[0]["detail_source_url"])
+            self.assertEqual(sessions, {})
+
+    def test_search_tool_rejects_invalid_query(self):
+        for payload in ({}, {"query": " "}, {"query": 123}, {"query": "外" * 501}, []):
+            with self.subTest(payload=payload):
+                _, status = call_api("/api/tools/search-products", payload)
+                self.assertEqual(status, 400)
+
     def test_live_api_and_rag_candidates_share_database_state(self):
         target = "uniqlo-485671"
         candidates = []

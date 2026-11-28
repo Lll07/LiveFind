@@ -77,6 +77,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json({"error": "product_id、color 和 size 必须是非空字符串"}, 400)
                 return
             self.send_json(CATALOG.check_stock(body["product_id"], body["color"], body["size"]))
+        elif self.path == "/api/tools/search-products":
+            query = body.get("query") if isinstance(body, dict) else None
+            if not isinstance(query, str) or not 1 <= len(query.strip()) <= 500:
+                self.send_json({"error": "query 必须是 1 至 500 个字符的非空字符串"}, 400)
+                return
+            result = find_products(query.strip(), {}, secrets.token_urlsafe(12))
+            self.send_json({"search_result": result})
         elif self.path == "/api/chat":
             query = str(body.get("query", "")).strip()[:500]
             if not query:

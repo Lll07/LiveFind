@@ -57,6 +57,7 @@ python3 scripts_import_hm.py /path/to/articles.csv --output /tmp/livefind-hm.jso
 - `POST /api/chat`：`{"query":"150元以内的裤子","session_id":null}`；返回商品卡与会话 ID。
 - `POST /api/compare`：`{"ids":["demo-001","demo-002"]}`。
 - `POST /api/tools/check-stock`：`{"product_id":"uniqlo-485671","color":"白","size":"M"}`；按同一条 SKU 记录返回 `stock_status`（`in_stock`、`out_of_stock` 或 `unknown`）和 `is_demo`。
+- `POST /api/tools/search-products`：`{"query":"200 元以内、能折起来塞进包的外套"}`；返回 `search_result.products`，其中包含商品 `id`、参考价 `price`、匹配依据 `reason`，以及可用时的依据来源 `reason_source_url`。
 - `GET /api/health`：服务状态与 Dify 配置状态。
 
 ## 评测计划
