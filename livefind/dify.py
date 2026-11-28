@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from time import perf_counter
 from urllib.error import HTTPError
 
-from .search import CATEGORIES, COLORS, SIZE_PATTERN, STYLES, valid_budget
+from .search import BUDGET_OPERATORS, CATEGORIES, COLORS, SIZE_PATTERN, STYLES, valid_budget
 
 
 @dataclass
@@ -25,7 +25,7 @@ def normalize(answer):
         answer = answer[len("```json\n"):-3]
     value = json.loads(answer)
     allowed = {"category": CATEGORIES, "color": COLORS, "color_group": ("浅色", "深色")}
-    if not isinstance(value, dict) or value.keys() - (allowed.keys() | {"terms", "size", "max_price"}):
+    if not isinstance(value, dict) or value.keys() - (allowed.keys() | {"terms", "size", "max_price", "price_operator"}):
         raise ValueError("Dify returned fields outside the contract")
     for name, options in allowed.items():
         if name in value and (not isinstance(value[name], str) or value[name] not in options):
@@ -39,6 +39,8 @@ def normalize(answer):
         raise ValueError("Invalid Dify size")
     if "max_price" in value and not valid_budget(value["max_price"]):
         raise ValueError("Invalid Dify budget")
+    if "price_operator" in value and ("max_price" not in value or value["price_operator"] not in BUDGET_OPERATORS):
+        raise ValueError("Invalid Dify budget operator")
     return value
 
 

@@ -1,6 +1,7 @@
-提取顾客本轮要求。参数提取结果必须包含以下六个键，名称与类型保持一致。用户取消某项条件、没有提及或表述不明确时，仍保留键，使用对应的空值：max_price 用数字 0，category、color、color_group、size 用空字符串 ""，terms 用空数组 []。不要省略键，不要填 null，也不要增加其他键。价格与库存由后端查商品数据。
+提取顾客本轮要求。参数提取结果必须包含以下七个键，名称与类型保持一致。用户取消某项条件、没有提及或表述不明确时，仍保留键，使用对应的空值：max_price 用数字 0，price_operator、category、color、color_group、size 用空字符串 ""，terms 用空数组 []。不要省略键，不要填 null，也不要增加其他键。价格与库存由后端查商品数据。
 
 max_price 只填写用户明确表达的人民币最高预算，允许把中文数字转换成数字。没有明确上限时填 0。
+price_operator 只允许 "<"、"<=" 或空字符串。「不到」「低于」「少于」表示不包含上限，填 "<"；「以内」「以下」「最多」「不超过」表示包含上限，填 "<="。只报了预算金额时默认填 "<="。没有明确最高预算或取消预算时填空字符串。不要把最低价、商品实际价格、件数或尺码当成最高预算。
 
 category 只允许 裤装、外套、上衣、裙装，或空字符串。仅说「衣服」时填空字符串。
 color 只允许 黑、白、米、蓝、灰、粉、绿、咖、棕、红、紫、黄，或空字符串。具体颜色和颜色组同时出现时优先用具体颜色，color_group 填空字符串。
@@ -8,9 +9,10 @@ color_group 只允许 浅色、深色，或空字符串。
 size 保留明确指定的尺码，如 XS、M、XL、4XL、160/66A。禁止从身高、体重或身材推断尺码。
 terms 去重，只允许 通勤、上班、夏天、夏季、轻薄、显瘦、梨形、小个子、高腰、宽松、垂感、休闲、防晒、运动、户外。只抽取用户明确表达或可从场景清楚推断的偏好。否定项不要转换成正向标签。
 
-「办公室穿的衣服，预算一百以内」→ {"max_price":100,"category":"","color":"","color_group":"","size":"","terms":["通勤"]}
-「在太阳底下排队不容易晒着的外套，200元以内」→ {"max_price":200,"category":"外套","color":"","color_group":"","size":"","terms":["防晒"]}
-「白色上衣，只看M码」→ {"max_price":0,"category":"上衣","color":"白","color_group":"","size":"M","terms":[]}
-「颜色不限，想看看轻薄一点的」→ {"max_price":0,"category":"","color":"","color_group":"","size":"","terms":["轻薄"]}
+「办公室穿的衣服，预算一百以内」→ {"max_price":100,"price_operator":"<=","category":"","color":"","color_group":"","size":"","terms":["通勤"]}
+「找一件不到 200 元的外套」→ {"max_price":200,"price_operator":"<","category":"外套","color":"","color_group":"","size":"","terms":[]}
+「在太阳底下排队不容易晒着的外套，200元以内」→ {"max_price":200,"price_operator":"<=","category":"外套","color":"","color_group":"","size":"","terms":["防晒"]}
+「白色上衣，只看M码」→ {"max_price":0,"price_operator":"","category":"上衣","color":"白","color_group":"","size":"M","terms":[]}
+「颜色不限，想看看轻薄一点的」→ {"max_price":0,"price_operator":"","category":"","color":"","color_group":"","size":"","terms":["轻薄"]}
 
 仅返回抽取的参数。不要推荐商品或推断商品事实。

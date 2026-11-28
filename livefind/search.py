@@ -14,6 +14,10 @@ STYLES = ("通勤", "上班", "夏天", "夏季", "轻薄", "显瘦", "梨形", 
 TERM_ALIASES = {"上班": "通勤", "夏季": "夏天", "折起来": "折叠"}
 SIZE_PATTERN = r"(?:\d{3}/\d{2}[A-Z]|[2-9]XL|X{1,3}L|XS|S|M|L)"
 PRICE_PATTERN = r"\d{1,5}(?:\.\d{1,2})?"
+BUDGET_OPERATORS = ("<", "<=")
+STRICT_BUDGET_WORDS = ("低于", "少于", "小于", "不到")
+INCLUSIVE_BUDGET_WORDS = ("不超过", "以内", "以下", "最多", "至多")
+BUDGET_PREFIX = "|".join((*STRICT_BUDGET_WORDS, *INCLUSIVE_BUDGET_WORDS))
 BUDGET_CLEAR = ("不限预算", "不限制预算", "预算不限", "价格不限")
 SUN_PROTECTION_REQUEST = r"(?:防晒|防紫外线|不(?:容易|想|要)?晒(?:着|到|伤|黑)|[挡遮](?:住)?(?:太阳|阳光))"
 SUN_PROTECTION_OPTIONAL = re.compile(
@@ -31,7 +35,7 @@ def parse_query(query, previous=None, dify=None):
     q = query.strip().lower()
     number = re.search(
         r"(?:(?:预算|价格)\s*(?:(?:改成|改为|调整到)\s*)?)?"
-        rf"(?P<operator>不超过|低于|以内|以下|最多|至多|少于|小于)\s*[¥￥]?\s*(?P<prefix>{PRICE_PATTERN})(?![\d.])"
+        rf"(?P<operator>{BUDGET_PREFIX})\s*[¥￥]?\s*(?P<prefix>{PRICE_PATTERN})(?![\d.])"
         rf"|(?:预算|价格)\s*(?:(?:改成|改为|调整到)\s*)?[¥￥]?\s*(?P<budget>{PRICE_PATTERN})(?![\d.])"
         rf"|(?<![\d.])[¥￥]?\s*(?P<suffix>{PRICE_PATTERN})\s*元?\s*(?:以内|以下)", q)
     budget_cleared = any(phrase in q for phrase in BUDGET_CLEAR)
@@ -40,7 +44,7 @@ def parse_query(query, previous=None, dify=None):
         state.pop("price_exclusive", None)
     elif number:
         state["max_price"] = float(number.group("prefix") or number.group("budget") or number.group("suffix"))
-        state["price_exclusive"] = number.group("operator") in ("低于", "少于", "小于")
+        state["price_exclusive"] = number.group("operator") in STRICT_BUDGET_WORDS
     elif "更便宜" in q and previous and previous.get("last_price"):
         state["max_price"] = previous["last_price"]
         state["price_exclusive"] = True
@@ -85,11 +89,12 @@ def parse_query(query, previous=None, dify=None):
     # The model supplements the rule parser. Do not overwrite an explicit or saved cap.
     if isinstance(dify, dict):
         model_budget = dify.get("max_price")
-        budget_words = ("预算", "不超过", "低于", "以内", "以下", "最多", "至多", "少于", "小于")
+        strict = any(word in q for word in STRICT_BUDGET_WORDS)
+        inclusive = any(word in q for word in INCLUSIVE_BUDGET_WORDS)
         if (not budget_cleared and "max_price" not in state and valid_budget(model_budget)
-                and any(word in q for word in budget_words)):
+                and (strict or inclusive or "预算" in q or "价格" in q)):
             state["max_price"] = model_budget
-            state["price_exclusive"] = any(word in q for word in ("低于", "少于", "小于"))
+            state["price_exclusive"] = strict or (not inclusive and dify.get("price_operator") == "<")
         allowed = {"category": CATEGORIES, "color": COLORS, "color_group": ("浅色", "深色")}
         for key, values in allowed.items():
             if key in ("color", "color_group") and ("颜色不限" in q or "color" in state or "color_group" in state):

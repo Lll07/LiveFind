@@ -1,11 +1,12 @@
 import io
 import json
+import runpy
 import unittest
 from unittest.mock import patch
 
-from livefind.catalog import load_catalog
-from livefind.dify import extract
-from livefind.search import recommend
+from livefind.catalog import ROOT, load_catalog
+from livefind.dify import extract, normalize
+from livefind.search import parse_query, recommend
 
 
 class DifyIntegrationTests(unittest.TestCase):
@@ -56,6 +57,18 @@ class DifyIntegrationTests(unittest.TestCase):
         self.assertNotIn("category", result["state"])
         self.assertTrue(result["products"])
         self.assertTrue(all(p["price"] <= 100 and "通勤" in p["tags"] for p in result["products"]))
+
+    def test_parameter_code_passes_budget_operator_to_backend(self):
+        convert = runpy.run_path(str(ROOT / "docs" / "dify-parameter-code.py"))["main"]
+        conservative = convert(1, 200, "外套", "", "", "", [], price_operator="<")
+        fields = normalize(conservative["answer"])
+        self.assertEqual(fields["price_operator"], "<")
+        self.assertTrue(parse_query("预算两百，别刚好两百的外套", dify=fields)["price_exclusive"])
+        self.assertFalse(parse_query("预算两百以内的外套", dify=fields)["price_exclusive"])
+        self.assertEqual(normalize('{"max_price": 200}'), {"max_price": 200})
+        for answer in ('{"price_operator":"<"}', '{"max_price":200,"price_operator":">"}'):
+            with self.subTest(answer=answer), self.assertRaises(ValueError):
+                normalize(answer)
 
 
 if __name__ == "__main__":

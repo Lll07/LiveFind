@@ -81,6 +81,18 @@ class DatabaseCatalogTests(unittest.TestCase):
                 _, status = call_api("/api/tools/search-products", payload)
                 self.assertEqual(status, 400)
 
+    def test_search_tool_applies_strict_and_inclusive_budget_at_sqlite_boundary(self):
+        coat = next(p for p in load_catalog() if p["id"] == "uniqlo-485671")
+        self.catalog.replace([{**coat, "price": 200},
+                              {**coat, "id": "coat-below", "number": 60, "price": 199.99}])
+        with patch.object(server, "CATALOG", self.catalog), patch.dict("os.environ", {}, clear=True):
+            for query, expected in (("找一件不到 200 元的外套", ["coat-below"]),
+                                    ("找一件 200 元以内的外套", ["coat-below", coat["id"]])):
+                with self.subTest(query=query):
+                    result, status = call_api("/api/tools/search-products", {"query": query})
+                    self.assertEqual(status, 200)
+                    self.assertEqual([p["id"] for p in result["search_result"]["products"]], expected)
+
     def test_live_api_and_rag_candidates_share_database_state(self):
         target = "uniqlo-485671"
         candidates = []
