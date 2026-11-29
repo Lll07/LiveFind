@@ -88,8 +88,12 @@ def read_or_compare(catalog, name, ids, allowed_ids, state):
     cards = []
     for pid in ids:
         p = by_id[pid]
-        attributes = [f"材质：{p['material'] or '未收录'}", f"颜色：{'、'.join(p['colors']) or '未收录'}",
-                      f"尺码：{'、'.join(p['sizes']) or '未收录'}"]
+        simulated = p.get("simulated_fields", [])
+        attributes = [
+            f"{label}：{value or '未收录'}" + ("（演示）" if key in simulated else "")
+            for key, label, value in (("material", "材质", p["material"]), ("colors", "颜色", "、".join(p["colors"])),
+                                      ("sizes", "尺码", "、".join(p["sizes"])))
+        ]
         if name == "read_product":
             attributes.insert(0, p["description"])
         item = {**p, "reason": "｜".join(attributes)}

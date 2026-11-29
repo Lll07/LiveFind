@@ -159,3 +159,33 @@ class DatabaseCatalogTests(unittest.TestCase):
             comparison, status = call_api("/api/compare", {"ids": [target, "camel-a33ba6b049"]})
             self.assertEqual(status, 200)
             self.assertEqual([p["id"] for p in comparison["products"]], ["camel-a33ba6b049"])
+
+    def test_demo_profiles_cover_the_catalog_and_preserve_sku_stock_totals(self):
+        products = {p["id"]: p for p in self.catalog.list_products()}
+        conn = sqlite3.connect(self.catalog.path)
+        self.addCleanup(conn.close)
+        stock = {}
+        for pid, color, size, amount, demo in conn.execute("SELECT * FROM sku_inventory"):
+            self.assertIn(color, products[pid]["colors"])
+            self.assertIn(size, products[pid]["sizes"])
+            self.assertEqual(demo, 1)
+            stock[pid] = stock.get(pid, 0) + amount
+        self.assertEqual(stock, {pid: p["stock"] for pid, p in products.items()})
+        self.assertTrue(all(p["material"] and p["colors"] and p["sizes"] for p in products.values()))
+
+    def test_demo_backfill_labels_only_fields_it_adds(self):
+        self.catalog.initialize()
+        pid = "jiazhuli-blazer"
+        conn = sqlite3.connect(self.catalog.path)
+        self.addCleanup(conn.close)
+        with conn:
+            extra = json.loads(conn.execute("SELECT extra_json FROM products WHERE id = ?", (pid,)).fetchone()[0])
+            extra.pop("simulated_fields")
+            conn.execute("UPDATE products SET material = '商家确认的面料', extra_json = ? WHERE id = ?",
+                         (json.dumps(extra, ensure_ascii=False), pid))
+            conn.execute("DELETE FROM product_options WHERE product_id = ? AND kind = 'sizes'", (pid,))
+            conn.execute("DELETE FROM catalog_metadata WHERE key = 'catalog_demo_specs'")
+        result = CatalogDB(self.catalog.path).list_products(ids=[pid])[0]
+        self.assertEqual(result["material"], "商家确认的面料")
+        self.assertEqual(result["simulated_fields"], ["sizes"])
+        self.assertIn("M", result["sizes"])

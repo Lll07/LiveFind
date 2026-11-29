@@ -47,5 +47,264 @@
     "size": "XL",
     "stock": 1,
     "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-473791",
+    "color": "米",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "giordano-05426696",
+    "color": "咖",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "polo-white",
+    "color": "白",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-436176",
+    "color": "深灰",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "jiazhuli-blazer",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "vvc-fitted-uv",
+    "color": "白",
+    "size": "M",
+    "stock": 0,
+    "is_demo": true
+  },
+  {
+    "product_id": "camel-a33ba6b049",
+    "color": "霜绿灰",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "beneunder-24ss0201142",
+    "color": "米",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "bbab-red-hood",
+    "color": "红",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "bbab-henley",
+    "color": "米",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "anta-run",
+    "color": "蓝",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "anta-land-t",
+    "color": "绿",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "anta-shell-3",
+    "color": "紫",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "anta-shell-lt",
+    "color": "深蓝",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "anta-parachute",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "anta-cuffed",
+    "color": "灰",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "lily-wide-shoulder",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "only-lapel",
+    "color": "棕",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "lily-ruffle-shirt",
+    "color": "米",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "easysafe-yp16c078",
+    "color": "蓝",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "hla-white-shirt",
+    "color": "白",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "giordano-pleats",
+    "color": "灰",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "giordano-05415696",
+    "color": "深蓝",
+    "size": "155/62A",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "less-2p1e11350",
+    "color": "深灰",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "skechers-parachute",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-483576",
+    "color": "白",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-474408",
+    "color": "粉",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-479000",
+    "color": "蓝",
+    "size": "155/62A",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-479916",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-461327",
+    "color": "白",
+    "size": "150/56A",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-459246",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-446245",
+    "color": "灰",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-433622",
+    "color": "蓝",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-447411",
+    "color": "米",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "han-sui-sui",
+    "color": "红",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-440529",
+    "color": "蓝",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-403344",
+    "color": "米",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
   }
 ]

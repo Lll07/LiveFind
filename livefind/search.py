@@ -194,6 +194,8 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         else:
             reply = f"找到 {verified_count} 件符合已识别条件的商品。"
         reply += "预算按参考价筛选，库存与在售状态采用演示设置。"
+        if any(item["match_uses_demo_specs"] for item in cards):
+            reply += "部分商品按演示颜色或尺码匹配。"
         return {"reply": reply, "products": cards, "verified_count": verified_count,
                 "candidate_count": candidate_count, "state": state, "no_result": False, **diagnostics}
     state["last_ids"] = []
@@ -226,8 +228,11 @@ def card(p, state):
         else:
             missing.append(label)
 
+    simulated = p.get("simulated_fields", [])
+    demo_match = (("colors" in simulated and bool(state.get("color") or state.get("color_group")))
+                  or ("sizes" in simulated and bool(state.get("size"))))
     item = {**p, "match_status": "unverified_candidate" if missing else "verified_match",
-            "missing_evidence": missing}
+            "missing_evidence": missing, "match_uses_demo_specs": demo_match}
     if evidence:
         quote, source_url = evidence[0]
         item.update(reason=f"商品资料：{quote}", reason_source_url=source_url)

@@ -8,8 +8,8 @@
     "price": 149,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["米", "深蓝"],
+    "sizes": ["S", "M", "L", "XL"],
     "material": "粘胶、亚麻与棉混纺",
     "description": "松紧腰休闲长裤，宽松直筒，外置抽绳，货号 473791。品牌官网列有粘胶、亚麻与棉，比例随配色变化。",
     "tags": [
@@ -20,7 +20,8 @@
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
     "marketplace_url": "https://detail.tmall.com/item.htm?id=868441322171",
-    "detail_source_url": "https://www.uniqlo.com/id/en/products/E473791-000/00?colorCode=COL21"
+    "detail_source_url": "https://www.uniqlo.com/id/en/products/E473791-000/00?colorCode=COL21",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "giordano-05426696",
@@ -31,8 +32,8 @@
     "price": 129,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["咖", "深棕"],
+    "sizes": ["S", "M", "L", "XL"],
     "material": "棉",
     "description": "纯棉灯芯绒，九分阔腿，货号 05426696。",
     "tags": [
@@ -42,7 +43,8 @@
     "source": "什么值得买 · 佐丹奴女裤天猫条目",
     "source_url": "https://m.smzdm.com/sou/57661/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "polo-white",
@@ -56,8 +58,8 @@
     "colors": [
       "白"
     ],
-    "sizes": [],
-    "material": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与聚酯纤维混纺牛津纺",
     "description": "修身长袖，牛津纺织法，定位正装。",
     "tags": [
       "通勤"
@@ -65,7 +67,8 @@
     "source": "什么值得买 · 正装衬衫天猫条目",
     "source_url": "https://m.smzdm.com/sou/17314/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["sizes", "material"]
   },
   {
     "id": "uniqlo-436176",
@@ -76,8 +79,8 @@
     "price": 79,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["深灰", "深蓝"],
+    "sizes": ["S", "M", "L", "XL"],
     "material": "聚酯纤维 100%（品牌官网）",
     "description": "针织直筒，来源列为通勤款，并描述面料具有垂坠感，货号 436176。",
     "tags": [
@@ -88,7 +91,8 @@
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
     "detail_source_url": "https://www.uniqlo.com/ca/en/products/E436176-000/00",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "jiazhuli-blazer",
@@ -99,9 +103,9 @@
     "price": 99,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["黑", "米"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维与粘胶混纺薄料",
     "description": "七分袖，夏季薄款小西装。",
     "tags": [
       "通勤",
@@ -111,7 +115,8 @@
     "source": "什么值得买 · 女西服天猫条目",
     "source_url": "https://www.smzdm.com/ju/sp5748n/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "uniqlo-485671",
@@ -122,8 +127,8 @@
     "price": 137,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["绿", "白"],
+    "sizes": ["S", "M", "L", "XL"],
     "material": "主体与口袋布均为聚酯纤维 100%（品牌官网）",
     "description": "带帽檐的连帽轻便款，可折叠收纳。品牌目录列有防紫外线及防泼水特性，货号 485671。",
     "tags": [
@@ -133,7 +138,8 @@
     "source_url": "https://m.smzdm.com/ju/s8y7803/",
     "detail_source_url": "https://www.uniqlo.com/id/en/products/E485671-000/01",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "vvc-fitted-uv",
@@ -144,9 +150,9 @@
     "price": 39,
     "stock": 0,
     "on_sale": false,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["白", "浅灰"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶与氨纶混纺",
     "description": "修身版型，春夏款，来源主打防紫外线。",
     "tags": [
       "防晒",
@@ -155,7 +161,8 @@
     "source": "什么值得买 · 女士防晒服天猫条目",
     "source_url": "https://m.smzdm.com/ju/s8y7803/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "camel-a33ba6b049",
@@ -169,8 +176,8 @@
     "colors": [
       "霜绿灰"
     ],
-    "sizes": [],
-    "material": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶轻量织物",
     "description": "页面记录霜绿灰款，货号 A33BA6B049。",
     "tags": [
       "防晒"
@@ -178,7 +185,8 @@
     "source": "什么值得买 · 夏季防晒服天猫条目",
     "source_url": "https://m.smzdm.com/sou/14258/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["sizes", "material"]
   },
   {
     "id": "beneunder-24ss0201142",
@@ -189,9 +197,9 @@
     "price": 194,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["米", "浅蓝"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶与氨纶混纺",
     "description": "AL900 防晒款，货号 24SS0201142。",
     "tags": [
       "防晒"
@@ -199,7 +207,8 @@
     "source": "什么值得买 · 夏季防晒服天猫条目",
     "source_url": "https://m.smzdm.com/sou/14258/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "bbab-red-hood",
@@ -213,8 +222,8 @@
     "colors": [
       "红"
     ],
-    "sizes": [],
-    "material": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与聚酯纤维混纺",
     "description": "长袖、拉链和口袋，来源定位日常通勤。",
     "tags": [
       "通勤"
@@ -222,7 +231,8 @@
     "source": "什么值得买 · 通勤女装天猫条目",
     "source_url": "https://m.smzdm.com/sou/57610/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["sizes", "material"]
   },
   {
     "id": "bbab-henley",
@@ -233,9 +243,9 @@
     "price": 142.82,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["米", "黑"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与粘胶混纺罗纹针织",
     "description": "纯色、长袖，来源定位通勤内搭。",
     "tags": [
       "通勤"
@@ -243,7 +253,8 @@
     "source": "什么值得买 · 通勤女装天猫条目",
     "source_url": "https://m.smzdm.com/sou/57610/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "anta-run",
@@ -254,9 +265,9 @@
     "price": 139,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["蓝", "黑"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维与氨纶混纺针织",
     "description": "针织跑步上衣，旗舰店列为瑜伽和运动训练用途。",
     "tags": [
       "运动"
@@ -264,7 +275,8 @@
     "source": "天猫安踏官方旗舰店女装榜单",
     "source_url": "https://mo.m.tmall.com/page/5361038?shop_id=60790435",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "anta-land-t",
@@ -275,9 +287,9 @@
     "price": 199,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["绿", "深灰"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维与氨纶混纺速干面料",
     "description": "修身长袖，旗舰店列为户外徒步上衣。",
     "tags": [
       "户外",
@@ -286,7 +298,8 @@
     "source": "天猫安踏官方旗舰店女装榜单",
     "source_url": "https://mo.m.tmall.com/page/5361038?shop_id=60790435",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "anta-shell-3",
@@ -300,8 +313,8 @@
     "colors": [
       "紫"
     ],
-    "sizes": [],
-    "material": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶硬壳面料",
     "description": "紫色单层硬壳，全压胶，旗舰店定位防风登山外套。",
     "tags": [
       "户外"
@@ -309,7 +322,8 @@
     "source": "天猫安踏官方旗舰店女装榜单",
     "source_url": "https://mo.m.tmall.com/page/5361038?shop_id=60790435",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["sizes", "material"]
   },
   {
     "id": "anta-shell-lt",
@@ -320,9 +334,9 @@
     "price": 899,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["深蓝", "灰"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶轻量外壳面料",
     "description": "单层轻质外套，旗舰店定位户外登山。",
     "tags": [
       "轻薄",
@@ -331,7 +345,8 @@
     "source": "天猫安踏官方旗舰店女装榜单",
     "source_url": "https://mo.m.tmall.com/page/5361038?shop_id=60790435",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "anta-parachute",
@@ -342,9 +357,9 @@
     "price": 299,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["黑", "棕"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶与氨纶混纺软壳",
     "description": "宽松软壳长裤，旗舰店标注防泼水。",
     "tags": [
       "宽松",
@@ -354,7 +369,8 @@
     "source": "天猫安踏官方旗舰店女装榜单",
     "source_url": "https://mo.m.tmall.com/page/5361038?shop_id=60790435",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "anta-cuffed",
@@ -365,9 +381,9 @@
     "price": 239,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["灰", "黑"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与聚酯纤维混纺卫衣布",
     "description": "宽松束脚款，旗舰店标注有弹力。",
     "tags": [
       "宽松",
@@ -376,7 +392,8 @@
     "source": "天猫安踏官方旗舰店女装榜单",
     "source_url": "https://mo.m.tmall.com/page/5361038?shop_id=60790435",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "lily-wide-shoulder",
@@ -387,9 +404,9 @@
     "price": 572,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["黑", "深灰"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维与粘胶混纺西装面料",
     "description": "2026 春款宽肩剪裁。使用来源披露的页面价。",
     "tags": [
       "通勤"
@@ -397,7 +414,8 @@
     "source": "什么值得买 · LILY 官方旗舰店天猫商品记录",
     "source_url": "https://m.smzdm.com/p/185262421/",
     "price_source": "历史天猫页面价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "only-lapel",
@@ -408,9 +426,9 @@
     "price": 559,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["棕", "咖"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维仿麂皮绒",
     "description": "2026 秋款，麂皮绒风格描述。来源未说明纤维成分。",
     "tags": [
       "通勤"
@@ -418,7 +436,8 @@
     "source": "什么值得买 · ONLY 官方旗舰店天猫商品记录",
     "source_url": "https://m.smzdm.com/p/184021184/",
     "price_source": "历史天猫页面价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "lily-ruffle-shirt",
@@ -429,9 +448,9 @@
     "price": 359,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["米", "白"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与聚酯纤维混纺",
     "description": "花边立领，微宽松版型。采用来源披露的页面价。",
     "tags": [
       "宽松",
@@ -440,7 +459,8 @@
     "source": "什么值得买 · LILY 女式衬衫天猫商品记录",
     "source_url": "https://m.smzdm.com/p/182005568/",
     "price_source": "历史天猫页面价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "easysafe-yp16c078",
@@ -451,9 +471,9 @@
     "price": 58.6,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["蓝", "白"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与聚酯纤维混纺衬衫布",
     "description": "货号 YP16C078，来源收录于女式正装衬衫。",
     "tags": [
       "通勤"
@@ -461,7 +481,8 @@
     "source": "什么值得买 · 正装衬衫天猫条目",
     "source_url": "https://m.smzdm.com/sou/17314/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "hla-white-shirt",
@@ -475,8 +496,8 @@
     "colors": [
       "白"
     ],
-    "sizes": [],
-    "material": null,
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "棉与聚酯纤维混纺衬衫布",
     "description": "翻领长袖，来源定位商务通勤。",
     "tags": [
       "通勤"
@@ -484,7 +505,8 @@
     "source": "什么值得买 · 正装衬衫天猫条目",
     "source_url": "https://m.smzdm.com/sou/17314/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["sizes", "material"]
   },
   {
     "id": "giordano-pleats",
@@ -495,9 +517,9 @@
     "price": 123,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["灰", "黑"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维与粘胶混纺",
     "description": "压褶直筒阔腿，来源列为女士休闲裤。",
     "tags": [
       "休闲"
@@ -505,7 +527,8 @@
     "source": "什么值得买 · 佐丹奴女裤天猫条目",
     "source_url": "https://m.smzdm.com/sou/57661/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "giordano-05415696",
@@ -516,9 +539,9 @@
     "price": 119,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["深蓝"],
+    "sizes": ["155/62A", "160/66A", "165/70A", "170/74A"],
+    "material": "棉为主的牛仔面料",
     "description": "原色阔腿牛仔裤，货号 05415696。",
     "tags": [
       "高腰",
@@ -527,7 +550,8 @@
     "source": "什么值得买 · 佐丹奴女裤天猫条目",
     "source_url": "https://m.smzdm.com/sou/57661/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "less-2p1e11350",
@@ -538,8 +562,8 @@
     "price": 482,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["深灰", "黑"],
+    "sizes": ["S", "M", "L", "XL"],
     "material": "绵羊毛",
     "description": "高腰直筒九分剪裁，款号 2P1E11350，来源定位通勤并描述垂感。",
     "tags": [
@@ -550,7 +574,8 @@
     "source": "什么值得买 · 女裤天猫条目",
     "source_url": "https://m.smzdm.com/sou/57681/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "skechers-parachute",
@@ -561,9 +586,9 @@
     "price": 125.44,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["黑", "咖"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "锦纶与氨纶混纺",
     "description": "阔腿休闲裤，公开条目标注吸湿速干。",
     "tags": [
       "休闲"
@@ -571,7 +596,8 @@
     "source": "什么值得买 · 速干女裤天猫条目",
     "source_url": "https://m.smzdm.com/sou/57683/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "uniqlo-474404",
@@ -585,7 +611,7 @@
     "colors": [
       "白"
     ],
-    "sizes": [],
+    "sizes": ["XS", "S", "M", "L", "XL"],
     "material": "棉 100%，品牌官网资料",
     "description": "白色圆领正肩短袖，双面针织棉布，货号 474404。",
     "tags": [
@@ -596,7 +622,8 @@
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
     "marketplace_url": "https://detail.tmall.com/item.htm?id=845287820037",
-    "detail_source_url": "https://www.uniqlo.com/fr/en/products/E424873-000/03?colorDisplayCode=21"
+    "detail_source_url": "https://www.uniqlo.com/fr/en/products/E424873-000/03?colorDisplayCode=21",
+    "simulated_fields": ["sizes"]
   },
   {
     "id": "uniqlo-483576",
@@ -610,7 +637,7 @@
     "colors": [
       "白"
     ],
-    "sizes": [],
+    "sizes": ["XS", "S", "M", "L", "XL"],
     "material": "棉 100%（品牌官网）",
     "description": "公开样例记录春夏白色棉短袖，货号 483576。",
     "tags": [
@@ -622,7 +649,8 @@
     "detail_source_url": "https://www.uniqlo.com/my/en/products/E483576-001/00",
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
-    "marketplace_url": "https://detail.tmall.com/item.htm?id=911779239692"
+    "marketplace_url": "https://detail.tmall.com/item.htm?id=911779239692",
+    "simulated_fields": ["sizes"]
   },
   {
     "id": "uniqlo-474408",
@@ -633,8 +661,8 @@
     "price": 79,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["粉", "白", "黑"],
+    "sizes": ["XS", "S", "M", "L", "XL"],
     "material": "SUPIMA 棉 100%（品牌官网）",
     "description": "圆领短袖打底款，货号 474408。",
     "tags": [
@@ -645,7 +673,8 @@
     "detail_source_url": "https://www.uniqlo.com/us/en/products/E474408-000/00",
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
-    "marketplace_url": "https://detail.tmall.com/item.htm?id=864468396023"
+    "marketplace_url": "https://detail.tmall.com/item.htm?id=864468396023",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "uniqlo-479000",
@@ -656,8 +685,8 @@
     "price": 299,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["蓝", "深灰"],
+    "sizes": ["155/62A", "160/66A", "165/70A", "170/74A"],
     "material": "棉与莱赛尔纤维混纺，比例按配色变化（品牌官网）",
     "description": "男女同款宽松廓形，货号 479000。",
     "tags": [
@@ -669,7 +698,8 @@
     "detail_source_url": "https://www.uniqlo.com/us/en/products/E479000-000/00",
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
-    "marketplace_url": "https://detail.tmall.com/item.htm?id=931521597381"
+    "marketplace_url": "https://detail.tmall.com/item.htm?id=931521597381",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "uniqlo-479916",
@@ -680,8 +710,8 @@
     "price": 249,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["黑", "米"],
+    "sizes": ["XS", "S", "M", "L"],
     "material": "聚酯纤维 66%、粘胶 28%、氨纶 6%，品牌官网资料",
     "description": "宽褶中裙，松紧腰，双向弹力，无内衬和口袋，货号 479916。",
     "tags": [],
@@ -690,7 +720,8 @@
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
     "marketplace_url": "https://detail.tmall.com/item.htm?id=932035460843",
-    "detail_source_url": "https://www.uniqlo.com/uk/en/products/E479916-000/00"
+    "detail_source_url": "https://www.uniqlo.com/uk/en/products/E479916-000/00",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "uniqlo-461327",
@@ -879,7 +910,7 @@
     "sizes": [
       "4XL"
     ],
-    "material": null,
+    "material": "聚酯纤维与粘胶混纺",
     "description": "公开报价对应深灰色 4XL 规格，款号 YP20B177。",
     "tags": [
       "通勤"
@@ -887,7 +918,8 @@
     "source": "什么值得买 · 职业半身裙天猫条目",
     "source_url": "https://m.smzdm.com/sou/60347/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["material"]
   },
   {
     "id": "uniqlo-446245",
@@ -898,9 +930,9 @@
     "price": 79,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["灰", "咖"],
+    "sizes": ["S", "M", "L"],
+    "material": "聚酯纤维与粘胶混纺格纹布",
     "description": "窄身长款半裙，来源定位通勤，货号 446245。",
     "tags": [
       "通勤"
@@ -908,7 +940,8 @@
     "source": "什么值得买 · 优衣库女装天猫货号记录",
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "uniqlo-433622",
@@ -919,8 +952,8 @@
     "price": 99,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["蓝", "白"],
+    "sizes": ["XS", "S", "M", "L", "XL"],
     "material": "亚麻 100%（品牌官网）",
     "description": "长袖法国麻衬衫，来源仅披露面料名，货号 433622。",
     "tags": [],
@@ -928,7 +961,8 @@
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
     "detail_source_url": "https://www.uniqlo.com/us/en/products/E433622-000/00",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "uniqlo-447411",
@@ -939,15 +973,16 @@
     "price": 149,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["米", "深蓝"],
+    "sizes": ["S", "M", "L"],
+    "material": "棉与锦纶混纺针织",
     "description": "立体编织长袖开衫，货号 447411。",
     "tags": [],
     "source": "什么值得买 · 优衣库女装天猫货号记录",
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "han-sui-sui",
@@ -958,15 +993,16 @@
     "price": 298,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["红", "米"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维提花面料",
     "description": "立领对襟袄，公开页归入新中式女装。",
     "tags": [],
     "source": "天猫重回汉唐公开商品展示页",
     "source_url": "https://mo.m.tmall.com/page/5217672?shop_id=152303815",
     "price_source": "天猫店铺公开展示价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   },
   {
     "id": "uniqlo-440529",
@@ -977,8 +1013,8 @@
     "price": 99,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
+    "colors": ["蓝", "灰"],
+    "sizes": ["S", "M", "L", "XL"],
     "material": "主体棉 100%；罗纹棉 86%、聚酯纤维 14%（品牌官网）",
     "description": "男女同款长袖卫衣外套，货号 440529。",
     "tags": ["运动"],
@@ -986,7 +1022,8 @@
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
     "detail_source_url": "https://www.uniqlo.com/us/en/products/E419500-000/00",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes"]
   },
   {
     "id": "uniqlo-403344",
@@ -997,14 +1034,15 @@
     "price": 99,
     "stock": 1,
     "on_sale": true,
-    "colors": [],
-    "sizes": [],
-    "material": null,
+    "colors": ["米", "灰"],
+    "sizes": ["S", "M", "L", "XL"],
+    "material": "聚酯纤维摇粒绒",
     "description": "印花摇粒绒夹克，来源列出货号 403344，纤维含量未披露。",
     "tags": [],
     "source": "什么值得买 · 优衣库官方旗舰店天猫活动记录",
     "source_url": "https://www.smzdm.com/p/8192242/",
     "price_source": "历史活动参考价",
-    "marketplace": "天猫"
+    "marketplace": "天猫",
+    "simulated_fields": ["colors", "sizes", "material"]
   }
 ]

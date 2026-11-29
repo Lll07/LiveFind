@@ -58,6 +58,8 @@ python3 -m livefind.server
 
 > 汇总时引用找货工具的 `search_result.reply` 或分别复述 `verified_count` 与 `candidate_count`。只把 `verified_match` 计入已核实的数量，并限定为工具已识别的条件。单独展示 `unverified_candidate`，用 `missing_evidence` 说明待核实属性。`products` 列表长度是返回卡总数，不能用来表示符合全部要求的数量。用户提出的细节若不在返回证据中，应说明资料未确认。
 
+> 复述材质、颜色或尺码前，查看商品的 `simulated_fields`。其中列出的字段都要称为演示规格。若 `match_uses_demo_specs` 为 true，说明这次匹配用了演示规格。具体颜色和尺码的库存仍查 `check_stock`，按其 `is_demo` 标记说明结果。
+
 面试可以用同一句话现场跑一条两步轨迹，再讲为什么价格筛选仍用规则。Agent 的收益是支持组合动作与指代追问，成本是新增一次或多次模型决策。找货场景沿用 RAG 的命中率和事实校验，Agent 场景单独测**工具选择、引用商品是否正确以及兜底行为**。
 
 在服务运行时另开终端执行。题集有 8 项任务、9 轮，是供复测的开发样例。

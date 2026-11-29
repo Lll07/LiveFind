@@ -11,6 +11,7 @@ SYNTHETIC_EVIDENCE = Path(__file__).resolve().parent / "data" / "rag_synthetic_e
 
 
 def product_document(product, synthetic_evidence=None):
+    simulated = product.get("simulated_fields", [])
     fields = {
         "product_id": product["id"],
         "room_id": product["room_id"],
@@ -18,9 +19,9 @@ def product_document(product, synthetic_evidence=None):
         "品类": product["category"],
         "标签": "、".join(product["tags"]),
         "商品描述": product["description"],
-        "材质": product.get("material"),
-        "已收录颜色": "、".join(product["colors"]),
-        "已收录尺码": "、".join(product["sizes"]),
+        "材质": product.get("material") if "material" not in simulated else None,
+        "已收录颜色": "、".join(product["colors"]) if "colors" not in simulated else None,
+        "已收录尺码": "、".join(product["sizes"]) if "sizes" not in simulated else None,
         "商品资料来源": product.get("source_url"),
         "品牌规格来源": product.get("detail_source_url"),
         "模拟补充规格（仅测试）": synthetic_evidence,

@@ -24,7 +24,15 @@ LiveFind 的网页、商品对比和硬条件查询共用 SQLite。首次启动�
 | 35 号优衣库 AIRism 收腰连衣裙，黑 S | [优衣库加拿大 458117](https://www.uniqlo.com/ca/en/products/E458117-000/00) |
 | 36 号优衣库罗纹连衣裙，黑 XL | [优衣库美国 457823](https://www.uniqlo.com/us/en/products/E457823-000/00?colorDisplayCode=09&sizeDisplayCode=006) |
 
-审计后仍有 26 件未收录材质、30 件未收录原渠道的颜色、37 件未收录原渠道的尺码。没有证据的 SKU 查询返回 `unknown`。这批商品的参考价依旧是历史记录，实时价格与库存需要商家数据。
+本轮来源审计结束时，有 26 件未收录材质、30 件未收录原渠道的颜色、37 件未收录原渠道的尺码。后续在演示档案中补齐了这些空字段。
+
+### 演示档案补齐
+
+43 件商品现均有材质、颜色和尺码。缺失项按款式填入模拟值，商品的 `simulated_fields` 列出这些字段名。使用演示颜色或尺码筛选时，找货卡标记 `match_uses_demo_specs: true`。将新版本启动在旧库上时，只补空字段，已有资料和 SKU 记录优先。
+
+默认库新增 37 条演示 SKU，目前共有 44 条，覆盖全部 43 件商品。每件商品至少有一个完整的颜色和尺码组合可查，未录入组合仍返回 `unknown`。找货的商品级库存和这些演示 SKU 的默认数量一致。实时价格与库存需要商家数据。
+
+RAG 商品库导出时省略 `simulated_fields` 中的规格；如需测试合成证据，使用独立测试索引的 `--include-synthetic` 导出。
 
 启动或查看数据库商品数：
 
@@ -59,7 +67,7 @@ python3 export_rag_catalog.py --output /tmp/livefind-rag-catalog.txt
 | `source_url`、`source` | 公开证据。来源包括安踏和重回汉唐的天猫店铺展示页、第三方刊载的天猫商品记录及带商品 ID 的数据响应样例 |
 | `marketplace_url` | 来源明确披露的天猫单品链接。部分原链接无法在采集环境直接打开，所以同时保留能核对字段的证据页 |
 | `detail_source_url` | 按相同商品货号找到的品牌官方规格资料。地区配色、尺码和实际库存可能不同 |
-| `description`、`material`、`colors`、`sizes` | 按来源归纳的商品属性或规格。来源未披露的材质保持 `null`，颜色和尺码保持空数组。来源记录的规格不代表当前可购买 |
+| `description`、`material`、`colors`、`sizes` | 商品属性和规格。补齐的演示值列在 `simulated_fields`，公开资料也不代表当前可购买 |
 | `price`、`price_source` | 人民币历史参考价及其类型。有的来自店铺展示，有的是历史活动记录或接口样例 |
 | `room_id`、`number`、`on_sale`、`stock` | 模拟直播间挂车和库存设置。VVC 修身防晒衣作为模拟缺货示例 |
 

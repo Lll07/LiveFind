@@ -13,8 +13,16 @@ from .search import COLOR_GROUPS, ROOM_ID
 
 DEFAULT_DB_PATH = ROOT / "data" / "livefind.sqlite3"
 DEFAULT_SKUS_PATH = ROOT / "data" / "sku_inventory.json"
-SKU_SEED_VERSION = 3
-PRIOR_DEMO_SKUS = {("uniqlo-485671", "白", "M"): 1, ("easysafe-yp20b177", "深灰", "4XL"): 2}
+SKU_SEED_VERSION = 4
+PRIOR_DEMO_SKUS = {
+    ("uniqlo-485671", "白", "M"): 1,
+    ("easysafe-yp20b177", "深灰", "4XL"): 2,
+    ("uniqlo-485671", "绿", "M"): 3,
+    ("uniqlo-474404", "白", "S"): 3,
+    ("uniqlo-455688", "黑", "M"): 3,
+    ("uniqlo-458117", "黑", "S"): 3,
+    ("uniqlo-457823", "黑", "XL"): 3,
+}
 # Match the previous material and evidence URL together before updating a deployed snapshot.
 AUDITED_PRIOR_MATERIALS = {
     "uniqlo-436176": (None, None),
@@ -97,6 +105,9 @@ class CatalogDB:
                 elif not conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'catalog_audit_20261129'").fetchone():
                     self._apply_catalog_audit(conn)
                 conn.execute("INSERT OR IGNORE INTO catalog_metadata VALUES ('catalog_audit_20261129', '1')")
+                if seeded and not conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'catalog_demo_specs'").fetchone():
+                    self._backfill_demo_specs(conn)
+                conn.execute("INSERT OR IGNORE INTO catalog_metadata VALUES ('catalog_demo_specs', '1')")
                 sku_seed = conn.execute("SELECT value FROM catalog_metadata WHERE key = 'sku_demo_seeded'").fetchone()
                 version = int(sku_seed["value"]) if sku_seed else 0
                 if version < SKU_SEED_VERSION:
@@ -109,6 +120,36 @@ class CatalogDB:
                         "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (SKU_SEED_VERSION,),
                     )
             self._initialized = True
+
+    @staticmethod
+    def _backfill_demo_specs(conn):
+        for product in load_catalog():
+            fields = product.get("simulated_fields", [])
+            if not fields:
+                continue
+            pid = product["id"]
+            row = conn.execute("SELECT material, extra_json FROM products WHERE id = ?", (pid,)).fetchone()
+            if row is None:
+                continue
+
+            filled = []
+            if "material" in fields and not row["material"]:
+                conn.execute("UPDATE products SET material = ? WHERE id = ?", (product["material"], pid))
+                filled.append("material")
+            for kind in ("colors", "sizes"):
+                if kind not in fields or conn.execute(
+                    "SELECT 1 FROM product_options WHERE product_id = ? AND kind = ?", (pid, kind),
+                ).fetchone():
+                    continue
+                conn.executemany("INSERT INTO product_options VALUES (?, ?, ?, ?)",
+                                 ((pid, kind, value, pos) for pos, value in enumerate(product[kind])))
+                filled.append(kind)
+            if filled:
+                extra = json.loads(row["extra_json"])
+                extra["simulated_fields"] = list(dict.fromkeys(
+                    [*extra.get("simulated_fields", []), *(field for field in fields if field in filled)]))
+                conn.execute("UPDATE products SET extra_json = ? WHERE id = ?",
+                             (json.dumps(extra, ensure_ascii=False), pid))
 
     @staticmethod
     def _apply_catalog_audit(conn):

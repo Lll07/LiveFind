@@ -2,6 +2,11 @@ const $ = s => document.querySelector(s);
 let products = [], sessionId = null, category = '全部';
 const selected = new Set();
 const messages = $('#messages');
+function specText(product, field) {
+  const raw = product[field];
+  const value = Array.isArray(raw) ? raw.join('、') : raw;
+  return value ? value + (product.simulated_fields?.includes(field) ? '（演示）' : '') : '未收录';
+}
 function bubble(text, role='ai') { const el=document.createElement('div'); el.className=`bubble ${role}`; el.textContent=text; messages.append(el); messages.scrollTop=messages.scrollHeight; }
 function renderCatalog() {
   const list = category === '全部' ? products : products.filter(p => p.category === category);
@@ -31,7 +36,7 @@ function renderCatalog() {
     details.append(summary, description);
     if (p.material || p.colors.length || p.sizes.length) {
       const facts = document.createElement('p');
-      facts.textContent = [p.material, p.colors.join('、'), p.sizes.join('、')].filter(Boolean).join(' · ');
+      facts.textContent = ['material', 'colors', 'sizes'].map(field => specText(p, field)).join(' · ');
       details.append(facts);
     }
     for (const [url, text] of [[p.source_url, '商品与价格来源 ↗'], [p.detail_source_url, '品牌规格资料 ↗']]) {
@@ -62,7 +67,7 @@ function resultCard(p) {
   row.append(title, number);
 
   const reason = document.createElement('p');
-  reason.textContent = p.reason;
+  reason.textContent = p.reason + (p.match_uses_demo_specs ? ' 颜色或尺码按演示规格匹配。' : '');
   if (p.reason_source_url) {
     const source = document.createElement('a');
     source.href = p.reason_source_url;
@@ -114,7 +119,7 @@ $('#compare-button').addEventListener('click', async () => {
     if (!res.ok) throw Error('对比失败');
     const data = await res.json();
     bubble(data.reply);
-    data.products.forEach(p => bubble(`${p.number}号 ${p.name}｜参考 ¥${p.price}｜材质：${p.material || '未收录'}｜颜色：${p.colors.join('、') || '未收录'}｜尺码：${p.sizes.join('、') || '未收录'}`));
+    data.products.forEach(p => bubble(`${p.number}号 ${p.name}｜参考 ¥${p.price}｜材质：${specText(p, 'material')}｜颜色：${specText(p, 'colors')}｜尺码：${specText(p, 'sizes')}`));
   } catch (e) {
     bubble('暂时无法比较商品。');
   }
