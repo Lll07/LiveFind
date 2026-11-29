@@ -93,6 +93,27 @@ class DatabaseCatalogTests(unittest.TestCase):
                     self.assertEqual(status, 200)
                     self.assertEqual([p["id"] for p in result["search_result"]["products"]], expected)
 
+    def test_existing_sku_seed_backfills_skirt_and_preserves_managed_stock(self):
+        skirt_id = "easysafe-yp20b177"
+        self.catalog.initialize()
+        conn = sqlite3.connect(self.catalog.path)
+        self.addCleanup(conn.close)
+        with conn:
+            conn.execute("DELETE FROM sku_inventory WHERE product_id = ?", (skirt_id,))
+            conn.execute("UPDATE catalog_metadata SET value = '1' WHERE key = 'sku_demo_seeded'")
+        with patch.object(server, "CATALOG", CatalogDB(self.catalog.path)):
+            sku = {"product_id": skirt_id, "color": "深灰", "size": "4XL"}
+            self.assertEqual(call_api("/api/tools/check-stock", sku),
+                             ({"stock_status": "in_stock", "is_demo": True}, 200))
+            self.assertEqual(call_api("/api/tools/check-stock", {**sku, "size": "XL"}),
+                             ({"stock_status": "unknown", "is_demo": False}, 200))
+        with conn:
+            conn.execute("UPDATE sku_inventory SET stock = 0, is_demo = 0 WHERE product_id = ?", (skirt_id,))
+            conn.execute("UPDATE catalog_metadata SET value = '1' WHERE key = 'sku_demo_seeded'")
+        reopened = CatalogDB(self.catalog.path)
+        self.assertEqual(reopened.check_stock(skirt_id, "深灰", "4XL"),
+                         {"stock_status": "out_of_stock", "is_demo": False})
+
     def test_live_api_and_rag_candidates_share_database_state(self):
         target = "uniqlo-485671"
         candidates = []

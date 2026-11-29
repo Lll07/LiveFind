@@ -8,6 +8,8 @@ LiveFind 的网页、商品对比和硬条件查询共用 SQLite。首次启动�
 
 `POST /api/tools/check-stock` 接收 `{"product_id":"uniqlo-485671","color":"白","size":"M"}`，只查询三字段完全一致的同一条 SKU。默认样例返回 `{"stock_status":"out_of_stock","is_demo":true}`。有记录且库存大于零时返回 `in_stock`；没有记录时返回 `unknown` 和 `is_demo:false`，不推断为缺货。颜色与尺码需传入库存记录中的原值。
 
+37 号衣品饰卫半身裙的公开资料记录深灰色 4XL。测试库存补了一条 `{"product_id":"easysafe-yp20b177","color":"深灰","size":"4XL"}`，返回 `{"stock_status":"in_stock","is_demo":true}`。既有 SQLite 库启动时会补齐缺失的这条记录，并保留已有的 SKU 库存。调用时用商品卡中的颜色原值 `深灰`，找货状态中归类用的 `灰` 不是该 SKU 的颜色。
+
 启动或查看数据库商品数：
 
 ```bash

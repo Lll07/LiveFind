@@ -13,6 +13,7 @@ from .search import COLOR_GROUPS, ROOM_ID
 
 DEFAULT_DB_PATH = ROOT / "data" / "livefind.sqlite3"
 DEFAULT_SKUS_PATH = ROOT / "data" / "sku_inventory.json"
+SKU_SEED_VERSION = 2
 BASE_FIELDS = ("id", "room_id", "number", "name", "category", "stock", "on_sale", "material", "description")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
@@ -77,10 +78,18 @@ class CatalogDB:
                 if not seeded:
                     self._write(conn, load_catalog())
                     conn.execute("INSERT INTO catalog_metadata VALUES ('initialized', '1')")
-                sku_seeded = conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'sku_demo_seeded'").fetchone()
-                if not sku_seeded:
-                    self._write_skus(conn, json.loads(DEFAULT_SKUS_PATH.read_text(encoding="utf-8")), skip_missing_products=True)
-                    conn.execute("INSERT INTO catalog_metadata VALUES ('sku_demo_seeded', '1')")
+                sku_seed = conn.execute("SELECT value FROM catalog_metadata WHERE key = 'sku_demo_seeded'").fetchone()
+                version = int(sku_seed["value"]) if sku_seed else 0
+                if version < SKU_SEED_VERSION:
+                    records = json.loads(DEFAULT_SKUS_PATH.read_text(encoding="utf-8"))
+                    if version == 1:
+                        # Version 1 already seeded the jacket. Only backfill the new skirt SKU.
+                        records = [row for row in records if row["product_id"] == "easysafe-yp20b177"]
+                    self._write_skus(conn, records, skip_missing_products=True, preserve_existing=True)
+                    conn.execute(
+                        "INSERT INTO catalog_metadata VALUES ('sku_demo_seeded', ?) "
+                        "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (SKU_SEED_VERSION,),
+                    )
             self._initialized = True
 
     def replace(self, products):
@@ -101,7 +110,10 @@ class CatalogDB:
             self._write_skus(conn, records)
 
     @staticmethod
-    def _write_skus(conn, records, skip_missing_products=False):
+    def _write_skus(conn, records, skip_missing_products=False, *, preserve_existing=False):
+        insert = "INSERT INTO sku_inventory (product_id, color, size, stock, is_demo) VALUES (?, ?, ?, ?, ?)"
+        if preserve_existing:
+            insert += " ON CONFLICT(product_id, color, size) DO NOTHING"
         for record in records:
             product_id = record["product_id"]
             if any(not isinstance(record[key], str) or not record[key].strip()
@@ -112,7 +124,7 @@ class CatalogDB:
             if skip_missing_products and not conn.execute("SELECT 1 FROM products WHERE id = ?", (product_id,)).fetchone():
                 continue
             conn.execute(
-                "INSERT INTO sku_inventory (product_id, color, size, stock, is_demo) VALUES (?, ?, ?, ?, ?)",
+                insert,
                 (product_id, record["color"], record["size"], record["stock"], int(record["is_demo"])),
             )
 

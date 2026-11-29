@@ -5,5 +5,12 @@
     "size": "M",
     "stock": 0,
     "is_demo": true
+  },
+  {
+    "product_id": "easysafe-yp20b177",
+    "color": "深灰",
+    "size": "4XL",
+    "stock": 1,
+    "is_demo": true
   }
 ]
