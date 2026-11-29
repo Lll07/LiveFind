@@ -29,7 +29,7 @@ python3 evaluate.py
 
 ## 系统边界
 
-默认商品池以 43 条公开天猫商品记录为基础。预算按历史参考价筛选。直播间挂车、在售与库存为演示设置，补齐的材质、颜色和尺码也逐字段标为演示数据。每件商品至少有一条可查的演示 SKU。[数据说明](docs/catalog.md)
+默认商品池以 43 条公开天猫商品记录为基础。43 件商品均有本场模拟价，找货优先按它筛预算，并保留历史参考价。直播间挂车、在售与库存为演示设置，补齐的材质、颜色和尺码也逐字段标为演示数据。每件商品至少有一条可查的演示 SKU。[数据说明](docs/catalog.md)
 
 规则模式使用结构化过滤与标签匹配。配置可选的 Dify RAG Workflow 后，网页能用商品描述检索和经校验的依据调整排名。
 
@@ -58,6 +58,7 @@ python3 scripts_import_hm.py /path/to/articles.csv --output /tmp/livefind-hm.jso
 - `POST /api/compare`：`{"ids":["demo-001","demo-002"]}`。
 - `POST /api/tools/check-stock`：`{"product_id":"uniqlo-485671","color":"白","size":"M"}`；按同一条 SKU 记录返回 `stock_status`（`in_stock`、`out_of_stock` 或 `unknown`）和 `is_demo`。
 - `POST /api/tools/search-products`：`{"query":"200 元以内、能折起来塞进包的外套"}`；返回 `search_result.products`，其中包含商品 `id`、参考价 `price`、匹配依据 `reason`，以及可用时的依据来源 `reason_source_url`。
+  `effective_price` 是预算筛选使用的价格，优先采用 `demo_live_price`，缺失时使用历史参考价。价格对比在 `price_comparison` 中。
   `search_result.verified_count` 和 `candidate_count` 分别统计返回卡中已核实和待确认的数量。商品的 `match_status` 为 `verified_match` 或 `unverified_candidate`，`missing_evidence` 列出待核实的属性。核实范围是后端已识别的条件。
 - `GET /api/health`：服务状态与 Dify 配置状态。
 

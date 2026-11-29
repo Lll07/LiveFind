@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
@@ -8,6 +9,7 @@ from .agent import run_agent
 from .catalog import ROOT
 from .catalog_db import CatalogDB
 from .dify import extract
+from .pricing import price_fields, price_reply
 from .rag import run_workflow
 from .search import ROOM_ID, compare, recommend
 
@@ -24,6 +26,31 @@ def find_products(query, state, session_id):
     answer = recommend([], query, state, extraction.conditions, rerank=rerank,
                        eligible_query=CATALOG.eligible_products)
     return {**answer, "dify": {"status": extraction.status, "elapsed_ms": extraction.elapsed_ms}}
+
+
+def price_followup(query, state):
+    if not re.search(r"(?:便宜|划算|贵|省)(?:了)?多少|比(?:平时|历史(?:参考)?价|参考价).*(?:便宜|贵|划算)吗", query):
+        return None
+    number = re.search(r"(?<!\d)(\d{1,4})\s*号", query)
+    position = re.search(r"第\s*([一二三123])\s*件", query)
+    last = state.get("last_ids", [])
+    verified = state.get("last_verified_ids", [])
+    if number:
+        products = [p for p in CATALOG.list_products() if p["number"] == int(number.group(1))]
+    elif position:
+        index = dict(zip("一二三123", (0, 1, 2, 0, 1, 2)))[position.group(1)]
+        products = CATALOG.list_products(ids=last[index:index + 1])
+    elif len(last) == 1 or (len(verified) == 1 and verified[0] in last):
+        products = CATALOG.list_products(ids=last if len(last) == 1 else verified)
+    else:
+        products = []
+    if not products:
+        return {"reply": "你想查哪件？请说商品编号或上一轮结果里的顺序。",
+                "products": [], "state": state, "no_result": True}
+    product = products[0]
+    reply = price_reply(product)
+    return {"reply": reply, "products": [{**product, **price_fields(product), "reason": "价格对比"}],
+            "state": state, "no_result": False}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -91,9 +118,9 @@ class Handler(BaseHTTPRequestHandler):
                 return
             sid = str(body.get("session_id") or secrets.token_urlsafe(12))[:80]
             previous = SESSIONS.get(sid, {})
-            answer = None
+            answer = price_followup(query, previous)
             agent_trace = None
-            if os.getenv("DIFY_AGENT_API_KEY"):
+            if answer is None and os.getenv("DIFY_AGENT_API_KEY"):
                 answer, agent_trace = run_agent(query, previous, CATALOG, lambda state: find_products(query, state, sid), sid)
             if answer is None:
                 answer = find_products(query, previous, sid)

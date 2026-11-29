@@ -25,7 +25,7 @@
   },
   {
     "id": "S05",
-    "query": "120 元以内的外套，收纳后长边要塞进宽 22 厘米的包袋。",
+    "query": "110 元以内的外套，收纳后长边要塞进宽 22 厘米的包袋。",
     "product_id": "uniqlo-485671",
     "expected_quote": "21 × 13 × 7 厘米",
     "must_exclude": true

@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from livefind.catalog_db import CatalogDB
 from livefind.dify import Extraction, extract
+from livefind.pricing import effective_price
 from livefind.rag import run_workflow
 from livefind.search import recommend
 
@@ -24,11 +25,12 @@ def check_card(card, expected, catalog):
     if p is None or any(card.get(k) != v for k, v in p.items()):
         return False
     budget = expected.get("max_price")
+    price = effective_price(p)
     color = expected.get("color")
     group = expected.get("color_group")
     return (
         p["room_id"] == "demo-room" and p["on_sale"] and p["stock"] > 0
-        and (budget is None or p["price"] < budget or (p["price"] == budget and not expected.get("price_exclusive")))
+        and (budget is None or price < budget or (price == budget and not expected.get("price_exclusive")))
         and (not expected.get("category") or p["category"] == expected["category"])
         and (not expected.get("size") or expected["size"] in p["sizes"])
         and (not color or any(color in variant for variant in p["colors"]))

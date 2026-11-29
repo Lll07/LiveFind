@@ -1,7 +1,7 @@
 """SQLite source for room catalog, availability, and hard search constraints."""
 import argparse
 from contextlib import closing
-from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
+from decimal import InvalidOperation, ROUND_CEILING, ROUND_FLOOR, Decimal
 import json
 import os
 from pathlib import Path
@@ -39,6 +39,7 @@ AUDITED_PRIOR_MATERIALS = {
     "uniqlo-440529": (None, None),
 }
 BASE_FIELDS = ("id", "room_id", "number", "name", "category", "stock", "on_sale", "material", "description")
+EFFECTIVE_PRICE_CENTS = "COALESCE(p.demo_live_price_cents, p.price_cents)"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
     id TEXT PRIMARY KEY,
@@ -51,6 +52,7 @@ CREATE TABLE IF NOT EXISTS products (
     material TEXT,
     description TEXT NOT NULL,
     price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
+    demo_live_price_cents INTEGER CHECK (demo_live_price_cents >= 0),
     tags_json TEXT NOT NULL,
     extra_json TEXT NOT NULL,
     UNIQUE (room_id, number)
@@ -78,6 +80,20 @@ CREATE TABLE IF NOT EXISTS catalog_metadata (
 """
 
 
+def _price_cents(value, product_id):
+    try:
+        cents = Decimal(str(value)) * 100
+        if cents.is_finite() and cents == cents.to_integral_value() and cents >= 0:
+            return int(cents)
+    except InvalidOperation:
+        pass
+    raise ValueError(f"Invalid price for {product_id}: expected nonnegative yuan to two decimal places")
+
+
+def _yuan(cents):
+    return cents / 100 if cents % 100 else cents // 100
+
+
 class CatalogDB:
     def __init__(self, path=None):
         self.path = Path(path or os.getenv("LIVEFIND_DB_PATH") or DEFAULT_DB_PATH).expanduser()
@@ -98,6 +114,8 @@ class CatalogDB:
             with closing(self._connect()) as conn, conn:
                 conn.executescript(SCHEMA)
                 conn.execute("BEGIN IMMEDIATE")
+                if "demo_live_price_cents" not in {column["name"] for column in conn.execute("PRAGMA table_info(products)")}:
+                    conn.execute("ALTER TABLE products ADD COLUMN demo_live_price_cents INTEGER CHECK (demo_live_price_cents >= 0)")
                 seeded = conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'initialized'").fetchone()
                 if not seeded:
                     self._write(conn, load_catalog())
@@ -108,6 +126,9 @@ class CatalogDB:
                 if seeded and not conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'catalog_demo_specs'").fetchone():
                     self._backfill_demo_specs(conn)
                 conn.execute("INSERT OR IGNORE INTO catalog_metadata VALUES ('catalog_demo_specs', '1')")
+                if seeded and not conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'catalog_demo_live_prices'").fetchone():
+                    self._backfill_demo_prices(conn)
+                conn.execute("INSERT OR IGNORE INTO catalog_metadata VALUES ('catalog_demo_live_prices', '1')")
                 sku_seed = conn.execute("SELECT value FROM catalog_metadata WHERE key = 'sku_demo_seeded'").fetchone()
                 version = int(sku_seed["value"]) if sku_seed else 0
                 if version < SKU_SEED_VERSION:
@@ -120,6 +141,18 @@ class CatalogDB:
                         "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (SKU_SEED_VERSION,),
                     )
             self._initialized = True
+
+    @staticmethod
+    def _backfill_demo_prices(conn):
+        for product in load_catalog():
+            if product.get("demo_live_price") is None:
+                continue
+            pid = product["id"]
+            conn.execute(
+                """UPDATE products SET demo_live_price_cents = ? WHERE id = ? AND room_id = ?
+                   AND price_cents = ? AND demo_live_price_cents IS NULL""",
+                (_price_cents(product["demo_live_price"], pid), pid, product["room_id"], _price_cents(product["price"], pid)),
+            )
 
     @staticmethod
     def _backfill_demo_specs(conn):
@@ -222,17 +255,18 @@ class CatalogDB:
 
     @staticmethod
     def _write(conn, products):
-        base_keys = set(BASE_FIELDS) | {"price", "colors", "sizes", "tags"}
+        base_keys = set(BASE_FIELDS) | {"price", "demo_live_price", "colors", "sizes", "tags"}
         for p in products:
-            cents = Decimal(str(p["price"])) * 100
-            if not cents.is_finite() or cents != cents.to_integral_value() or cents < 0:
-                raise ValueError(f"Invalid price for {p['id']}: expected nonnegative yuan to two decimal places")
+            cents = _price_cents(p["price"], p["id"])
+            demo = p.get("demo_live_price")
+            demo_cents = None if demo is None else _price_cents(demo, p["id"])
             base = [p.get(key) if key == "material" else p[key] for key in BASE_FIELDS]
             extra = {key: value for key, value in p.items() if key not in base_keys}
             conn.execute(
                 """INSERT INTO products (id, room_id, number, name, category, stock, on_sale, material,
-                   description, price_cents, tags_json, extra_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (*base, int(cents), json.dumps(p["tags"], ensure_ascii=False), json.dumps(extra, ensure_ascii=False)),
+                   description, price_cents, demo_live_price_cents, tags_json, extra_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (*base, cents, demo_cents, json.dumps(p["tags"], ensure_ascii=False), json.dumps(extra, ensure_ascii=False)),
             )
             for kind in ("colors", "sizes"):
                 conn.executemany(
@@ -250,8 +284,9 @@ class CatalogDB:
             for row in rows:
                 product = json.loads(row["extra_json"])
                 product.update({key: row[key] for key in BASE_FIELDS})
-                cents = row["price_cents"]
-                product.update(price=cents / 100 if cents % 100 else cents // 100,
+                if row["demo_live_price_cents"] is not None:
+                    product["demo_live_price"] = _yuan(row["demo_live_price_cents"])
+                product.update(price=_yuan(row["price_cents"]),
                                on_sale=bool(row["on_sale"]), tags=json.loads(row["tags_json"]), colors=[], sizes=[])
                 products[row["id"]] = product
             options = conn.execute(
@@ -277,10 +312,10 @@ class CatalogDB:
         if budget is not None:
             cents = Decimal(str(budget)) * 100
             if state.get("price_exclusive"):
-                clauses.append("p.price_cents < ?")
+                clauses.append(f"{EFFECTIVE_PRICE_CENTS} < ?")
                 params.append(int(cents.to_integral_value(rounding=ROUND_CEILING)))
             else:
-                clauses.append("p.price_cents <= ?")
+                clauses.append(f"{EFFECTIVE_PRICE_CENTS} <= ?")
                 params.append(int(cents.to_integral_value(rounding=ROUND_FLOOR)))
         if state.get("category"):
             clauses.append("p.category = ?")

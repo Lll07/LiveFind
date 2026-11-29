@@ -69,6 +69,8 @@ python3 export_rag_catalog.py --output /tmp/livefind-rag-catalog.txt
 | `detail_source_url` | 按相同商品货号找到的品牌官方规格资料。地区配色、尺码和实际库存可能不同 |
 | `description`、`material`、`colors`、`sizes` | 商品属性和规格。补齐的演示值列在 `simulated_fields`，公开资料也不代表当前可购买 |
 | `price`、`price_source` | 人民币历史参考价及其类型。有的来自店铺展示，有的是历史活动记录或接口样例 |
+| `demo_live_price` | 本场模拟价，默认 43 件都有。商品筛选和排序优先用模拟价，未配置时使用历史参考价 |
+| `effective_price`、`price_comparison` | 找货和对比接口附加的预算价格及比较结果。差额和百分比以 `price` 为基准。正数表示本场模拟价更低，负数表示更高；基准价为 0 时百分比为 `null` |
 | `room_id`、`number`、`on_sale`、`stock` | 模拟直播间挂车和库存设置。VVC 修身防晒衣作为模拟缺货示例 |
 
 ## 标签怎么标

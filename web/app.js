@@ -7,6 +7,11 @@ function specText(product, field) {
   const value = Array.isArray(raw) ? raw.join('、') : raw;
   return value ? value + (product.simulated_fields?.includes(field) ? '（演示）' : '') : '未收录';
 }
+function priceText(product) {
+  return product.demo_live_price == null
+    ? `历史参考 ¥${product.price}`
+    : `本场模拟 ¥${product.demo_live_price} · 历史参考 ¥${product.price}`;
+}
 function bubble(text, role='ai') { const el=document.createElement('div'); el.className=`bubble ${role}`; el.textContent=text; messages.append(el); messages.scrollTop=messages.scrollHeight; }
 function renderCatalog() {
   const list = category === '全部' ? products : products.filter(p => p.category === category);
@@ -26,7 +31,7 @@ function renderCatalog() {
     name.textContent = p.name;
     name.title = p.name;
     const price = document.createElement('span');
-    price.textContent = `参考 ¥${p.price}`;
+    price.textContent = priceText(p);
 
     const details = document.createElement('details');
     const summary = document.createElement('summary');
@@ -81,7 +86,7 @@ function resultCard(p) {
   foot.className = 'row';
   const price = document.createElement('span');
   price.className = 'price';
-  price.textContent = `参考 ¥${p.price}`;
+  price.textContent = priceText(p);
   const actions = document.createElement('div');
   const select = document.createElement('button');
   select.textContent = selected.has(p.id) ? '取消对比' : '加入对比';
@@ -119,7 +124,7 @@ $('#compare-button').addEventListener('click', async () => {
     if (!res.ok) throw Error('对比失败');
     const data = await res.json();
     bubble(data.reply);
-    data.products.forEach(p => bubble(`${p.number}号 ${p.name}｜参考 ¥${p.price}｜材质：${specText(p, 'material')}｜颜色：${specText(p, 'colors')}｜尺码：${specText(p, 'sizes')}`));
+    data.products.forEach(p => bubble(`${p.number}号 ${p.name}｜${priceText(p)}｜材质：${specText(p, 'material')}｜颜色：${specText(p, 'colors')}｜尺码：${specText(p, 'sizes')}`));
   } catch (e) {
     bubble('暂时无法比较商品。');
   }

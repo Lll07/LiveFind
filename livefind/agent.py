@@ -6,6 +6,8 @@ import urllib.request
 from time import perf_counter
 from urllib.error import HTTPError
 
+from .pricing import price_fields
+
 
 MAX_DECISIONS = 3
 ACTIONS = {"search_products", "read_product", "compare_products", "clarify", "finish"}
@@ -96,11 +98,11 @@ def read_or_compare(catalog, name, ids, allowed_ids, state):
         ]
         if name == "read_product":
             attributes.insert(0, p["description"])
-        item = {**p, "reason": "｜".join(attributes)}
+        item = {**p, **price_fields(p), "reason": "｜".join(attributes)}
         if p.get("source_url"):
             item["reason_source_url"] = p["source_url"]
         cards.append(item)
-    reply = "以下是这几件商品的规格和参考价。" if name == "compare_products" else "这是该商品已收录的资料。"
+    reply = "以下是这几件商品的规格和价格资料。" if name == "compare_products" else "这是该商品已收录的资料。"
     return {"reply": reply, "products": cards, "state": state, "no_result": False}, "ok"
 
 

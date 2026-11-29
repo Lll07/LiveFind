@@ -17,7 +17,7 @@ def main():
         result = recommend(catalog, query)
         for p in result["products"]:
             total += 1
-            valid += p["category"] == category and p["price"] <= budget and p["stock"] > 0 and p["on_sale"]
+            valid += p["category"] == category and p["effective_price"] <= budget and p["stock"] > 0 and p["on_sale"]
         print(f"{query}: {len(result['products'])} results")
     print(f"Constraint compliance: {valid}/{total} ({valid / total if total else 0:.0%})")
     print("This audit does not measure relevance, user speed, or conversion.")

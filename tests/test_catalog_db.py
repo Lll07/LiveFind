@@ -83,8 +83,8 @@ class DatabaseCatalogTests(unittest.TestCase):
 
     def test_search_tool_applies_strict_and_inclusive_budget_at_sqlite_boundary(self):
         coat = next(p for p in load_catalog() if p["id"] == "uniqlo-485671")
-        self.catalog.replace([{**coat, "price": 200},
-                              {**coat, "id": "coat-below", "number": 60, "price": 199.99}])
+        self.catalog.replace([{**coat, "price": 210, "demo_live_price": 200},
+                              {**coat, "id": "coat-below", "number": 60, "price": 199.99, "demo_live_price": None}])
         with patch.object(server, "CATALOG", self.catalog), patch.dict("os.environ", {}, clear=True):
             for query, expected in (("找一件不到 200 元的外套", ["coat-below"]),
                                     ("找一件 200 元以内的外套", ["coat-below", coat["id"]])):
@@ -92,6 +92,36 @@ class DatabaseCatalogTests(unittest.TestCase):
                     result, status = call_api("/api/tools/search-products", {"query": query})
                     self.assertEqual(status, 200)
                     self.assertEqual([p["id"] for p in result["search_result"]["products"]], expected)
+
+    def test_live_price_budget_and_followup_use_same_product(self):
+        with patch.object(server, "CATALOG", self.catalog), patch.object(server, "SESSIONS", {}), \
+                patch.dict("os.environ", {}, clear=True):
+            query = "120 元以内、能折起来塞进包的外套"
+            tool, status = call_api("/api/tools/search-products", {"query": query})
+            self.assertEqual(status, 200)
+            item = tool["search_result"]["products"][0]
+            self.assertEqual((item["id"], item["price"], item["effective_price"]), ("uniqlo-485671", 137, 119))
+            self.assertEqual(item["price_comparison"], {"baseline_price": 137, "baseline_type": "historical_reference",
+                             "savings_amount": 18, "savings_percent": 13.1, "is_demo": True})
+            chat, _ = call_api("/api/chat", {"query": query})
+            followup, status = call_api("/api/chat", {"query": "这件比平时便宜多少？",
+                                                     "session_id": chat["session_id"]})
+            self.assertEqual(status, 200)
+            self.assertEqual([p["id"] for p in followup["products"]], [item["id"]])
+            self.assertIn("历史参考价低 18 元，约 13.1%", followup["reply"])
+
+    def test_demo_price_migration_backfills_unmodified_catalog_prices(self):
+        self.catalog.initialize()
+        conn = sqlite3.connect(self.catalog.path)
+        self.addCleanup(conn.close)
+        with conn:
+            conn.execute("ALTER TABLE products DROP COLUMN demo_live_price_cents")
+            conn.execute("DELETE FROM catalog_metadata WHERE key = 'catalog_demo_live_prices'")
+            conn.execute("UPDATE products SET price_cents = 15500 WHERE id = 'uniqlo-473791'")
+        products = {p["id"]: p for p in CatalogDB(self.catalog.path).list_products()}
+        self.assertEqual((products["uniqlo-485671"]["price"], products["uniqlo-485671"]["demo_live_price"]), (137, 119))
+        self.assertEqual(products["uniqlo-473791"]["price"], 155)
+        self.assertNotIn("demo_live_price", products["uniqlo-473791"])
 
     def test_existing_sku_seed_backfills_skirt_and_preserves_managed_stock(self):
         skirt_id = "easysafe-yp20b177"

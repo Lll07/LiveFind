@@ -1,6 +1,8 @@
 import math
 import re
 
+from .pricing import effective_price, price_fields
+
 ROOM_ID = "demo-room"
 CATEGORIES = {
     "裤装": ("裤", "阔腿", "西裤"),
@@ -121,7 +123,8 @@ def search(products, state, limit=3):
     for p in products:
         if p["room_id"] != ROOM_ID or not p["on_sale"] or p["stock"] <= 0:
             continue
-        if budget is not None and (p["price"] > budget or (state.get("price_exclusive") and p["price"] == budget)):
+        price = effective_price(p)
+        if budget is not None and (price > budget or (state.get("price_exclusive") and price == budget)):
             continue
         if state.get("category") and p["category"] != state["category"]:
             continue
@@ -156,7 +159,7 @@ def rank_products(products, state, limit=3):
         hay = " ".join([p["name"], p["description"], *p["tags"]])
         score = sum(2 if t in p["tags"] else 1 if t in hay else 0 for t in terms)
         scores.append((score, p))
-    scores.sort(key=lambda item: (-item[0], item[1]["price"], item[1]["id"]))
+    scores.sort(key=lambda item: (-item[0], effective_price(item[1]), item[1]["id"]))
     return [p for _, p in scores[:limit]]
 
 
@@ -170,7 +173,7 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         diagnostics["rag"] = trace
         matches = matches[:3]
     if matches:
-        state["last_price"] = matches[0]["price"]
+        state["last_price"] = effective_price(matches[0])
         state["last_ids"] = [p["id"] for p in matches]
         cards = [card(p, state) for p in matches]
         rag = diagnostics.get("rag", {})
@@ -188,17 +191,19 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
                 item["reason"] = f"资料依据：{quote}"
                 item["reason_source_url"] = item["detail_source_url"] if item.get("detail_source_url") else item["source_url"]
         verified_count = sum(item["match_status"] == "verified_match" for item in cards)
+        state["last_verified_ids"] = [item["id"] for item in cards if item["match_status"] == "verified_match"]
         candidate_count = len(cards) - verified_count
         if candidate_count:
             reply = f"按已识别条件，{verified_count} 件已核实，{candidate_count} 件待确认。"
         else:
             reply = f"找到 {verified_count} 件符合已识别条件的商品。"
-        reply += "预算按参考价筛选，库存与在售状态采用演示设置。"
+        reply += "预算优先按本场模拟价筛选，其余按历史参考价。库存与在售状态采用演示设置。"
         if any(item["match_uses_demo_specs"] for item in cards):
             reply += "部分商品按演示颜色或尺码匹配。"
         return {"reply": reply, "products": cards, "verified_count": verified_count,
                 "candidate_count": candidate_count, "state": state, "no_result": False, **diagnostics}
     state["last_ids"] = []
+    state["last_verified_ids"] = []
     reply = "当前直播间没有同时满足这些条件的在售商品。可以放宽预算、颜色或尺码后再试。"
     if "防晒" in state["terms"]:
         reply = "当前直播间没有找到符合这些条件、且商品资料注明防晒的在售商品。可以调整预算或规格后再试。"
@@ -231,7 +236,7 @@ def card(p, state):
     simulated = p.get("simulated_fields", [])
     demo_match = (("colors" in simulated and bool(state.get("color") or state.get("color_group")))
                   or ("sizes" in simulated and bool(state.get("size"))))
-    item = {**p, "match_status": "unverified_candidate" if missing else "verified_match",
+    item = {**p, **price_fields(p), "match_status": "unverified_candidate" if missing else "verified_match",
             "missing_evidence": missing, "match_uses_demo_specs": demo_match}
     if evidence:
         quote, source_url = evidence[0]
@@ -256,5 +261,6 @@ def folding_evidence(product):
 
 def compare(products, ids):
     index = {p["id"]: p for p in products}
-    picks = [index[i] for i in ids if i in index and index[i]["on_sale"] and index[i]["stock"] > 0]
+    picks = [{**index[i], **price_fields(index[i])} for i in ids
+             if i in index and index[i]["on_sale"] and index[i]["stock"] > 0]
     return {"products": picks, "reply": "对比当前直播间商品的价格、材质、颜色和尺码。主观穿着效果请以实物为准。"}
