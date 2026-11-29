@@ -171,6 +171,30 @@ class RagTests(unittest.TestCase):
                     self.assertEqual(trace["status"], "no_verified_evidence")
                     self.assertEqual(trace["rejected_count"], 1)
 
+    def test_verified_host_quote_takes_priority_over_a_duplicate_catalog_quote(self):
+        sources = load_anchor_evidence()
+        eid = "host-demo-485671-packing"
+        catalog_quote = {"product_id": ID, "evidence": "可折叠收纳"}
+        host_quote = {"product_id": ID, "evidence": sources[eid]["text"]}
+        for recommendations in ([catalog_quote, host_quote], [host_quote, catalog_quote]):
+            with self.subTest(recommendations=recommendations):
+                outputs = {
+                    "retrieved_ids_json": json.dumps([ID, "uniqlo-440529", "uniqlo-458117", "bbab-red-hood"]),
+                    "retrieved_evidence_refs_json": json.dumps([
+                        {"product_id": ID, "evidence_id": eid},
+                        {"product_id": "uniqlo-440529", "evidence_id": "host-demo-uniqlo-440529-live"},
+                    ]),
+                    "recommendations_json": json.dumps(recommendations),
+                }
+                answer = recommend(self.products, "120 元以内、可折叠收纳的外套", rerank=lambda state, eligible:
+                                   verify_workflow_output(eligible, outputs, anchor_sources=sources))
+                matching = [p for p in answer["products"] if p["id"] == ID]
+                self.assertEqual(len(matching), 1)
+                self.assertEqual(matching[0]["reason_evidence_id"], eid)
+                self.assertIn("二十一厘米", matching[0]["reason"])
+                self.assertTrue(matching[0]["reason_is_demo"])
+                self.assertEqual(answer["rag"]["expanded_evidence_count"], 0)
+
     def test_synthetic_quote_needs_test_allowlist_and_retrieved_product_marker(self):
         quote = "折叠后约 21 × 13 × 7 厘米"
         facts = {ID: quote}

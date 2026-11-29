@@ -119,16 +119,15 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
         recommendations = read_array(outputs["recommendations_json"])
     except ValueError:
         return products, {**trace, "status": "invalid_generation"}
-    promoted = []
     evidence = {}
     synthetic_evidence = {}
     source_evidence = {}
     rejected_count = 0
-    expanded_count = 0
+    expanded_quotes = {}
     for item in recommendations[:3]:
         pid = item.get("product_id") if isinstance(item, dict) else None
         quote = item.get("evidence") if isinstance(item, dict) else None
-        if (not isinstance(pid, str) or pid not in candidate_ids or pid in evidence
+        if (not isinstance(pid, str) or pid not in candidate_ids or pid in source_evidence
                 or not isinstance(quote, str)):
             rejected_count += 1
             continue
@@ -138,6 +137,7 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
             continue
         product = eligible[pid]
         source = None
+        is_synthetic = False
         if "evidence_id" in item:
             evidence_id = item["evidence_id"]
             source = (anchor_sources or {}).get(evidence_id) if isinstance(evidence_id, str) else None
@@ -149,8 +149,7 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
             verified_quote = _source_quote(product["description"], quote) if product.get("source_url") else None
             if verified_quote is None and pid in synthetic_ids:
                 verified_quote = _source_quote(synthetic_facts.get(pid, ""), quote)
-                if verified_quote is not None:
-                    synthetic_evidence[pid] = verified_quote
+                is_synthetic = verified_quote is not None
             if verified_quote is None:
                 matches = []
                 for ref_pid, evidence_id in anchor_refs:
@@ -163,17 +162,22 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
                             matches.append((candidate, match))
                 if len(matches) == 1:
                     source, verified_quote = matches[0]
-        if verified_quote is None:
+        if verified_quote is None or (pid in evidence and source is None):
             rejected_count += 1
             continue
+        if pid in evidence:
+            # Keep the product's rank and replace its fallback with the verified transcript.
+            rejected_count += 1
+            synthetic_evidence.pop(pid, None)
         if source is not None:
             source_evidence[pid] = {"type": "host_transcript", "evidence_id": source["evidence_id"],
                                     "label": source["source_label"], "is_demo": source["is_demo"],
                                     "supported_terms": [term for term, span in source.get("term_evidence", {}).items()
                                                         if span in verified_quote],
                                     "source_url": source.get("source_url")}
-        expanded_count += verified_quote != quote
-        promoted.append(eligible[pid])
+        if is_synthetic:
+            synthetic_evidence[pid] = verified_quote
+        expanded_quotes[pid] = verified_quote != quote
         evidence[pid] = verified_quote
     if not candidate_ids:
         status = "no_eligible_retrieval"
@@ -189,9 +193,9 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
         ]
     if source_evidence:
         trace["source_evidence"] = source_evidence
-    return promoted + [p for p in products if p["id"] not in evidence], {
+    return [eligible[pid] for pid in evidence] + [p for p in products if p["id"] not in evidence], {
         **trace, "status": status,
         "evidence": evidence,
         "rejected_count": rejected_count,
-        "expanded_evidence_count": expanded_count,
+        "expanded_evidence_count": sum(expanded_quotes.values()),
     }
