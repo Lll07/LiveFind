@@ -33,6 +33,8 @@
 
 「候选校验」先取检索 ID 和合格商品 ID 的交集，再把最多 8 件的描述交给 LLM。可售和预算由本地代码判定。工作流返回后，Python 只接受确实被检索到、符合条件、且摘录与当前商品描述一致的商品。规则补齐的商品会标为「补充候选」，例如未证实有口袋的裙子不会被描述为有口袋。遇到无召回或输出格式错误时，规则排序仍可用。
 
+LLM 优先摘录相关的完整原句。若返回不足 8 个字符的短摘录，后端可在同一商品的原文里唯一定位时补回所在句子。空摘录、重复出现或截去否定词的短摘录仍会被拒绝。找货结果的 `rag.expanded_evidence_count` 记录补回了几条。现有 Workflow 的输入和输出字段不需要改。
+
 [Dify Code 节点](https://docs.dify.ai/en/cloud/use-dify/nodes/code) · [Dify Output 节点](https://docs.dify.ai/en/cloud/use-dify/nodes/output)
 
 ## 3. 先在 Dify 预览，再接网页

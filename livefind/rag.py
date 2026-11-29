@@ -1,6 +1,7 @@
 """Dify retrieval and evidence ranking over the current room catalog."""
 import json
 import os
+import re
 import urllib.request
 from time import perf_counter
 from urllib.error import HTTPError
@@ -64,6 +65,25 @@ def read_array(text):
     return data
 
 
+def _source_quote(source, quote):
+    """Keep long exact quotes; put a unique short quote back in its source sentence."""
+    start = source.find(quote)
+    if start < 0:
+        return None
+    if len(quote) >= 8:
+        return quote
+    if source.find(quote, start + 1) >= 0:
+        return None
+    for sentence in re.finditer(r"[^。！？；\n]+[。！？；]?", source):
+        if sentence.start() <= start and start + len(quote) <= sentence.end():
+            before = source[sentence.start():start]
+            # A substring such as 「有口袋」 must not discard the 「没」 in 「没有口袋」.
+            if re.search(r"(?:无|没(?:有)?|不(?:可|能|支持|含|带|设)?|未(?:见|收录|注明|标注|确认)?|非)[^，、；。！？:：]*$", before):
+                return None
+            return sentence.group().strip()
+    return None
+
+
 def verify_workflow_output(products, outputs, *, synthetic_facts=None):
     if not isinstance(outputs, dict):
         raise ValueError("Missing workflow outputs")
@@ -91,21 +111,29 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None):
     evidence = {}
     synthetic_evidence = {}
     rejected_count = 0
+    expanded_count = 0
     for item in recommendations[:3]:
         pid = item.get("product_id") if isinstance(item, dict) else None
         quote = item.get("evidence") if isinstance(item, dict) else None
         if (not isinstance(pid, str) or pid not in candidate_ids or pid in evidence
-                or not isinstance(quote, str) or len(quote.strip()) < 8):
+                or not isinstance(quote, str)):
+            rejected_count += 1
+            continue
+        quote = quote.strip()
+        if not any(character.isalnum() for character in quote):
             rejected_count += 1
             continue
         product = eligible[pid]
-        if not (quote in product["description"] and product.get("source_url")):
-            if pid not in synthetic_ids or quote not in synthetic_facts.get(pid, ""):
+        verified_quote = _source_quote(product["description"], quote) if product.get("source_url") else None
+        if verified_quote is None:
+            verified_quote = _source_quote(synthetic_facts.get(pid, ""), quote) if pid in synthetic_ids else None
+            if verified_quote is None:
                 rejected_count += 1
                 continue
-            synthetic_evidence[pid] = quote
+            synthetic_evidence[pid] = verified_quote
+        expanded_count += verified_quote != quote
         promoted.append(eligible[pid])
-        evidence[pid] = quote
+        evidence[pid] = verified_quote
     if not candidate_ids:
         status = "no_eligible_retrieval"
     elif not evidence:
@@ -118,4 +146,5 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None):
         **trace, "status": status,
         "evidence": evidence,
         "rejected_count": rejected_count,
+        "expanded_evidence_count": expanded_count,
     }

@@ -37,7 +37,7 @@ class RagTests(unittest.TestCase):
                 "retrieved_ids_json": prepared["retrieved_ids_json"],
                 "recommendations_json": json.dumps([
                     {"product_id": "vvc-fitted-uv", "evidence": "修身版型，春夏款"},
-                    {"product_id": ID, "evidence": EVIDENCE},
+                    {"product_id": ID, "evidence": "可折叠收纳"},
                 ]),
             }}}).encode())
 
@@ -47,6 +47,8 @@ class RagTests(unittest.TestCase):
         answer = recommend(self.products, QUERY, rerank=lambda state, eligible: run_workflow(QUERY, state, eligible, "test"))
         self.assertEqual(answer["rag"]["status"], "ok")
         self.assertEqual(answer["rag"]["rejected_count"], 1)
+        self.assertEqual(answer["rag"]["expanded_evidence_count"], 1)
+        self.assertEqual(answer["rag"]["evidence"], {ID: EVIDENCE})
         self.assertEqual(answer["products"][0]["id"], ID)
         self.assertEqual(answer["products"][0]["reason_source_url"], target["detail_source_url"])
         self.assertTrue(all(p["price"] <= 200 and p["stock"] > 0 for p in answer["products"]))
@@ -59,6 +61,26 @@ class RagTests(unittest.TestCase):
         self.assertEqual(trace["status"], "no_verified_evidence")
         self.assertEqual(trace["rejected_count"], 1)
         self.assertEqual(ordered, self.products)
+
+    def test_short_quote_must_have_one_unambiguous_source_location(self):
+        target = next(p for p in self.products if p["id"] == ID)
+        cases = [
+            (target["description"], "可塞进小包"),
+            ("商品可折叠收纳。配套袋也可折叠收纳。", "可折叠收纳"),
+            ("这件外套没有口袋。", "有口袋"),
+            ("本款不可以折叠。", "折叠"),
+            ("这件外套无内衬和口袋。", "口袋"),
+            (target["description"], "。"),
+        ]
+        for description, quote in cases:
+            with self.subTest(quote=quote):
+                outputs = {"retrieved_ids_json": json.dumps([ID]), "recommendations_json": json.dumps([
+                    {"product_id": ID, "evidence": quote},
+                ])}
+                _, trace = verify_workflow_output([{**target, "description": description}], outputs)
+                self.assertEqual(trace["status"], "no_verified_evidence")
+                self.assertEqual(trace["rejected_count"], 1)
+                self.assertEqual(trace["expanded_evidence_count"], 0)
 
     def test_synthetic_quote_needs_test_allowlist_and_retrieved_product_marker(self):
         quote = "折叠后约 21 × 13 × 7 厘米"
