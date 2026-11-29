@@ -108,7 +108,7 @@ class RagTests(unittest.TestCase):
         self.assertNotIn(pid, [p["id"] for p in recommend(self.products, query)["products"]])
         answer = recommend(self.products, query, rerank=lambda state, eligible: run_workflow(query, state, eligible, "test"))
         self.assertEqual(answer["rag"]["status"], "ok")
-        self.assertEqual(answer["rag"]["evidence"], {pid: source["text"]})
+        self.assertEqual(answer["rag"]["evidence"], {pid: source["text"].split("。", 1)[0] + "。"})
         top = answer["products"][0]
         self.assertEqual(top["id"], pid)
         self.assertEqual(top["reason_evidence_id"], source["evidence_id"])

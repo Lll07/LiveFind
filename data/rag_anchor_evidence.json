@@ -1,24 +1,306 @@
 [
   {
-    "evidence_id": "host-demo-485671-packing",
-    "product_id": "uniqlo-485671",
-    "text": "我把衣服折好装进附带的收纳小袋，装好以后长边大约二十一厘米。",
-    "source_label": "主播讲解演示片段 01",
-    "is_demo": true,
-    "term_evidence": {"折叠": "折好装进附带的收纳小袋"}
+    "evidence_id": "host-demo-uniqlo-473791-live",
+    "product_id": "uniqlo-473791",
+    "text": "刚进直播间的朋友看一眼裤腰，腰是松紧的，外面这根绳子还能再收一收。直播里我把手伸给大家看，两侧是斜插袋，站着拿纸巾顺手。裤腿走的是宽松直筒路线，上身图舒服的话，可以先拿自己常穿的裤子对比腰围和裤长。",
+    "source_label": "01 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-giordano-05426696-live",
+    "product_id": "giordano-05426696",
+    "text": "这条是灯芯绒九分裤，镜头往下走一下，裤脚是宽的，没有缝死的翻边。演示样裤的裤脚内侧留了约两厘米缝份，裤长差一点可以先请裁缝看能不能放。九分是剪裁说法，落到哪里还得看你的腿长和所选尺码。",
+    "source_label": "02 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-polo-white-live",
+    "product_id": "polo-white",
+    "text": "要通勤白衬衫的看袖口，我现在把手表拿出来，袖口有两档纽扣，戴表这只手可以扣外面一档。牛津纺布面有一点纹理，配深色西装好搭。它的肩和腰是偏收的，里面要加厚打底的话，先对一下肩宽。",
+    "source_label": "03 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-436176-live",
+    "product_id": "uniqlo-436176",
+    "text": "刚才问衬衫扎进去会不会鼓一块的，看我手指这里。这个演示款正面没有外露拉链和扣头，腰口这块比较平；裤腿是软垂直筒，坐下后膝盖处有布量。上衣如果很厚，扎进去的平整度还会受上衣厚度影响。",
+    "source_label": "04 号商品 · 模拟主播讲解",
+    "is_demo": true
   },
   {
     "evidence_id": "host-demo-jiazhuli-pockets",
     "product_id": "jiazhuli-blazer",
-    "text": "这件小西装左右各有一个外袋，拿门禁卡时不用从包里翻。",
-    "source_label": "主播讲解演示片段 02",
+    "text": "这件小西装左右各有一个外袋，拿门禁卡时不用从包里翻。现在把袖口平拉给你们看，是七分袖，露得出手表，这也是它适合夏季办公室的地方。口袋演示放了门禁卡和耳机盒，能不能装手机得看手机尺寸。",
+    "source_label": "05 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-485671-packing",
+    "product_id": "uniqlo-485671",
+    "text": "我把衣服折好装进附带的收纳小袋，装好以后长边大约二十一厘米。镜头现在给到我的双肩包，我把它塞进前袋给你们看一下。换成更小的随身包，记得先量包口和内部空间；防泼水也只按资料说的程度理解。",
+    "source_label": "06 号商品 · 模拟主播讲解",
+    "is_demo": true,
+    "term_evidence": {
+      "折叠": "折好装进附带的收纳小袋"
+    }
+  },
+  {
+    "evidence_id": "host-demo-vvc-fitted-uv-live",
+    "product_id": "vvc-fitted-uv",
+    "text": "看一下拉链拉到最顶端的位置，下巴和拉链头之间有一小片布隔着。版型贴身，抬手给大家看肩背的活动空间，里面适合先搭薄打底。今天这段只演示版型和领口，有没有可拍尺码要看当场库存。",
+    "source_label": "07 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-camel-a33ba6b049-live",
+    "product_id": "camel-a33ba6b049",
+    "text": "想看看霜绿灰实物观感的，我把它移到镜头前，这个颜色在暖光下偏灰，打到自然光里会更显绿。帽口两边可以分别收紧，骑车前可以先调一下松紧。买颜色主要看同一款配色名称，别只看主播灯光下的截图。",
+    "source_label": "08 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-beneunder-24ss0201142-live",
+    "product_id": "beneunder-24ss0201142",
+    "text": "问袖子会不会一抬手就往上跑的，来看我把拇指穿进袖口的孔。这个动作能让袖片覆盖到手背一部分，穿的时候也可以不套拇指。它还是外套，配色和尺码能不能买要看对应规格，别从试穿样衣推库存。",
+    "source_label": "09 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-bbab-red-hood-live",
+    "product_id": "bbab-red-hood",
+    "text": "通勤带手机的朋友看右手这边，演示款右侧袋口有拉链，我把手机放进去后把袋口拉上给你看。衣长是短款，和高腰裤搭起来腰线比较清楚。手机特别大或戴厚壳，要按实际袋口大小判断。",
+    "source_label": "10 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-bbab-henley-live",
+    "product_id": "bbab-henley",
+    "text": "喜欢亨利领又怕扣完显得拘束的，可以看领口这三颗小纽扣。上面一颗解开，领口会松一点，三颗都扣起来穿进外套里面也能留出纹理。针织会贴着身体，里面还要叠穿的时候，关注胸围和肩宽。",
+    "source_label": "11 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-anta-run-live",
+    "product_id": "anta-run",
+    "text": "跑步的时候有朋友嫌上衣下摆拉着腰，我把这件下摆两边翻给你看，侧边各有一道短开衩。现在原地做一下摆臂，侧边有余量。它更适合做运动训练上衣，衣摆落点不同身高穿出来会不一样。",
+    "source_label": "12 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-anta-land-t-live",
+    "product_id": "anta-land-t",
+    "text": "这一件我是背了一个轻便徒步包给大家试。肩顶避开了一条突起的缝线，接缝往前移，肩带压的位置更平一些。你准备背重装包的话，最好自己穿着试肩宽和腋下，直播里这个动作只能帮助你看版型。",
+    "source_label": "13 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-anta-shell-3-live",
+    "product_id": "anta-shell-3",
+    "text": "这件硬壳先看腋下，我不拉开前面门襟，只把腋下这两条拉链打开，走热了可以这样透气。那边有人问是不是暴雨里一定不湿，这个不能用架前演示作保证，先看品牌给的参数和天气，再选合适的外层。",
+    "source_label": "14 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-anta-shell-lt-live",
+    "product_id": "anta-shell-lt",
+    "text": "要轻量外套的看这个下摆，侧边有一处抽绳扣，我一只手按住再收一点，衣摆就没那么敞。背包时不一定要收紧，想留活动空间就松开。选尺寸还要考虑里面有没有穿抓绒，单穿合身未必适合叠穿。",
+    "source_label": "15 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-anta-parachute-live",
+    "product_id": "anta-parachute",
+    "text": "这条伞兵裤示范一下裤脚，左右都有调节扣，可以把裤口分别收窄。我现在搭低帮鞋走两步，怕裤口扫鞋的可以这样处理。资料写的是防泼水，演示不代表雨天长时间能当雨裤用。",
+    "source_label": "16 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-anta-cuffed-live",
+    "product_id": "anta-cuffed",
+    "text": "有人问腰外面是不是会露一个打结的绳头，我翻开腰头给你看，调节绳是在内侧。这个版型是上宽下收，束在脚踝附近，穿运动鞋不太需要把裤脚再往袜子里塞。收口位置还是要按身高和裤长看。",
+    "source_label": "17 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-lily-wide-shoulder-live",
+    "product_id": "lily-wide-shoulder",
+    "text": "西服要装工牌的看一下里面，左侧这个袋子朝上，我把工作证顺着袋口放进去，外面的口袋可以留空。宽肩效果在镜头前会明显一些，平时不喜欢肩线突出的，可以先跟手里常穿的西装对一下肩宽。",
+    "source_label": "18 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-only-lapel-live",
+    "product_id": "only-lapel",
+    "text": "这件翻领西服正面是一颗可用纽扣，我先扣起来让你看腰侧，再敞开给你看内搭。镜头里能看到偏麂皮绒风格的表面，不用把这个外观理解成真麂皮。通勤的话，搭一件简单圆领会比较清楚。",
+    "source_label": "19 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-lily-ruffle-shirt-live",
+    "product_id": "lily-ruffle-shirt",
+    "text": "看花边领的朋友我拉近一点，除了领口这一颗，下面的门襟纽扣都藏在布片后面。扣好之后正面比较干净，适合外面再套一件西装。领口和下巴的距离每个人穿会不同，怕勒的话先比自己常穿的领围。",
+    "source_label": "20 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-easysafe-yp16c078-live",
+    "product_id": "easysafe-yp16c078",
+    "text": "刚才问它能不能不用扎进去，镜头看下摆，这件做了前短后长的弧线。演示样衣前后差大约三厘米，搭高腰裙时可以放在裙腰外，也可以只扎前片。需要统一着装的朋友，以你们单位的具体穿着要求为准。",
+    "source_label": "21 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-hla-white-shirt-live",
+    "product_id": "hla-white-shirt",
+    "text": "白衬衫如果打算搭领带，给大家看看领尖，内侧有固定衬片，扣上领扣后两边比较平。现在我把领带放在这里看一下位置，外搭西装也能露出领尖。领围、肩宽最好拿自己扣得舒服的衬衫比一比。",
+    "source_label": "22 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-giordano-pleats-live",
+    "product_id": "giordano-pleats",
+    "text": "这条裤子正面我摊平给大家看，前腰保留压褶，弹力那一段放在后腰中间。就是说你把上衣扎进去，正面还是平整的，有活动余量的部分在背后。它还是阔腿裤，裤口和裤长主要看你平时配哪双鞋。",
+    "source_label": "23 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-giordano-05415696-live",
+    "product_id": "giordano-05415696",
+    "text": "平时牛仔裤里钥匙和零钱总混一起的看前右袋，斜插袋里面还有个小零钱袋，演示可以把一把钥匙单独放进去。裤型走高腰阔腿，建议先确定腰围，喜欢留松量的再对臀围。原色牛仔的实际颜色以实物为准。",
+    "source_label": "24 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-less-2p1e11350-live",
+    "product_id": "less-2p1e11350",
+    "text": "想把衬衫扎进西装裤的看一下腰扣，这条用的是藏在里面的钩扣，扣起来正面看不到一颗凸起纽扣。裤脚是九分剪裁，换乐福鞋和通勤短靴我都可以搭给你看，具体会不会露脚踝看你的腿长。",
+    "source_label": "25 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-skechers-parachute-live",
+    "product_id": "skechers-parachute",
+    "text": "散步或出门只带一串钥匙的朋友看这里，大腿外侧贴袋带一个按扣，放进去可以扣上袋口。裤腿本身宽，走动时袋子和膝盖之间有余量。吸湿速干是商品资料说的功能，直播不报具体快干时间。",
+    "source_label": "26 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-474404-live",
+    "product_id": "uniqlo-474404",
+    "text": "刚才有人说夏天领标蹭脖子，我翻到后领给你看，这件演示款把尺码印在布面上，没有挂下来一条缝标。正肩在镜头里看得比较清楚，内搭和单穿都可以。白色想判断透不透，建议看自然光下的试穿画面。",
+    "source_label": "27 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-483576-live",
+    "product_id": "uniqlo-483576",
+    "text": "我把这件 V 领在桌上平铺一下，演示样衣从后领最高点到 V 口最低点大约差十五厘米。这个是平铺的数据，不是上身会露到哪儿。领口介意深浅的话，量一下你手里常穿的 V 领，再参考这个位置。",
+    "source_label": "28 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-474408-live",
+    "product_id": "uniqlo-474408",
+    "text": "这件打底 T 我把袖口和下摆翻过来给你看，边缘是两道平整的车线。现在把下摆塞进高腰裤里，腰口不会多一截特别厚的折边。要追求宽松、还是主要打底，选尺码时留的余量会不同。",
+    "source_label": "29 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-479000-live",
+    "product_id": "uniqlo-479000",
+    "text": "弯刀裤这边先给大家看后腰，整个腰头有五个皮带袢，后腰中间也有一个。我把皮带穿起来，背面有支点，不容易全滑向一侧。裤线是弯的，想要更明显的轮廓，重点比臀围和裤长。",
+    "source_label": "30 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-479916-live",
+    "product_id": "uniqlo-479916",
+    "text": "这条宽褶裙我先把腰头拉开让大家看看，演示样衣的松紧带约四厘米宽，褶子从腰头下面才展开。提醒问通勤装手机的朋友，这条没有口袋，也没有内衬；在意透感的话，试穿时在自然光下确认。",
+    "source_label": "31 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-461327-live",
+    "product_id": "uniqlo-461327",
+    "text": "想看坐下时牛仔裙会不会卡的，我把前面的开叉沿着尺子给你们看，演示样裙前摆开叉大约二十三厘米。现在坐下，前片可以从开口处分开，迈步也有余量。不同尺码或批次的长度要以实物为准。",
+    "source_label": "32 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-455688-live",
+    "product_id": "uniqlo-455688",
+    "text": "出差想带一条穿完方便挂起来的，看看这件裙子后领里面的小挂袢。我现在把它挂在试衣架的挂钩上，挂点藏在领后。裙子剪裁是偏垂的，晾放和洗护照商品标签来，别用这段演示代替洗涤说明。",
+    "source_label": "33 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-459246-live",
+    "product_id": "uniqlo-459246",
+    "text": "刚才问腰带能不能取下，我把腰带从两侧的细袢慢慢抽出来给你看，取下后裙身也可以直接穿。系上可以自己调腰线，想要更松一点就用不系带的穿法。口袋可以用，拍之前留意所选尺码和配色。",
+    "source_label": "34 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-458117-live",
+    "product_id": "uniqlo-458117",
+    "text": "办公室穿裙子又不想口袋看着鼓出来的，先看两边的侧缝，这件袋口藏在这里，外面看不到一块贴袋。我用软尺放进去，演示样裙单袋大约十六厘米深。能放下什么由物件实际大小决定，坐下时也可以试试。",
+    "source_label": "35 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-457823-live",
+    "product_id": "uniqlo-457823",
+    "text": "现在我拉近拍一下肩带，这件前后的肩带都直接缝进裙身，没有可以拉长的滑扣。演示样衣上肩带大约四厘米宽，穿的时候想看方领落点，重点对肩到领口的长度。很介意肩带可调的朋友，这款要先试穿。",
+    "source_label": "36 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-easysafe-yp20b177-live",
+    "product_id": "easysafe-yp20b177",
+    "text": "这条深灰职业裙我给大家翻到后腰看一下，演示的 4XL 样衣是后腰隐形拉链，最顶端还有一枚小钩扣。穿的时候可以先扣上小钩再提拉链。刚刚有朋友问其他尺码，商品资料这里只能确认深灰 4XL 这条记录。",
+    "source_label": "37 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-446245-live",
+    "product_id": "uniqlo-446245",
+    "text": "这条格纹裙平放看是窄身，我转过来给大家看后摆中央的开衩，演示样衣开口大约十八厘米。通勤上楼、迈步时后摆可以从这里分开。如果你习惯步子大，建议先看开衩位置在自己腿上的高度，试一下再决定。",
+    "source_label": "38 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-433622-live",
+    "product_id": "uniqlo-433622",
+    "text": "亚麻衬衫袖子想卷起来又怕落下来，我把藏在袖管里的布袢抽出来，卷到上面后扣到卷袖扣上。这样前臂能露出来，外面再穿外套时也可以解开把袖子放下。亚麻织物穿着会有褶，介意的话先看看实物状态。",
+    "source_label": "39 号商品 · 模拟主播讲解",
     "is_demo": true
   },
   {
     "evidence_id": "host-demo-447411-buttons",
     "product_id": "uniqlo-447411",
-    "text": "这件开衫正面的纽扣都可以解开，外搭衬衫时可以从领口敞到下摆。",
-    "source_label": "主播讲解演示片段 03",
+    "text": "这件开衫正面的纽扣都可以解开，外搭衬衫时可以从领口敞到下摆。现在我先解开上面两颗，再把剩下的解给大家看，里面搭一件薄衬衫就能露出整条领线。想换厚毛衣打底的话，肩和袖子要多留一点空间。",
+    "source_label": "40 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-han-sui-sui-live",
+    "product_id": "han-sui-sui",
+    "text": "对襟袄不要只看外面的一排盘扣，我把内襟掀开给大家看，里面还藏一枚小暗扣。先固定里层，再合外面的盘扣，门襟的两边比较不容易错开。它是新中式立领，搭上衣时先留意内搭领口露不露。",
+    "source_label": "41 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-440529-live",
+    "product_id": "uniqlo-440529",
+    "text": "这件运动卫衣我做两个动作给大家看，先抬胳膊，再把手臂弯起来拿包，长袖的活动余量就更直观。袖口收起来以后，戴运动表可以把表露在外面。男女同款也要按实际肩宽和袖长选，别直接照模特身高下单。",
+    "source_label": "42 号商品 · 模拟主播讲解",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-uniqlo-403344-live",
+    "product_id": "uniqlo-403344",
+    "text": "怕摇粒绒袖口太松的朋友，我把手抬起来给你看，袖口用了弹性包边，抬手时还能贴在手腕附近。里面套衬衣时也可以先把衬衣袖子理平，再拉下夹克袖口。这个是穿着细节演示，保暖程度还和内搭、天气有关。",
+    "source_label": "43 号商品 · 模拟主播讲解",
     "is_demo": true
   }
 ]

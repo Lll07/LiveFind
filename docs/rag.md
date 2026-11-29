@@ -123,9 +123,11 @@ python3 evaluate_rag_synthetic.py --live
 
 ## 6. 接入独立主播讲解
 
-主播讲解可以提供商品目录没有的细节，例如纽扣能否全部解开、口袋怎么使用、收纳袋尺寸。每条记录用 `product_id` 绑定商品，并分配稳定的 `evidence_id`。原文和来源保存在 `data/rag_anchor_evidence.json`。已有三条标明「演示」的样例，替换成真实讲解时可以配置 `LIVEFIND_RAG_ANCHOR_EVIDENCE_PATH`，让后端和导出脚本读取同一份原文。可选 `source_url` 应链接到具体视频或转写记录。无需把这些内容追加到商品描述。
+主播讲解可以提供商品目录没有的细节，例如纽扣能否全部解开、口袋怎么使用、收纳袋尺寸。首版知识库导出的是商品目录资料，包含商品介绍、已知规格、标签和来源。`--include-synthetic` 版本曾给目录追加模拟规格，用于测试证据补充。
 
-1. 运行 `python3 export_rag_catalog.py --anchor-only --output /tmp/livefind-rag-anchor-evidence.txt`。在 Dify 新建独立的「主播讲解」知识库，上传文件，分隔符填 `===LIVEFIND_PRODUCT===`，预览确认每段都有 `product_id:`、`evidence_id:` 和 `讲解原文 JSON:`。
+`data/rag_anchor_evidence.json` 为当前 43 件商品各保留一段模拟主播讲解。每段使用 `product_id` 绑定商品、分配稳定的 `evidence_id`，并通过 `is_demo` 标注演示数据。文案按商品特点编写，包含镜头演示、穿搭场景或对观众提问的回答。其中的尺寸、结构和穿着感受均按演示讲解处理。接入真实转写时，可配置 `LIVEFIND_RAG_ANCHOR_EVIDENCE_PATH`，让后端和导出脚本读取同一份原文。可选 `source_url` 应链接到具体视频或转写记录。
+
+1. 运行 `python3 export_rag_catalog.py --anchor-only --output /tmp/livefind-rag-anchor-evidence.txt`。把文件上传到 Dify 的「主播讲解」知识库。如果该库已有三条试用记录，用这份完整文件替换试用文档。通用分段的分隔符填 `===LIVEFIND_PRODUCT===`，最大长度设为 800，重叠设为 0。预览确认共 43 段，每段都有 `product_id:`、`evidence_id:` 和 `讲解原文 JSON:`。
 2. 在现有商品证据 RAG Workflow 的**同一个知识检索节点**选中商品资料库和主播讲解库。更新上面链接的 Code 和 LLM 提示词，并把 `retrieved_evidence_refs_json` 从 Code 绑定到最终 Output。Start 继续只接收 `query` 和 `eligible_json`。
 3. 预览「160 元以内找外套，纽扣能从领口到下摆都解开」。如果召回 `uniqlo-447411` 的讲解，预期 `recommendations_json` 带回 `host-demo-447411-buttons` 及讲解原文。发布后在找货工具确认 `rag.source_evidence` 和商品卡的 `reason_source_type: host_transcript`。
 
