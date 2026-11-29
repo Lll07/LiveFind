@@ -139,6 +139,38 @@ class RagTests(unittest.TestCase):
                 self.assertEqual(trace["evidence"], {})
                 self.assertNotIn("source_evidence", trace)
 
+    def test_missing_host_evidence_id_is_inferred_from_a_unique_retrieved_source(self):
+        sources = load_anchor_evidence()
+        eid = "host-demo-485671-packing"
+        other_eid = "host-demo-jiazhuli-pockets"
+        other_pid = sources[other_eid]["product_id"]
+        duplicate_eid = "test-duplicate-packing"
+        sources[duplicate_eid] = {**sources[eid], "evidence_id": duplicate_eid}
+        quote = "我把衣服折好装进附带的收纳小袋，装好以后长边大约二十一厘米。"
+        for refs, expected in (
+            ([(ID, eid), (other_pid, other_eid)], eid),
+            ([(other_pid, eid)], None),
+            ([(ID, eid), (ID, duplicate_eid)], None),
+            ([], None),
+        ):
+            with self.subTest(refs=refs):
+                outputs = {
+                    "retrieved_ids_json": json.dumps([ID, other_pid]),
+                    "retrieved_evidence_refs_json": json.dumps([
+                        {"product_id": pid, "evidence_id": ref} for pid, ref in refs
+                    ]),
+                    "recommendations_json": json.dumps([{"product_id": ID, "evidence": quote}]),
+                }
+                _, trace = verify_workflow_output(self.products, outputs, anchor_sources=sources)
+                if expected:
+                    self.assertEqual(trace["status"], "ok")
+                    self.assertEqual(trace["evidence"], {ID: quote})
+                    self.assertEqual(trace["source_evidence"][ID]["evidence_id"], expected)
+                    self.assertTrue(trace["source_evidence"][ID]["is_demo"])
+                else:
+                    self.assertEqual(trace["status"], "no_verified_evidence")
+                    self.assertEqual(trace["rejected_count"], 1)
+
     def test_synthetic_quote_needs_test_allowlist_and_retrieved_product_marker(self):
         quote = "折叠后约 21 × 13 × 7 厘米"
         facts = {ID: quote}

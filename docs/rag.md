@@ -131,4 +131,4 @@ python3 evaluate_rag_synthetic.py --live
 2. 在现有商品证据 RAG Workflow 的**同一个知识检索节点**选中商品资料库和主播讲解库。更新上面链接的 Code 和 LLM 提示词，并把 `retrieved_evidence_refs_json` 从 Code 绑定到最终 Output。Start 继续只接收 `query` 和 `eligible_json`。
 3. 预览「160 元以内找外套，纽扣能从领口到下摆都解开」。如果召回 `uniqlo-447411` 的讲解，预期 `recommendations_json` 带回 `host-demo-447411-buttons` 及讲解原文。发布后在找货工具确认 `rag.source_evidence` 和商品卡的 `reason_source_type: host_transcript`。
 
-后端只采用这次已召回、属于同一 `product_id`、且逐字属于已登记讲解的摘录。商品卡标明讲解来源及是否演示。若希望讲解补证一个已有的匹配标签，可在记录里用 `term_evidence` 将标签映射到一段精确原文；只有当最终摘录覆盖该文本，才会消除对应的待核实状态。讲解不会影响预算或在售过滤。库里没有相关讲解时，继续使用已有商品资料。
+后端只采用这次已召回、属于同一 `product_id`、且逐字属于已登记讲解的摘录。模型漏填推荐项的 `evidence_id` 时，如果原有资料无法核验引文，后端可从本轮已召回的讲解中唯一匹配并补上 ID。`retrieved_evidence_refs_json` 仍需传给后端。商品卡标明讲解来源及是否演示。若希望讲解补证一个已有的匹配标签，可在记录里用 `term_evidence` 将标签映射到一段精确原文；只有当最终摘录覆盖该文本，才会消除对应的待核实状态。讲解不会影响预算或在售过滤。库里没有相关讲解时，继续使用已有商品资料。

@@ -137,6 +137,7 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
             rejected_count += 1
             continue
         product = eligible[pid]
+        source = None
         if "evidence_id" in item:
             evidence_id = item["evidence_id"]
             source = (anchor_sources or {}).get(evidence_id) if isinstance(evidence_id, str) else None
@@ -144,21 +145,33 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_so
                 rejected_count += 1
                 continue
             verified_quote = _source_quote(source["text"], quote)
-            if verified_quote is not None:
-                source_evidence[pid] = {"type": "host_transcript", "evidence_id": evidence_id,
-                                        "label": source["source_label"], "is_demo": source["is_demo"],
-                                        "supported_terms": [term for term, span in source.get("term_evidence", {}).items()
-                                                            if span in verified_quote],
-                                        "source_url": source.get("source_url")}
         else:
             verified_quote = _source_quote(product["description"], quote) if product.get("source_url") else None
             if verified_quote is None and pid in synthetic_ids:
                 verified_quote = _source_quote(synthetic_facts.get(pid, ""), quote)
                 if verified_quote is not None:
                     synthetic_evidence[pid] = verified_quote
+            if verified_quote is None:
+                matches = []
+                for ref_pid, evidence_id in anchor_refs:
+                    if ref_pid != pid:
+                        continue
+                    candidate = (anchor_sources or {}).get(evidence_id)
+                    if candidate and candidate["product_id"] == pid:
+                        match = _source_quote(candidate["text"], quote)
+                        if match is not None:
+                            matches.append((candidate, match))
+                if len(matches) == 1:
+                    source, verified_quote = matches[0]
         if verified_quote is None:
             rejected_count += 1
             continue
+        if source is not None:
+            source_evidence[pid] = {"type": "host_transcript", "evidence_id": source["evidence_id"],
+                                    "label": source["source_label"], "is_demo": source["is_demo"],
+                                    "supported_terms": [term for term, span in source.get("term_evidence", {}).items()
+                                                        if span in verified_quote],
+                                    "source_url": source.get("source_url")}
         expanded_count += verified_quote != quote
         promoted.append(eligible[pid])
         evidence[pid] = verified_quote
