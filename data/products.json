@@ -78,7 +78,7 @@
     "on_sale": true,
     "colors": [],
     "sizes": [],
-    "material": null,
+    "material": "聚酯纤维 100%（品牌官网）",
     "description": "针织直筒，来源列为通勤款，并描述面料具有垂坠感，货号 436176。",
     "tags": [
       "通勤",
@@ -86,6 +86,7 @@
     ],
     "source": "什么值得买 · 优衣库女装天猫货号记录",
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
+    "detail_source_url": "https://www.uniqlo.com/ca/en/products/E436176-000/00",
     "price_source": "历史活动参考价",
     "marketplace": "天猫"
   },
@@ -123,14 +124,14 @@
     "on_sale": true,
     "colors": [],
     "sizes": [],
-    "material": "聚酯类纤维，品牌目录资料",
+    "material": "主体与口袋布均为聚酯纤维 100%（品牌官网）",
     "description": "带帽檐的连帽轻便款，可折叠收纳。品牌目录列有防紫外线及防泼水特性，货号 485671。",
     "tags": [
       "防晒", "轻薄"
     ],
     "source": "什么值得买 · 女士防晒服天猫条目",
     "source_url": "https://m.smzdm.com/ju/s8y7803/",
-    "detail_source_url": "https://www.uniqlo.com/customize/tairyo/assets/catalog-2026-spring-summer.pdf",
+    "detail_source_url": "https://www.uniqlo.com/id/en/products/E485671-000/01",
     "price_source": "历史活动参考价",
     "marketplace": "天猫"
   },
@@ -166,8 +167,7 @@
     "stock": 1,
     "on_sale": true,
     "colors": [
-      "绿",
-      "灰"
+      "霜绿灰"
     ],
     "sizes": [],
     "material": null,
@@ -611,7 +611,7 @@
       "白"
     ],
     "sizes": [],
-    "material": "棉",
+    "material": "棉 100%（品牌官网）",
     "description": "公开样例记录春夏白色棉短袖，货号 483576。",
     "tags": [
       "夏天",
@@ -619,6 +619,7 @@
     ],
     "source": "第三方数据服务商公开天猫响应样例",
     "source_url": "https://open.fan-b.com/help/api/taobao.item_search_tmall.html",
+    "detail_source_url": "https://www.uniqlo.com/my/en/products/E483576-001/00",
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
     "marketplace_url": "https://detail.tmall.com/item.htm?id=911779239692"
@@ -634,13 +635,14 @@
     "on_sale": true,
     "colors": [],
     "sizes": [],
-    "material": "SUPIMA 棉",
+    "material": "SUPIMA 棉 100%（品牌官网）",
     "description": "圆领短袖打底款，货号 474408。",
     "tags": [
       "休闲"
     ],
     "source": "第三方数据服务商公开天猫响应样例",
     "source_url": "https://open.fan-b.com/help/api/taobao.item_search_tmall.html",
+    "detail_source_url": "https://www.uniqlo.com/us/en/products/E474408-000/00",
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
     "marketplace_url": "https://detail.tmall.com/item.htm?id=864468396023"
@@ -656,7 +658,7 @@
     "on_sale": true,
     "colors": [],
     "sizes": [],
-    "material": null,
+    "material": "棉与莱赛尔纤维混纺，比例按配色变化（品牌官网）",
     "description": "男女同款宽松廓形，货号 479000。",
     "tags": [
       "宽松",
@@ -664,6 +666,7 @@
     ],
     "source": "第三方数据服务商公开天猫响应样例",
     "source_url": "https://open.fan-b.com/help/api/taobao.item_search_tmall.html",
+    "detail_source_url": "https://www.uniqlo.com/us/en/products/E479000-000/00",
     "price_source": "2025-09-09 样例价格",
     "marketplace": "天猫",
     "marketplace_url": "https://detail.tmall.com/item.htm?id=931521597381"
@@ -714,13 +717,14 @@
       "165/74A",
       "170/76A"
     ],
-    "material": null,
+    "material": "裙身棉 98%、氨纶 2%（品牌官网）",
     "description": "直筒牛仔裙，前摆开叉，资料列有弹性面料和四种颜色，货号 461327。",
     "tags": [
       "休闲"
     ],
     "source": "什么值得买 · 天猫精选优衣库裙装商品记录",
     "source_url": "https://post.smzdm.com/p/awz8rnd2/",
+    "detail_source_url": "https://www.uniqlo.com/uk/en/products/E461327-000/00",
     "price_source": "历史页面参考价",
     "marketplace": "天猫"
   },
@@ -748,13 +752,14 @@
       "XL",
       "XXL"
     ],
-    "material": "棉混纺",
+    "material": "裙身棉 65%、聚酯纤维 35%（品牌官网）",
     "description": "资料记录有垂坠感的剪裁和五种颜色，货号 455688。",
     "tags": [
       "垂感"
     ],
     "source": "什么值得买 · 天猫精选优衣库裙装商品记录",
     "source_url": "https://post.smzdm.com/p/awz8rnd2/",
+    "detail_source_url": "https://www.uniqlo.com/us/en/products/E455688-000/00",
     "price_source": "历史页面参考价",
     "marketplace": "天猫"
   },
@@ -778,13 +783,14 @@
       "XL",
       "XXL"
     ],
-    "material": null,
+    "material": "棉 100%（品牌官网）",
     "description": "无袖打褶款，有腰带和口袋，货号 459246。",
     "tags": [
       "夏天"
     ],
     "source": "什么值得买 · 天猫精选优衣库裙装商品记录",
     "source_url": "https://post.smzdm.com/p/awz8rnd2/",
+    "detail_source_url": "https://www.uniqlo.com/jp/ja/products/E459246-000/00",
     "price_source": "历史页面参考价",
     "marketplace": "天猫"
   },
@@ -812,7 +818,7 @@
       "XL",
       "XXL"
     ],
-    "material": null,
+    "material": "聚酯纤维 100%（品牌官网）",
     "description": "高弹收腰，带口袋，来源定位商务通勤与休闲，货号 458117。",
     "tags": [
       "通勤",
@@ -820,6 +826,7 @@
     ],
     "source": "什么值得买 · 天猫精选优衣库裙装商品记录",
     "source_url": "https://post.smzdm.com/p/awz8rnd2/",
+    "detail_source_url": "https://www.uniqlo.com/ca/en/products/E458117-000/00",
     "price_source": "历史页面参考价",
     "marketplace": "天猫"
   },
@@ -846,13 +853,14 @@
       "XL",
       "XXL"
     ],
-    "material": null,
+    "material": "棉 94%、氨纶 6%（品牌官网）",
     "description": "贴身罗纹剪裁，方领无袖，属于春夏款，货号 457823。",
     "tags": [
       "夏天"
     ],
     "source": "什么值得买 · 天猫精选优衣库裙装商品记录",
     "source_url": "https://post.smzdm.com/p/awz8rnd2/",
+    "detail_source_url": "https://www.uniqlo.com/us/en/products/E457823-000/00",
     "price_source": "历史页面参考价",
     "marketplace": "天猫"
   },
@@ -913,11 +921,12 @@
     "on_sale": true,
     "colors": [],
     "sizes": [],
-    "material": "麻",
+    "material": "亚麻 100%（品牌官网）",
     "description": "长袖法国麻衬衫，来源仅披露面料名，货号 433622。",
     "tags": [],
     "source": "什么值得买 · 优衣库女装天猫货号记录",
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
+    "detail_source_url": "https://www.uniqlo.com/us/en/products/E433622-000/00",
     "price_source": "历史活动参考价",
     "marketplace": "天猫"
   },
@@ -970,11 +979,12 @@
     "on_sale": true,
     "colors": [],
     "sizes": [],
-    "material": null,
+    "material": "主体棉 100%；罗纹棉 86%、聚酯纤维 14%（品牌官网）",
     "description": "男女同款长袖卫衣外套，货号 440529。",
     "tags": ["运动"],
     "source": "什么值得买 · 优衣库女装天猫货号记录",
     "source_url": "https://post.smzdm.com/p/apv8lpl7/",
+    "detail_source_url": "https://www.uniqlo.com/us/en/products/E419500-000/00",
     "price_source": "历史活动参考价",
     "marketplace": "天猫"
   },

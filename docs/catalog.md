@@ -10,6 +10,22 @@ LiveFind 的网页、商品对比和硬条件查询共用 SQLite。首次启动�
 
 37 号衣品饰卫半身裙的公开资料记录深灰色 4XL。测试库存补了一条 `{"product_id":"easysafe-yp20b177","color":"深灰","size":"4XL"}`，返回 `{"stock_status":"in_stock","is_demo":true}`。既有 SQLite 库启动时会补齐缺失的这条记录，并保留已有的 SKU 库存。调用时用商品卡中的颜色原值 `深灰`，找货状态中归类用的 `灰` 不是该 SKU 的颜色。
 
+### 2026 年 11 月 29 日审计
+
+逐条核对了 43 件商品的证据链接字段、历史参考价、商品状态、材质、颜色、尺码和 SKU 库存。SQLite 完整性和外键检查通过。12 件商品按品牌货号补充或细化了材质及规格来源，8 号骆驼外套把同一配色「霜绿灰」从两个颜色值合并成一个。旧数据库只更新仍与原始值一致的字段。
+
+默认库共有 7 条 SKU 库存，覆盖 6 件商品。新增的 5 条演示库存使用品牌页面展示的颜色和尺码组合，数量为演示设定。原有 SKU 不覆盖。品牌页面的地区配色和尺码仅用于佐证模拟组合，天猫规格字段仍以上架记录为准。
+
+| 新增演示 SKU | 对应品牌页面 |
+| --- | --- |
+| 6 号优衣库防晒外套，绿 M | [优衣库印尼 485671](https://www.uniqlo.com/id/en/products/E485671-000/01) |
+| 27 号优衣库圆领 T 恤，白 S | [优衣库 474404](https://www.uniqlo.com/eu-hu/en/products/E424873-000/02?colorDisplayCode=75) |
+| 33 号优衣库 AIRism 连衣裙，黑 M | [优衣库美国 455688](https://www.uniqlo.com/us/en/products/E455688-000/00?colorDisplayCode=09&sizeDisplayCode=004) |
+| 35 号优衣库 AIRism 收腰连衣裙，黑 S | [优衣库加拿大 458117](https://www.uniqlo.com/ca/en/products/E458117-000/00) |
+| 36 号优衣库罗纹连衣裙，黑 XL | [优衣库美国 457823](https://www.uniqlo.com/us/en/products/E457823-000/00?colorDisplayCode=09&sizeDisplayCode=006) |
+
+审计后仍有 26 件未收录材质、30 件未收录原渠道的颜色、37 件未收录原渠道的尺码。没有证据的 SKU 查询返回 `unknown`。这批商品的参考价依旧是历史记录，实时价格与库存需要商家数据。
+
 启动或查看数据库商品数：
 
 ```bash

@@ -12,5 +12,40 @@
     "size": "4XL",
     "stock": 1,
     "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-485671",
+    "color": "绿",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-474404",
+    "color": "白",
+    "size": "S",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-455688",
+    "color": "黑",
+    "size": "M",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-458117",
+    "color": "黑",
+    "size": "S",
+    "stock": 1,
+    "is_demo": true
+  },
+  {
+    "product_id": "uniqlo-457823",
+    "color": "黑",
+    "size": "XL",
+    "stock": 1,
+    "is_demo": true
   }
 ]

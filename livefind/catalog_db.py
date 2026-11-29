@@ -13,7 +13,23 @@ from .search import COLOR_GROUPS, ROOM_ID
 
 DEFAULT_DB_PATH = ROOT / "data" / "livefind.sqlite3"
 DEFAULT_SKUS_PATH = ROOT / "data" / "sku_inventory.json"
-SKU_SEED_VERSION = 2
+SKU_SEED_VERSION = 3
+PRIOR_DEMO_SKUS = {("uniqlo-485671", "白", "M"): 1, ("easysafe-yp20b177", "深灰", "4XL"): 2}
+# Match the previous material and evidence URL together before updating a deployed snapshot.
+AUDITED_PRIOR_MATERIALS = {
+    "uniqlo-436176": (None, None),
+    "uniqlo-485671": ("聚酯类纤维，品牌目录资料", "https://www.uniqlo.com/customize/tairyo/assets/catalog-2026-spring-summer.pdf"),
+    "uniqlo-483576": ("棉", None),
+    "uniqlo-474408": ("SUPIMA 棉", None),
+    "uniqlo-479000": (None, None),
+    "uniqlo-461327": (None, None),
+    "uniqlo-455688": ("棉混纺", None),
+    "uniqlo-459246": (None, None),
+    "uniqlo-458117": (None, None),
+    "uniqlo-457823": (None, None),
+    "uniqlo-433622": ("麻", None),
+    "uniqlo-440529": (None, None),
+}
 BASE_FIELDS = ("id", "room_id", "number", "name", "category", "stock", "on_sale", "material", "description")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
@@ -78,19 +94,42 @@ class CatalogDB:
                 if not seeded:
                     self._write(conn, load_catalog())
                     conn.execute("INSERT INTO catalog_metadata VALUES ('initialized', '1')")
+                elif not conn.execute("SELECT 1 FROM catalog_metadata WHERE key = 'catalog_audit_20261129'").fetchone():
+                    self._apply_catalog_audit(conn)
+                conn.execute("INSERT OR IGNORE INTO catalog_metadata VALUES ('catalog_audit_20261129', '1')")
                 sku_seed = conn.execute("SELECT value FROM catalog_metadata WHERE key = 'sku_demo_seeded'").fetchone()
                 version = int(sku_seed["value"]) if sku_seed else 0
                 if version < SKU_SEED_VERSION:
                     records = json.loads(DEFAULT_SKUS_PATH.read_text(encoding="utf-8"))
-                    if version == 1:
-                        # Version 1 already seeded the jacket. Only backfill the new skirt SKU.
-                        records = [row for row in records if row["product_id"] == "easysafe-yp20b177"]
+                    records = [row for row in records if version < PRIOR_DEMO_SKUS.get(
+                        (row["product_id"], row["color"], row["size"]), SKU_SEED_VERSION)]
                     self._write_skus(conn, records, skip_missing_products=True, preserve_existing=True)
                     conn.execute(
                         "INSERT INTO catalog_metadata VALUES ('sku_demo_seeded', ?) "
                         "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (SKU_SEED_VERSION,),
                     )
             self._initialized = True
+
+    @staticmethod
+    def _apply_catalog_audit(conn):
+        updated = {p["id"]: p for p in load_catalog()}
+        for pid, prior in AUDITED_PRIOR_MATERIALS.items():
+            row = conn.execute("SELECT material, extra_json FROM products WHERE id = ?", (pid,)).fetchone()
+            if row is None:
+                continue
+            extra = json.loads(row["extra_json"])
+            if (row["material"], extra.get("detail_source_url")) != prior:
+                continue
+            extra["detail_source_url"] = updated[pid]["detail_source_url"]
+            conn.execute("UPDATE products SET material = ?, extra_json = ? WHERE id = ?",
+                         (updated[pid]["material"], json.dumps(extra, ensure_ascii=False), pid))
+
+        pid = "camel-a33ba6b049"
+        colors = conn.execute("SELECT value FROM product_options WHERE product_id = ? AND kind = 'colors' ORDER BY position",
+                              (pid,)).fetchall()
+        if [row["value"] for row in colors] == ["绿", "灰"]:
+            conn.execute("DELETE FROM product_options WHERE product_id = ? AND kind = 'colors'", (pid,))
+            conn.execute("INSERT INTO product_options VALUES (?, 'colors', ?, 0)", (pid, updated[pid]["colors"][0]))
 
     def replace(self, products):
         """Replace the snapshot atomically. A failed import leaves it unchanged."""

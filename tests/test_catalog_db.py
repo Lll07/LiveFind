@@ -114,6 +114,26 @@ class DatabaseCatalogTests(unittest.TestCase):
         self.assertEqual(reopened.check_stock(skirt_id, "深灰", "4XL"),
                          {"stock_status": "out_of_stock", "is_demo": False})
 
+    def test_catalog_audit_updates_old_metadata_without_overwriting_custom_values(self):
+        self.catalog.initialize()
+        conn = sqlite3.connect(self.catalog.path)
+        self.addCleanup(conn.close)
+        with conn:
+            conn.execute("DELETE FROM catalog_metadata WHERE key = 'catalog_audit_20261129'")
+            conn.execute("UPDATE products SET material = NULL, extra_json = '{}' WHERE id = 'uniqlo-461327'")
+            conn.execute("UPDATE products SET material = '商家核实材质' WHERE id = 'uniqlo-458117'")
+            conn.execute("UPDATE catalog_metadata SET value = '2' WHERE key = 'sku_demo_seeded'")
+            conn.execute("DELETE FROM sku_inventory WHERE product_id = 'uniqlo-455688'")
+        reopened = CatalogDB(self.catalog.path)
+        products = {p["id"]: p for p in reopened.list_products()}
+        self.assertIn("棉 98%", products["uniqlo-461327"]["material"])
+        self.assertIn("E461327", products["uniqlo-461327"]["detail_source_url"])
+        self.assertEqual(products["uniqlo-458117"]["material"], "商家核实材质")
+        self.assertEqual(reopened.check_stock("uniqlo-455688", "黑", "M"),
+                         {"stock_status": "in_stock", "is_demo": True})
+        self.assertEqual(reopened.check_stock("uniqlo-455688", "黑", "L"),
+                         {"stock_status": "unknown", "is_demo": False})
+
     def test_live_api_and_rag_candidates_share_database_state(self):
         target = "uniqlo-485671"
         candidates = []
