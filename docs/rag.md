@@ -1,6 +1,6 @@
 # LiveFind RAG 接入
 
-已有 Chatflow 负责抽取预算、类目和偏好。后端查 SQLite 得到符合硬条件的候选，Workflow 从知识库搜索商品描述，并让模型从检索到的合格商品里摘录推荐依据。这样可以对比三种方案：规则检索、Dify 抽取加标签排序、Dify 抽取加 RAG。
+已有 Chatflow 负责抽取预算、类目和偏好。后端查 SQLite 得到符合硬条件的候选，Workflow 可同时检索商品资料与独立主播讲解，从合格候选的来源原文中摘录依据。这样可以对比三种方案：规则检索、Dify 抽取加标签排序、Dify 抽取加 RAG。
 
 以「200 元以内的外套，想能叠起来塞进包里方便带走」为例。现有标签有「轻薄」「防晒」，没有「可收纳」。6 号外套的资料写了「带帽檐的连帽轻便款，可折叠收纳。」用这条任务看知识检索能否补回标签没表达的特点。
 
@@ -27,11 +27,11 @@
 | --- | --- |
 | **用户输入 / Start** | 新增必填的 `query` 和 `eligible_json`，两项都选 **Paragraph / 长文本**。如果有最大长度设置，`query` 至少 `800` 字符，`eligible_json` 至少 `12000` 字符。后端会将筛过的商品编码成 JSON 文本。 |
 | **Classic Knowledge Retrieval / 经典知识检索** | Query Text 选 `Start → query`。知识库选刚建的 `LiveFind 商品资料`。 |
-| **Code / 候选校验** | 选择 Python，粘贴 [代码](dify-rag-code.py)。输入 `retrieved` 绑定知识检索的 `result`，`eligible_json` 绑定 Start 的同名变量。声明三个 **String** 输出：`retrieved_ids_json`、`candidates_json`、`retrieved_synthetic_ids_json`。最后一项供下文的测试库使用。 |
+| **Code / 候选校验** | 选择 Python，粘贴 [代码](dify-rag-code.py)。输入 `retrieved` 绑定知识检索的 `result`，`eligible_json` 绑定 Start 的同名变量。声明四个 **String** 输出：`retrieved_ids_json`、`candidates_json`、`retrieved_evidence_refs_json`、`retrieved_synthetic_ids_json`。最后一项供模拟规格测试库使用。 |
 | **LLM / 商品排序与依据** | System 粘贴 [排序提示词](dify-rag-prompt.txt)。User 消息写两行，第一行标签「顾客需求」后用变量选择器插入 `Start → query`，第二行标签「合格候选资料」后插入 `Code → candidates_json`。选支持中文的聊天模型，输出使用文本。 |
-| **Output / 输出** | 添加 `retrieved_ids_json`，选 `Code → retrieved_ids_json`。添加 `recommendations_json`，选 `LLM → text`。这两个输出名须与后端一致。 |
+| **Output / 输出** | 添加 `retrieved_ids_json` 和 `retrieved_evidence_refs_json`，绑定 Code 的同名输出。添加 `recommendations_json`，选 `LLM → text`。仅检索商品描述的旧版 Workflow 可以继续只返回原来的两个输出。 |
 
-「候选校验」先取检索 ID 和合格商品 ID 的交集，再把最多 8 件的描述交给 LLM。可售和预算由本地代码判定。工作流返回后，Python 只接受确实被检索到、符合条件、且摘录与当前商品描述一致的商品。规则补齐的商品会标为「补充候选」，例如未证实有口袋的裙子不会被描述为有口袋。遇到无召回或输出格式错误时，规则排序仍可用。
+「候选校验」先取检索 ID 和合格商品 ID 的交集，再把最多 8 件商品的描述，以及检索到的独立讲解片段交给 LLM。价格、库存、在售由本地代码判定。Python 在各自的原始来源里核验摘录：商品资料回查 SQLite 描述，主播讲解回查讲解原文与 `evidence_id`。遇到无召回或输出格式错误时，规则排序仍可用。
 
 LLM 优先摘录相关的完整原句。若返回不足 8 个字符的短摘录，后端可在同一商品的原文里唯一定位时补回所在句子。空摘录、重复出现或截去否定词的短摘录仍会被拒绝。找货结果的 `rag.expanded_evidence_count` 记录补回了几条。现有 Workflow 的输入和输出字段不需要改。
 
@@ -120,3 +120,13 @@ python3 evaluate_rag_synthetic.py --live
 ```
 
 两组使用同一 SQLite 快照和规则解析。测试补充规格只有在知识库检索到对应商品、且逐字摘录通过后端校验时才显示。测试依据标为「仅测试」，不会附上真实品牌链接。实测结果仅用于说明在合成资料上补充证据的效果。
+
+## 6. 接入独立主播讲解
+
+主播讲解可以提供商品目录没有的细节，例如纽扣能否全部解开、口袋怎么使用、收纳袋尺寸。每条记录用 `product_id` 绑定商品，并分配稳定的 `evidence_id`。原文和来源保存在 `data/rag_anchor_evidence.json`。已有三条标明「演示」的样例，替换成真实讲解时可以配置 `LIVEFIND_RAG_ANCHOR_EVIDENCE_PATH`，让后端和导出脚本读取同一份原文。可选 `source_url` 应链接到具体视频或转写记录。无需把这些内容追加到商品描述。
+
+1. 运行 `python3 export_rag_catalog.py --anchor-only --output /tmp/livefind-rag-anchor-evidence.txt`。在 Dify 新建独立的「主播讲解」知识库，上传文件，分隔符填 `===LIVEFIND_PRODUCT===`，预览确认每段都有 `product_id:`、`evidence_id:` 和 `讲解原文 JSON:`。
+2. 在现有商品证据 RAG Workflow 的**同一个知识检索节点**选中商品资料库和主播讲解库。更新上面链接的 Code 和 LLM 提示词，并把 `retrieved_evidence_refs_json` 从 Code 绑定到最终 Output。Start 继续只接收 `query` 和 `eligible_json`。
+3. 预览「160 元以内找外套，纽扣能从领口到下摆都解开」。如果召回 `uniqlo-447411` 的讲解，预期 `recommendations_json` 带回 `host-demo-447411-buttons` 及讲解原文。发布后在找货工具确认 `rag.source_evidence` 和商品卡的 `reason_source_type: host_transcript`。
+
+后端只采用这次已召回、属于同一 `product_id`、且逐字属于已登记讲解的摘录。商品卡标明讲解来源及是否演示。若希望讲解补证一个已有的匹配标签，可在记录里用 `term_evidence` 将标签映射到一段精确原文；只有当最终摘录覆盖该文本，才会消除对应的待核实状态。讲解不会影响预算或在售过滤。库里没有相关讲解时，继续使用已有商品资料。

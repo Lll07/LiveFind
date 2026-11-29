@@ -6,6 +6,8 @@ import urllib.request
 from time import perf_counter
 from urllib.error import HTTPError
 
+from .rag_sources import load_anchor_evidence
+
 
 def run_workflow(query, state, products, session_id, *, workflow_key=None, synthetic_facts=None):
     if not products:
@@ -38,7 +40,9 @@ def run_workflow(query, state, products, session_id, *, workflow_key=None, synth
             raise ValueError("Missing workflow data")
         if run.get("status") != "succeeded":
             return products, {"status": "workflow_failed", "elapsed_ms": elapsed_ms(started)}
-        ranked, trace = verify_workflow_output(products, run.get("outputs"), synthetic_facts=synthetic_facts)
+        outputs = run.get("outputs")
+        sources = load_anchor_evidence() if isinstance(outputs, dict) and "retrieved_evidence_refs_json" in outputs else None
+        ranked, trace = verify_workflow_output(products, outputs, synthetic_facts=synthetic_facts, anchor_sources=sources)
         return ranked, {**trace, "elapsed_ms": elapsed_ms(started), "tokens": run.get("total_tokens")}
     except HTTPError as error:
         error.close()
@@ -84,7 +88,7 @@ def _source_quote(source, quote):
     return None
 
 
-def verify_workflow_output(products, outputs, *, synthetic_facts=None):
+def verify_workflow_output(products, outputs, *, synthetic_facts=None, anchor_sources=None):
     if not isinstance(outputs, dict):
         raise ValueError("Missing workflow outputs")
     retrieved = read_array(outputs.get("retrieved_ids_json"))
@@ -95,6 +99,14 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None):
     eligible_retrieved_ids = [pid for pid in retrieved if pid in eligible]
     candidate_ids = set(eligible_retrieved_ids[:8])
     trace = {"retrieved_ids": retrieved, "eligible_retrieved_ids": eligible_retrieved_ids}
+    anchor_refs = set()
+    if "retrieved_evidence_refs_json" in outputs:
+        refs = read_array(outputs["retrieved_evidence_refs_json"])
+        for ref in refs:
+            if (not isinstance(ref, dict) or not isinstance(ref.get("product_id"), str)
+                    or not isinstance(ref.get("evidence_id"), str)):
+                raise ValueError("Invalid retrieved anchor evidence reference")
+            anchor_refs.add((ref["product_id"], ref["evidence_id"]))
     synthetic_ids = set()
     if synthetic_facts is not None:
         ids = read_array(outputs.get("retrieved_synthetic_ids_json"))
@@ -110,6 +122,7 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None):
     promoted = []
     evidence = {}
     synthetic_evidence = {}
+    source_evidence = {}
     rejected_count = 0
     expanded_count = 0
     for item in recommendations[:3]:
@@ -124,13 +137,28 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None):
             rejected_count += 1
             continue
         product = eligible[pid]
-        verified_quote = _source_quote(product["description"], quote) if product.get("source_url") else None
-        if verified_quote is None:
-            verified_quote = _source_quote(synthetic_facts.get(pid, ""), quote) if pid in synthetic_ids else None
-            if verified_quote is None:
+        if "evidence_id" in item:
+            evidence_id = item["evidence_id"]
+            source = (anchor_sources or {}).get(evidence_id) if isinstance(evidence_id, str) else None
+            if not source or source["product_id"] != pid or (pid, evidence_id) not in anchor_refs:
                 rejected_count += 1
                 continue
-            synthetic_evidence[pid] = verified_quote
+            verified_quote = _source_quote(source["text"], quote)
+            if verified_quote is not None:
+                source_evidence[pid] = {"type": "host_transcript", "evidence_id": evidence_id,
+                                        "label": source["source_label"], "is_demo": source["is_demo"],
+                                        "supported_terms": [term for term, span in source.get("term_evidence", {}).items()
+                                                            if span in verified_quote],
+                                        "source_url": source.get("source_url")}
+        else:
+            verified_quote = _source_quote(product["description"], quote) if product.get("source_url") else None
+            if verified_quote is None and pid in synthetic_ids:
+                verified_quote = _source_quote(synthetic_facts.get(pid, ""), quote)
+                if verified_quote is not None:
+                    synthetic_evidence[pid] = verified_quote
+        if verified_quote is None:
+            rejected_count += 1
+            continue
         expanded_count += verified_quote != quote
         promoted.append(eligible[pid])
         evidence[pid] = verified_quote
@@ -142,6 +170,12 @@ def verify_workflow_output(products, outputs, *, synthetic_facts=None):
         status = "ok"
     if synthetic_facts is not None:
         trace["synthetic_evidence"] = synthetic_evidence
+    if anchor_refs:
+        trace["retrieved_evidence_refs"] = [
+            {"product_id": pid, "evidence_id": evidence_id} for pid, evidence_id in sorted(anchor_refs)
+        ]
+    if source_evidence:
+        trace["source_evidence"] = source_evidence
     return promoted + [p for p in products if p["id"] not in evidence], {
         **trace, "status": status,
         "evidence": evidence,

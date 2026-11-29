@@ -4,9 +4,10 @@ import runpy
 import unittest
 from unittest.mock import patch
 
-from export_rag_catalog import product_document
+from export_rag_catalog import anchor_document, product_document
 from livefind.catalog import ROOT, load_catalog
 from livefind.rag import run_workflow, verify_workflow_output
+from livefind.rag_sources import load_anchor_evidence
 from livefind.search import recommend
 
 
@@ -81,6 +82,62 @@ class RagTests(unittest.TestCase):
                 self.assertEqual(trace["status"], "no_verified_evidence")
                 self.assertEqual(trace["rejected_count"], 1)
                 self.assertEqual(trace["expanded_evidence_count"], 0)
+
+    @patch.dict("os.environ", {"DIFY_RAG_API_KEY": "fake-key", "DIFY_BASE_URL": "https://dify.example/v1"})
+    @patch("livefind.rag.urllib.request.urlopen")
+    def test_host_transcript_supplies_a_fact_missing_from_catalog(self, open_url):
+        pid = "uniqlo-447411"
+        source = load_anchor_evidence()["host-demo-447411-buttons"]
+        product = next(p for p in self.products if p["id"] == pid)
+        quote = "纽扣都可以解开"
+        self.assertNotIn(quote, product["description"])
+        prepare = runpy.run_path(str(ROOT / "docs" / "dify-rag-code.py"))["main"]
+
+        def respond(request, timeout):
+            inputs = json.loads(request.data)["inputs"]
+            prepared = prepare([{"content": anchor_document(product, source)}], inputs["eligible_json"])
+            candidate = json.loads(prepared["candidates_json"])[0]
+            self.assertEqual(candidate["anchor_evidence"], [{"evidence_id": source["evidence_id"], "text": source["text"]}])
+            prepared["recommendations_json"] = json.dumps([
+                {"product_id": pid, "evidence_id": source["evidence_id"], "evidence": quote},
+            ])
+            return io.BytesIO(json.dumps({"data": {"status": "succeeded", "outputs": prepared}}).encode())
+
+        open_url.side_effect = respond
+        query = "160 元以内找外套，纽扣能从领口到下摆都解开"
+        self.assertNotIn(pid, [p["id"] for p in recommend(self.products, query)["products"]])
+        answer = recommend(self.products, query, rerank=lambda state, eligible: run_workflow(query, state, eligible, "test"))
+        self.assertEqual(answer["rag"]["status"], "ok")
+        self.assertEqual(answer["rag"]["evidence"], {pid: source["text"]})
+        top = answer["products"][0]
+        self.assertEqual(top["id"], pid)
+        self.assertEqual(top["reason_evidence_id"], source["evidence_id"])
+        self.assertEqual(top["reason_source_type"], "host_transcript")
+        self.assertTrue(top["reason_is_demo"])
+        self.assertNotIn("reason_source_url", top)
+        self.assertEqual(top["price"], product["price"])
+        self.assertEqual(top["stock"], product["stock"])
+
+    def test_host_transcript_requires_a_retrieved_id_tied_to_the_same_product(self):
+        sources = load_anchor_evidence()
+        eid = "host-demo-447411-buttons"
+        correct = sources[eid]["product_id"]
+        other = "jiazhuli-blazer"
+        for pid, refs, quote in (
+            (correct, [], "纽扣都可以解开"),
+            (other, [{"product_id": other, "evidence_id": eid}], "纽扣都可以解开"),
+            (correct, [{"product_id": correct, "evidence_id": eid}], "纽扣一共有十颗"),
+        ):
+            with self.subTest(product_id=pid, refs=refs, quote=quote):
+                outputs = {"retrieved_ids_json": json.dumps([correct, other]),
+                           "retrieved_evidence_refs_json": json.dumps(refs),
+                           "recommendations_json": json.dumps([
+                               {"product_id": pid, "evidence_id": eid, "evidence": quote},
+                           ])}
+                _, trace = verify_workflow_output(self.products, outputs, anchor_sources=sources)
+                self.assertEqual(trace["rejected_count"], 1)
+                self.assertEqual(trace["evidence"], {})
+                self.assertNotIn("source_evidence", trace)
 
     def test_synthetic_quote_needs_test_allowlist_and_retrieved_product_marker(self):
         quote = "折叠后约 21 × 13 × 7 厘米"

@@ -7,3 +7,4 @@
 !data/
 !data/products.json
 !data/sku_inventory.json
+!data/rag_anchor_evidence.json

@@ -116,7 +116,7 @@ def parse_query(query, previous=None, dify=None):
     return state
 
 
-def search(products, state, limit=3):
+def search(products, state, limit=3, *, require_sun_evidence=True):
     eligible = []
     budget = state.get("max_price")
     color_group = COLOR_GROUPS.get(state.get("color_group"))
@@ -135,7 +135,7 @@ def search(products, state, limit=3):
         if state.get("size") and state["size"] not in p["sizes"]:
             continue
         eligible.append(p)
-    return rank_products(eligible, state, limit)
+    return rank_products(eligible, state, limit, require_sun_evidence=require_sun_evidence)
 
 
 def sun_protection_evidence(product):
@@ -150,11 +150,11 @@ def sun_protection_evidence(product):
     return None
 
 
-def rank_products(products, state, limit=3):
+def rank_products(products, state, limit=3, *, require_sun_evidence=True):
     terms = state.get("terms", [])
     scores = []
     for p in products:
-        if "防晒" in terms and not sun_protection_evidence(p):
+        if require_sun_evidence and "防晒" in terms and not sun_protection_evidence(p):
             continue
         hay = " ".join([p["name"], p["description"], *p["tags"]])
         score = sum(2 if t in p["tags"] else 1 if t in hay else 0 for t in terms)
@@ -166,11 +166,18 @@ def rank_products(products, state, limit=3):
 def recommend(products, query, previous=None, dify=None, rerank=None, *, eligible_query=None):
     state = parse_query(query, previous, dify)
     limit = None if rerank else 3
-    matches = rank_products(eligible_query(state), state, limit) if eligible_query else search(products, state, limit)
+    if eligible_query:
+        matches = rank_products(eligible_query(state), state, limit, require_sun_evidence=rerank is None)
+    else:
+        matches = search(products, state, limit, require_sun_evidence=rerank is None)
     diagnostics = {}
     if rerank:
         matches, trace = rerank(state, matches)
         diagnostics["rag"] = trace
+        if "防晒" in state.get("terms", []):
+            sources = trace.get("source_evidence", {})
+            matches = [p for p in matches if sun_protection_evidence(p)
+                       or "防晒" in sources.get(p["id"], {}).get("supported_terms", [])]
         matches = matches[:3]
     if matches:
         state["last_price"] = effective_price(matches[0])
@@ -178,6 +185,10 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         cards = [card(p, state) for p in matches]
         rag = diagnostics.get("rag", {})
         for item in cards:
+            source = rag.get("source_evidence", {}).get(item["id"])
+            if source:
+                apply_transcript_evidence(item, rag["evidence"][item["id"]], source)
+                continue
             synthetic_quote = rag.get("synthetic_evidence", {}).get(item["id"])
             if synthetic_quote:
                 item["reason"] = f"模拟补充规格（仅测试）：{synthetic_quote}"
@@ -209,6 +220,21 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         reply = "当前直播间没有找到符合这些条件、且商品资料注明防晒的在售商品。可以调整预算或规格后再试。"
     return {"reply": reply, "products": [], "verified_count": 0, "candidate_count": 0,
             "state": state, "no_result": True, **diagnostics}
+
+
+def apply_transcript_evidence(item, quote, source):
+    supported = {"折叠收纳" if term == "折叠" else term for term in source["supported_terms"]}
+    missing = [label for label in item["missing_evidence"] if label not in supported]
+    reason = f"主播讲解{'（演示）' if source['is_demo'] else ''}：{quote}"
+    if missing:
+        reason += " 待核实：" + "、".join(missing) + "。"
+    item.update(reason=reason, reason_source_type=source["type"], reason_source_label=source["label"],
+                reason_evidence_id=source["evidence_id"], reason_is_demo=source["is_demo"],
+                missing_evidence=missing, match_status="unverified_candidate" if missing else "verified_match")
+    if source["source_url"]:
+        item["reason_source_url"] = source["source_url"]
+    else:
+        item.pop("reason_source_url", None)
 
 
 def card(p, state):

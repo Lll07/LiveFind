@@ -1,0 +1,24 @@
+[
+  {
+    "evidence_id": "host-demo-485671-packing",
+    "product_id": "uniqlo-485671",
+    "text": "我把衣服折好装进附带的收纳小袋，装好以后长边大约二十一厘米。",
+    "source_label": "主播讲解演示片段 01",
+    "is_demo": true,
+    "term_evidence": {"折叠": "折好装进附带的收纳小袋"}
+  },
+  {
+    "evidence_id": "host-demo-jiazhuli-pockets",
+    "product_id": "jiazhuli-blazer",
+    "text": "这件小西装左右各有一个外袋，拿门禁卡时不用从包里翻。",
+    "source_label": "主播讲解演示片段 02",
+    "is_demo": true
+  },
+  {
+    "evidence_id": "host-demo-447411-buttons",
+    "product_id": "uniqlo-447411",
+    "text": "这件开衫正面的纽扣都可以解开，外搭衬衫时可以从领口敞到下摆。",
+    "source_label": "主播讲解演示片段 03",
+    "is_demo": true
+  }
+]
