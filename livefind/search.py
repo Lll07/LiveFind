@@ -230,7 +230,7 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
         state["last_verified_ids"] = [item["id"] for item in cards if item["match_status"] == "verified_match"]
         candidate_count = len(cards) - verified_count
         if sun_fallback:
-            reply = f"没有核实到符合其余条件的防晒款。以下 {candidate_count} 件符合其余条件，防晒能力待确认。"
+            reply = f"没有核实到符合已识别条件的防晒款。以下 {candidate_count} 件可供参考，防晒能力待确认。"
         elif candidate_count:
             reply = f"按已识别条件，{verified_count} 件已核实，{candidate_count} 件待确认。"
         else:
