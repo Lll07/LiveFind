@@ -50,6 +50,15 @@ class DifyIntegrationTests(unittest.TestCase):
         self.assertTrue(recommend(products, "预算低于53.50元的裙子")["no_result"])
         self.assertEqual(recommend(products, "预算低于53.51元的裙子")["products"][0]["price"], 53.5)
 
+    def test_category_switch_keeps_budget_and_applies_new_explicit_filters(self):
+        prior = parse_query("不到200元的深色防晒外套，XL码")
+        same_category = parse_query("外套换白色", prior)
+        self.assertEqual(same_category["size"], "XL")
+        self.assertEqual(same_category["terms"], ["防晒"])
+        updated = parse_query("换成白色M码的运动上衣", prior)
+        self.assertEqual(updated, {"category": "上衣", "max_price": 200.0, "price_exclusive": True,
+                                   "color": "白", "size": "M", "terms": ["运动"]})
+
     def test_parameter_extractor_supplies_chinese_budget_and_occasion(self):
         query = "办公室穿的衣服，预算一百以内"
         result = recommend(load_catalog(), query, dify={"max_price": 100, "terms": ["通勤"]})

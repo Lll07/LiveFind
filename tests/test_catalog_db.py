@@ -81,6 +81,23 @@ class DatabaseCatalogTests(unittest.TestCase):
                 _, status = call_api("/api/tools/search-products", payload)
                 self.assertEqual(status, 400)
 
+    def test_chat_switches_category_without_inheriting_old_product_filters(self):
+        with patch.object(server, "CATALOG", self.catalog), patch.object(server, "SESSIONS", {}), \
+                patch.dict("os.environ", {}, clear=True):
+            for query in ("200 元以内有货的防晒外套", "53.50 元以内的深灰色 4XL 半身裙"):
+                with self.subTest(previous_query=query):
+                    first, _ = call_api("/api/chat", {"query": query})
+                    answer, status = call_api("/api/chat", {
+                        "query": "我要运动的上衣，200元以内",
+                        "session_id": first["session_id"],
+                    })
+                    self.assertEqual(status, 200)
+                    self.assertEqual(answer["state"]["category"], "上衣")
+                    self.assertEqual(answer["state"]["max_price"], 200)
+                    self.assertEqual(answer["state"]["terms"], ["运动"])
+                    self.assertTrue({"color", "color_group", "size"}.isdisjoint(answer["state"]))
+                    self.assertEqual(answer["state"]["last_verified_ids"], ["anta-run", "anta-land-t"])
+
     def test_search_tool_applies_strict_and_inclusive_budget_at_sqlite_boundary(self):
         coat = next(p for p in load_catalog() if p["id"] == "uniqlo-485671")
         self.catalog.replace([{**coat, "price": 210, "demo_live_price": 200},

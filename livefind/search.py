@@ -54,6 +54,10 @@ def parse_query(query, previous=None, dify=None):
     for category in categories:
         words = CATEGORIES[category]
         if any(word in q for word in words):
+            previous_category = state.get("category")
+            if previous_category and previous_category != category:
+                for key in ("color", "color_group", "size", "terms"):
+                    state.pop(key, None)
             state["category"] = category
             break
     if "浅色" in q or "颜色浅" in q:
