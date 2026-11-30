@@ -68,4 +68,16 @@ python3 scripts_import_hm.py /path/to/articles.csv --output /tmp/livefind-hm.jso
 
 ## 发布状态
 
-这是可在本机运行的 MVP。仓库中的商品和 SKU 库存样例足以复现演示。Dify 云端凭据和真实直播间数据在部署时单独配置，`.env` 和 API Key 不提交到仓库。
+[公网演示站点](https://60.205.254.75/)部署在阿里云 ECS。仓库中的商品和 SKU 库存样例也可在本机复现。Dify 凭据由部署环境提供。
+
+### ECS 的 Nginx 路由
+
+配置见 [HTTP](deploy/nginx/livefind-http.conf) 和 [HTTPS](deploy/nginx/livefind-https.conf)。HTTP 首页跳转到 HTTPS，并保留证书续签的 ACME 路径。HTTPS 转发首页、静态资源、商品列表、网页聊天、商品对比和两个 Dify 工具接口到本机 LiveFind 的 `127.0.0.1:8765`。
+
+配置文件使用当前演示站点的 IP 和证书路径。部署到其他主机时，请修改 `server_name`、跳转地址和证书路径，并确认 Python 服务和证书已就绪。更新前备份服务器上的现有配置，在仓库根目录执行：
+
+```bash
+sudo install -m 0644 deploy/nginx/livefind-http.conf /etc/nginx/conf.d/livefind-http.conf
+sudo install -m 0644 deploy/nginx/livefind-https.conf /etc/nginx/conf.d/livefind-https.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
