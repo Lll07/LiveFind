@@ -45,6 +45,19 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(result["products"], [])
         self.assertIn("商品资料注明防晒", result["reply"])
 
+    def test_sunny_scene_prefers_sourced_protection_without_requiring_it(self):
+        result = recommend(self.products, "200元以内，大太阳下面穿的外套")
+        self.assertTrue(result["state"]["sun_protection_preferred"])
+        self.assertEqual([p["number"] for p in result["products"]], [6, 8, 9])
+        self.assertTrue(all(p["reason_source_url"] for p in result["products"]))
+
+        fallback = recommend(self.products, "200元以内，大太阳穿的运动上衣")
+        self.assertEqual([p["number"] for p in fallback["products"]], [12, 13])
+        self.assertIn("防晒能力待确认", fallback["reply"])
+        strict = recommend(self.products, "但必须防晒", fallback["state"])
+        self.assertTrue(strict["no_result"])
+        self.assertNotIn("sun_protection_preferred", strict["state"])
+
     def test_explicitly_waiving_sun_protection_clears_the_filter(self):
         first = recommend(self.products, "200元以内的防晒外套")
         result = recommend(self.products, "不用防晒", first["state"], {"terms": ["防晒"]})

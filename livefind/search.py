@@ -25,6 +25,7 @@ SUN_PROTECTION_REQUEST = r"(?:防晒|防紫外线|不(?:容易|想|要)?晒(?:�
 SUN_PROTECTION_OPTIONAL = re.compile(
     rf"(?:不用|不需要|不要求|不必|无需|不要){SUN_PROTECTION_REQUEST}|{SUN_PROTECTION_REQUEST}(?:不限|无所谓|不重要)"
 )
+SUN_EXPOSURE_SCENE = re.compile(r"大太阳|烈日|太阳底?下|阳光(?:下|很强|强烈)")
 SUN_PROTECTION_CLAIM = re.compile(r"(?<![不无])防(?:晒|紫外线)")
 
 
@@ -56,7 +57,7 @@ def parse_query(query, previous=None, dify=None):
         if any(word in q for word in words):
             previous_category = state.get("category")
             if previous_category and previous_category != category:
-                for key in ("color", "color_group", "size", "terms"):
+                for key in ("color", "color_group", "size", "terms", "sun_protection_preferred"):
                     state.pop(key, None)
             state["category"] = category
             break
@@ -85,12 +86,21 @@ def parse_query(query, previous=None, dify=None):
         if term in q and canonical_term not in terms:
             terms.append(canonical_term)
     sun_protection_optional = SUN_PROTECTION_OPTIONAL.search(q)
+    sun_protection_requested = re.search(SUN_PROTECTION_REQUEST, q)
     if sun_protection_optional:
         terms = [term for term in terms if term != "防晒"]
-    elif re.search(SUN_PROTECTION_REQUEST, q) and "防晒" not in terms:
-        terms.append("防晒")
+        state.pop("sun_protection_preferred", None)
+    elif sun_protection_requested:
+        if "防晒" not in terms:
+            terms.append("防晒")
+        state.pop("sun_protection_preferred", None)
+    elif SUN_EXPOSURE_SCENE.search(q):
+        if "防晒" not in terms:
+            terms.append("防晒")
+        state["sun_protection_preferred"] = True
     if "风格不限" in q or "清除偏好" in q:
         terms = []
+        state.pop("sun_protection_preferred", None)
     state["terms"] = terms
     # The model supplements the rule parser. Do not overwrite an explicit or saved cap.
     if isinstance(dify, dict):
@@ -158,7 +168,7 @@ def rank_products(products, state, limit=3, *, require_sun_evidence=True):
     terms = state.get("terms", [])
     scores = []
     for p in products:
-        if require_sun_evidence and "防晒" in terms and not sun_protection_evidence(p):
+        if require_sun_evidence and requires_sun_protection(state) and not sun_protection_evidence(p):
             continue
         hay = " ".join([p["name"], p["description"], *p["tags"]])
         score = sum(2 if t in p["tags"] else 1 if t in hay else 0 for t in terms)
@@ -167,9 +177,14 @@ def rank_products(products, state, limit=3, *, require_sun_evidence=True):
     return [p for _, p in scores[:limit]]
 
 
+def requires_sun_protection(state):
+    return "防晒" in state.get("terms", []) and not state.get("sun_protection_preferred")
+
+
 def recommend(products, query, previous=None, dify=None, rerank=None, *, eligible_query=None):
     state = parse_query(query, previous, dify)
-    limit = None if rerank else 3
+    sun_preferred = state.get("sun_protection_preferred", False)
+    limit = None if rerank or sun_preferred else 3
     if eligible_query:
         matches = rank_products(eligible_query(state), state, limit, require_sun_evidence=rerank is None)
     else:
@@ -178,14 +193,13 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
     if rerank:
         matches, trace = rerank(state, matches)
         diagnostics["rag"] = trace
-        if "防晒" in state.get("terms", []):
+        if requires_sun_protection(state):
             sources = trace.get("source_evidence", {})
             matches = [p for p in matches if sun_protection_evidence(p)
                        or "防晒" in sources.get(p["id"], {}).get("supported_terms", [])]
-        matches = matches[:3]
+        if not sun_preferred:
+            matches = matches[:3]
     if matches:
-        state["last_price"] = effective_price(matches[0])
-        state["last_ids"] = [p["id"] for p in matches]
         cards = [card(p, state) for p in matches]
         rag = diagnostics.get("rag", {})
         for item in cards:
@@ -205,10 +219,19 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
             if quote:
                 item["reason"] = f"资料依据：{quote}"
                 item["reason_source_url"] = item["detail_source_url"] if item.get("detail_source_url") else item["source_url"]
+        sun_fallback = False
+        if sun_preferred:
+            relevant = [item for item in cards if set(item["missing_evidence"]) <= {"防晒"}]
+            sun_fallback = bool(relevant) and all("防晒" in item["missing_evidence"] for item in relevant)
+            cards = sorted(relevant or cards, key=lambda item: "防晒" in item["missing_evidence"])[:3]
+        state["last_price"] = cards[0]["effective_price"]
+        state["last_ids"] = [item["id"] for item in cards]
         verified_count = sum(item["match_status"] == "verified_match" for item in cards)
         state["last_verified_ids"] = [item["id"] for item in cards if item["match_status"] == "verified_match"]
         candidate_count = len(cards) - verified_count
-        if candidate_count:
+        if sun_fallback:
+            reply = f"没有核实到符合其余条件的防晒款。以下 {candidate_count} 件符合其余条件，防晒能力待确认。"
+        elif candidate_count:
             reply = f"按已识别条件，{verified_count} 件已核实，{candidate_count} 件待确认。"
         else:
             reply = f"找到 {verified_count} 件符合已识别条件的商品。"
@@ -220,7 +243,7 @@ def recommend(products, query, previous=None, dify=None, rerank=None, *, eligibl
     state["last_ids"] = []
     state["last_verified_ids"] = []
     reply = "当前直播间没有同时满足这些条件的在售商品。可以放宽预算、颜色或尺码后再试。"
-    if "防晒" in state["terms"]:
+    if requires_sun_protection(state):
         reply = "当前直播间没有找到符合这些条件、且商品资料注明防晒的在售商品。可以调整预算或规格后再试。"
     return {"reply": reply, "products": [], "verified_count": 0, "candidate_count": 0,
             "state": state, "no_result": True, **diagnostics}

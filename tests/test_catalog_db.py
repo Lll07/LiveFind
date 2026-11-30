@@ -110,6 +110,24 @@ class DatabaseCatalogTests(unittest.TestCase):
                     self.assertEqual(status, 200)
                     self.assertEqual([p["id"] for p in result["search_result"]["products"]], expected)
 
+    def test_chat_returns_sports_tops_when_sun_is_a_scene_and_rag_has_no_sun_evidence(self):
+        def workflow(query, state, eligible, sid):
+            # Even a RAG-promoted shirt must fit the other preferences to be a fallback.
+            ranked = sorted(eligible, key=lambda p: p["id"] != "easysafe-yp16c078")
+            return ranked, {"status": "ok", "evidence": {}}
+
+        with patch.object(server, "CATALOG", self.catalog), patch.object(server, "SESSIONS", {}), \
+                patch.object(server, "extract", return_value=Extraction("ok", conditions={"terms": ["防晒"]})), \
+                patch.object(server, "run_workflow", side_effect=workflow), \
+                patch.dict("os.environ", {"DIFY_RAG_API_KEY": "local-test"}, clear=True):
+            result, status = call_api("/api/chat", {"query": "要运动的上衣，200元以内，大太阳穿，女生"})
+        self.assertEqual(status, 200)
+        self.assertFalse(result["no_result"])
+        self.assertEqual([p["number"] for p in result["products"]], [12, 13])
+        self.assertEqual((result["verified_count"], result["candidate_count"]), (0, 2))
+        self.assertTrue(all(p["missing_evidence"] == ["防晒"] for p in result["products"]))
+        self.assertIn("防晒能力待确认", result["reply"])
+
     def test_live_price_budget_and_followup_use_same_product(self):
         with patch.object(server, "CATALOG", self.catalog), patch.object(server, "SESSIONS", {}), \
                 patch.dict("os.environ", {}, clear=True):
