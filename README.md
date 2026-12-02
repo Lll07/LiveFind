@@ -2,7 +2,7 @@
 
 面向已经进入一个服装直播间的消费者。用自然语言从**当前直播间商品池**中找货，支持预算、品类、颜色、尺码、连续追问、商品对比和定位商品卡。
 
-[打开公网演示](https://60.205.254.75/) · [产品说明、验收标准与用户试用计划](docs/product-brief.md)
+[打开公网演示](https://60.205.254.75/) · [产品说明与验收结果](docs/product-brief.md)
 
 ## 运行
 
@@ -64,9 +64,9 @@ python3 scripts_import_hm.py /path/to/articles.csv --output /tmp/livefind-hm.jso
   `search_result.verified_count` 和 `candidate_count` 分别统计返回卡中已核实和待确认的数量。商品的 `match_status` 为 `verified_match` 或 `unverified_candidate`，`missing_evidence` 列出待核实的属性。核实范围是后端已识别的条件。
 - `GET /api/health`：服务状态与 Dify 配置状态。
 
-## 评测计划
+## 评测与复现
 
-`evaluate.py` 做基本的约束符合率审计。`python3 evaluate_dify.py` 使用一批种子题输出规则版的 Hit@3 等指标，配置 Dify 后可传 `--mode both` 做同题对比。种子题为演示样例，适合调试；用户研究和独立保留题需另行准备。若使用商家授权的直播商品快照，记录采集时间、商品 ID、价格、库存与权限范围。
+`evaluate.py` 检查商品约束符合率。`python3 evaluate_dify.py` 使用开发题集输出规则版的 Hit@3 等指标，配置 Dify 后可传 `--mode both` 做同题对照。[产品说明](docs/product-brief.md#已验证用例)记录了公网和本地的验收结果。
 
 ## 发布状态
 
